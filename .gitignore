@@ -1,0 +1,30 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Node / Build / Logs
+node_modules/
+*.log
+*.tmp
+
+# Packet captures & large raw experiment artifacts
+*.pcap
+*.pcapng
+*.cap
+*.out
