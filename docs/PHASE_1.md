@@ -54,12 +54,11 @@ The owner finalizes the decision in the linked section. Teammates can propose op
 | D4 | [Bulk download measurement](METRICS.md#d4-bulk-download-measurement) | Amirreza | D2 |
 | D5 | [Run acceptance and evidence](#d5-run-acceptance-and-evidence) | Amirreza | D3 and D4 |
 
-A decision can be finalized only when every prerequisite is finalized and still current. D3 and D4 can proceed in parallel once D2 is final. To finalize an entry, record its revision (`Decided, r1` for the first version) and the prerequisite revisions it used. For example, D3 would record `Based on D2 r1`. If an upstream revision changes, downstream entries that depend on the old revision become stale until their owners review and record a new revision. Drafts are fine while prerequisites are open. Use only a current set of decisions for reported experiments.
+Use two statuses: `Open` and `Decided`. An owner can mark an entry `Decided` once all its prerequisites are decided. If an earlier choice changes, reopen the decisions it affects before using them again. Drafting can continue while a prerequisite is open.
 
 ### D5 Run acceptance and evidence
 
 Status: Open.
 
-- Set the acceptance criteria for showing that the chosen link limits throughput and where queues form. Specify what to collect from both routers, unloaded and loaded RTT, and whether CPU, socket, or server logs are needed to rule out another bottleneck.
-- Decide which run failures require rejection or repetition. Use the client rules in D3 and D4. Distinguish planned application failures, injected link drops, and natural queue drops.
-- Define the repeats and the records needed to compare matched policies. Give each run its own ID and log files so it can be traced to its network profile and workload.
+- Use the heavy drop-tail baseline to show the intended interface carries traffic near its cap and develops backlog. Save a router counter snapshot during the run. Check the server or host only if the expected bottleneck does not show up.
+- Choose a small repeat count for matched runs. Keep one results table with run label, scenario, load, queue policy, short p95 results and request counts, and bulk goodput. Use the D3 and D4 rules to flag incomplete runs.

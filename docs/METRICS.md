@@ -119,16 +119,15 @@ and valid run statuses; do not silently pool interrupted/invalid runs.
 
 Status: Open. Use the [decision register](PHASE_1.md#decision-register) to check prerequisites before finalizing.
 
-- Decide whether each short request opens a fresh TCP connection or uses an existing one. State exactly when the completion timer starts and stops.
-- Set the overall request deadline after reviewing the workload's largest object and scheduled delays. Use the same deadline and connection policy in each matched run.
-- Define which response checks distinguish valid completion from a short body, reset, HTTP error, or timeout. Use the existing p95 and cancellation rules above.
+- Pick one connection policy and one request timeout. Use them for all matched runs.
+- State when timing starts and stops and check that the full expected response arrived. Use the existing p95 and failure rules above.
 
 ## D4 Bulk download measurement
 
 Status: Open. Use the [decision register](PHASE_1.md#decision-register) to check prerequisites before finalizing.
 
-- Choose the client's measurement window and warmup within the offered bulk interval. Define the stop condition and use client-received bytes for goodput.
-- Decide how the client tells an intended finish from an early EOF. If the server ends the body by closing the connection, specify how to validate the finish using a client-controlled window, a server record, or an explicit protocol signal.
+- Pick a fixed client measurement window within the bulk interval. Measure goodput from the bytes the client receives. Set a warmup only if reporting post-warmup goodput.
+- Decide how to flag early EOF. A fixed client window or the existing server log is enough to check when the transfer stopped.
 
 ## Tests
 

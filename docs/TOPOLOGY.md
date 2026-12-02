@@ -40,18 +40,15 @@ For application development, run the same server and clients directly on Windows
 
 ## D1 Network profile
 
-Status: Decided, r1. This is the experiment profile to implement on top of the routed testbed.
+Status: Decided. This profile is for the queue experiments that follow the routing smoke check.
 
-Use the same route for both scenarios. Shape only the two router interfaces that send download traffic toward the clients. Use one HTB class per interface with equal rate and ceiling.
+Reuse the same route and shape one download interface at 10 Mbit/s with a single HTB class. Run the main comparison on the owned router at light and heavy load. Use one heavy-load comparison with the bottleneck on the unowned router to check what changing the upstream queue does.
 
-| Bottleneck location | `acn-owned:to-unowned` | `acn-unowned:to-client` |
-| --- | ---: | ---: |
-| Owned router | 10 Mbit/s | 100 Mbit/s |
-| Unowned router | 100 Mbit/s | 10 Mbit/s |
+| Case | Shaped interface | Queue policy |
+| --- | --- | --- |
+| Owned bottleneck | `acn-owned:to-unowned` | Swap the HTB leaf between drop-tail and CoDel. |
+| Unowned bottleneck | `acn-unowned:to-client` | Keep drop-tail on the HTB leaf. Swap the root queue on the unshaped owned egress between drop-tail and CoDel. |
 
-- In each scenario, compare `pfifo limit 100` against `codel limit 100 target 5ms interval 100ms noecn` on the owned router. Leave the unowned router on `pfifo limit 100` for both runs. The second scenario asks what changing the upstream queue does when the persistent bottleneck is downstream.
-- Add 20 ms of delay on the return path with netem on `acn-owned:to-server`. This delays requests and acknowledgments before they reach the server and keeps netem off the download path. Use a 1,000-packet netem limit and zero jitter or configured loss. Keep this asymmetry the same in both scenarios, record the measured idle RTT, and check that netem itself does not drop packets.
-- Keep MTU at 1,500 bytes. Disable GRO, GSO, and TSO on the lab interfaces for experiment runs so offload behavior does not change the packet counts seen by the queues. Use TCP CUBIC and disable ECN on the server and client. Keep these settings and the effective shaper parameters fixed within each matched pair.
-- Run the initial queue comparison with no injected packet loss. Keep any later packet-loss trials identifiable as separate conditions and log the injected drops separately from queue drops.
+Use `pfifo limit 100` for drop-tail and `codel limit 100 noecn` with the default CoDel timing. Keep the existing lab RTT and TCP settings for both policies, and note the idle RTT. Run the queue comparison without injected packet loss. Use a separate trial for the required drop evaluation so its results stay distinguishable from natural queue drops.
 
-Record the effective `tc` settings before running the workload. Check that the faster shaper does not become a second persistent bottleneck. Use the [run acceptance decision](PHASE_1.md#d5-run-acceptance-and-evidence) for the evidence and criteria. See [HTB](https://man7.org/linux/man-pages/man8/tc-htb.8.html), [CoDel](https://man7.org/linux/man-pages/man8/tc-codel.8.html), and [netem](https://man7.org/linux/man-pages/man8/tc-netem.8.html).
+Use the [run acceptance decision](PHASE_1.md#d5-run-acceptance-and-evidence) to check where the bottleneck formed. See [HTB](https://man7.org/linux/man-pages/man8/tc-htb.8.html) and [CoDel](https://man7.org/linux/man-pages/man8/tc-codel.8.html).
