@@ -1,12 +1,12 @@
 # Output Schema (1.0)
 
-This is a contract for the future core output writer, not an implementation.
+`netbench/core/output.py` implements this contract with `OutputWriter`.
 Only core writes standard CSV streams and `summary.json`. A plugin may create
 ancillary artifacts and register them through its context.
 
 ## Common JSON envelope
 
-The future `summary.json` has these top-level fields:
+`summary.json` has these top-level fields:
 
 | Field | Type / meaning |
 | --- | --- |
@@ -28,7 +28,7 @@ counters are imposed on other plugins. A `streams` entry contains `name`,
 run-relative `path`, and the complete ordered `columns`, including core columns.
 Each column object has `name`, `type`, `nullable`, and `unit` (string or null).
 Artifacts also use run-relative paths. Path safety and file ownership enforcement
-are responsibilities of the future writer.
+are responsibilities of the writer.
 
 JSON must be UTF-8 with finite numeric values only: missing measurements use
 `null`, never NaN or Infinity. `JsonValue` describes the allowed value shapes;
@@ -56,7 +56,7 @@ Explicit serialization choice for this step: nullable cells use the literal
 `\N`. Before CSV quoting, every backslash in a string value is doubled; readers
 recognize an exact `\N` as null first, then unescape doubled backslashes in
 string cells. This distinguishes null, empty string, and a literal `\N` string.
-These are requirements for a later writer/reader; no codec is implemented here.
+The writer implements this encoding; a reader is not implemented here.
 
 ## Versions and readers
 
@@ -72,5 +72,5 @@ Optional means a compatible reader can accept its absence in an older minor
 schema; nullable separately describes whether an existing cell can contain null.
 Readers ignore unknown fields, select CSV columns by name rather than index,
 and reject unsupported major versions. A new minor column must be nullable or
-have a documented missing-value interpretation. No compatibility reader or
-writer is part of this step.
+have a documented missing-value interpretation. No compatibility reader is
+implemented. The writer emits the current schema version.

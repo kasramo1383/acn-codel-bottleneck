@@ -2,10 +2,11 @@
 
 ## Scope
 
-`netbench/core/contracts.py` contains declarations only. This step implements no
-registry, CLI, configuration loader, clock, output writer, lifecycle, transport,
-or workload. `Clock`, `Cancellation`, and `OutputSink` are typing protocols, not
-working services. Importing these modules performs no I/O or background work.
+`netbench/core/contracts.py` contains declarations only. The separate
+`netbench/core/output.py` implements `OutputWriter`, the synchronous output sink.
+There is no registry, CLI, configuration loader, clock, lifecycle, transport,
+or workload here. `Clock`, `Cancellation`, and `OutputSink` are typing protocols.
+Importing these modules performs no I/O or background work.
 The implementation uses only Python's standard library; Python 3.10+ is required.
 
 ## PluginSpec
@@ -41,6 +42,11 @@ plugin config in a later step; this contract does not prescribe that mechanism.
   columns. `register_artifact(name, path, media_type)` declares an existing
   ancillary file with a run-relative path; it does not write that file.
 - `logger`: standard-library `logging.Logger` supplied by core.
+- `artifact_dir`: `pathlib.Path` of the run directory, supplied by core from
+  `OutputWriter.artifact_dir`. Plugins may create ancillary files here, then
+  register their run-relative paths; standard CSV files and `summary.json`
+  remain core-owned. This field completes the initial API 1.0 contract; the
+  API version remains `1.0`.
 
 `Mapping` annotations express ownership; frozen dataclasses prevent field
 reassignment but do not recursively freeze nested dictionaries or JSON lists.
@@ -63,8 +69,34 @@ and return `PluginResult` with `RunStatus.FAILED` (suggested `stop_reason`:
 `output_error`), or let the exception escape `run` for core to mark the run failed.
 It must not report success after an output failure.
 
-These are requirements for a future sink and lifecycle implementation; the
-current protocol provides no locking, writing, or exception handling.
+`OutputWriter` implements these sink guarantees; the protocol itself provides
+no locking, writing, or exception handling. Run coordination remains future work.
+
+## OutputWriter
+
+Construct `OutputWriter(plugin, *, results_dir="results", label=None,
+common_config=None, plugin_config=None, environment=None)` with a `PluginSpec`
+and JSON configuration/metadata objects. Construction creates a fresh directory
+and each declared CSV header. `run_id` combines a UTC timestamp, sanitized label
+(or `run`), and a random suffix. An existing run directory raises
+`FileExistsError`; it is never reused. `run_id` and the absolute `artifact_dir`
+are available to the caller for constructing `RunContext`.
+
+`emit` checks exact fields, nullability and logical cell types, then writes and
+closes the stream file synchronously under a shared lock. Validation raises
+`ValueError`; I/O exceptions propagate unchanged in the calling thread. It uses
+the null/backslash encoding in `OUTPUT_SCHEMA.md`.
+
+`register_artifact` accepts existing regular files at relative POSIX paths only.
+Absolute paths (including Windows paths), parent traversal, symlink components,
+and the reserved standard filenames are rejected. Names and paths must be unique.
+Artifact paths are rechecked during finalization.
+
+`finalize(result, *, warnings=None)` builds every required summary field from
+the captured metadata and `PluginResult`, validates finite JSON values, and
+creates `summary.json` exclusively. It accepts a list of string warnings. After
+successful finalization, further emits, registrations and finalizations raise
+`ValueError`. Failed I/O may leave partial files; no rollback is promised.
 
 ## Results and statuses
 
@@ -95,8 +127,8 @@ silently be pooled with completed experiments.
 Stream names and column names must be nonempty and unique in their scope;
 plugin columns must not reuse names in `CSV_COMMON_COLUMNS`.
 `emit` must supply every declared field; unknown fields are invalid, and `None`
-is accepted only for nullable fields. Schema/type enforcement belongs to the
-future output module; these dataclasses only describe the contract.
+is accepted only for nullable fields. Schema/type enforcement belongs to
+`OutputWriter`; these dataclasses only describe the contract.
 
 `SCHEMA_VERSION` and plugin output versions use `major.minor`, independently of
 the API version. Optional output additions increment minor; removing/renaming a
