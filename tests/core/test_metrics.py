@@ -75,6 +75,23 @@ class CompletionTests(unittest.TestCase):
     def test_success_only(self):
         """Without failures, penalized and ordinary p95 agree."""
         self.assertEqual(p95_timeout_penalized([20, 10], 0, 100), p95([20, 10]))
+        self.assertAlmostEqual(p95_timeout_penalized([20, 10], 0, 100), 19.5)
+
+    def test_success_above_timeout_is_not_clipped(self):
+        """Sorted [100, 200]: .05 * 100 + .95 * 200 = 195, without clipping."""
+        self.assertAlmostEqual(p95_timeout_penalized([200], 1, 100), 195)
+
+    def test_failure_just_above_five_percent(self):
+        """19 samples: position 18 * .95 = 17.1; .9 * 20 + .1 * 100 = 28."""
+        self.assertAlmostEqual(p95_timeout_penalized(range(3, 21), 1, 100), 28)
+
+    def test_failure_at_five_percent(self):
+        """20 samples: position 19 * .95 = 18.05; .95 * 19 + .05 * 100 = 23.05."""
+        self.assertAlmostEqual(p95_timeout_penalized(range(1, 20), 1, 100), 23.05)
+
+    def test_failure_just_below_five_percent(self):
+        """21 samples: position 20 * .95 = 19 selects success 20, below timeout."""
+        self.assertAlmostEqual(p95_timeout_penalized(range(1, 21), 1, 100), 20)
 
     def test_mixed_success_and_failure(self):
         """A failure contributes a full timeout rather than elapsed time."""
@@ -143,6 +160,53 @@ class CompletionTests(unittest.TestCase):
             100,
         )
         self.assertEqual(first.success_samples_ms, (0, 10))
+
+    def test_merge_penalized_p95_interpolates(self):
+        """Sorted [10, 20, 100]: position 1.9 gives .1 * 20 + .9 * 100 = 92."""
+        merged = merge_completion_stats([
+            CompletionStats((10,), 1, 100),
+            CompletionStats((20,), 0, 100),
+        ])
+        self.assertEqual(merged, CompletionStats((10, 20), 1, 100))
+        self.assertAlmostEqual(
+            p95_timeout_penalized(
+                merged.success_samples_ms,
+                merged.failure_count,
+                merged.request_timeout_ms,
+            ),
+            92,
+        )
+
+    def test_merge_completion_in_multiple_stages(self):
+        """Grouping batches preserves raw completions, failures, and both p95s."""
+        batches = [
+            CompletionStats((1.1, 2.2), 0, 100),
+            CompletionStats((), 1, 100),
+            CompletionStats((3.3,), 0, 100),
+            CompletionStats((4.4,), 0, 100),
+        ]
+        direct = merge_completion_stats(batches)
+        grouped = merge_completion_stats([
+            merge_completion_stats(batches[:2]),
+            merge_completion_stats(batches[2:]),
+        ])
+        self.assertEqual(grouped, direct)
+        self.assertEqual(direct, CompletionStats((1.1, 2.2, 3.3, 4.4), 1, 100))
+        self.assertAlmostEqual(
+            p95(grouped.success_samples_ms), p95(direct.success_samples_ms)
+        )
+        self.assertAlmostEqual(
+            p95_timeout_penalized(
+                grouped.success_samples_ms,
+                grouped.failure_count,
+                grouped.request_timeout_ms,
+            ),
+            p95_timeout_penalized(
+                direct.success_samples_ms,
+                direct.failure_count,
+                direct.request_timeout_ms,
+            ),
+        )
 
     def test_merge_empty_batches(self):
         """Empty batches retain their declared timeout when pooled."""
@@ -280,6 +344,49 @@ class GoodputTests(unittest.TestCase):
         stats = TrafficStats(50, 0.25)
         self.assertEqual(merge_traffic_stats([stats]), stats)
 
+
+    def test_merge_traffic_in_multiple_stages(self):
+        """Grouping fractional windows preserves bytes, exposure time, and goodput."""
+        batches = [
+            TrafficStats(100_000, 0.1),
+            TrafficStats(200_000, 0.2),
+            TrafficStats(0, 0.3),
+            TrafficStats(300_000, 0.4),
+        ]
+        direct = merge_traffic_stats(batches)
+        grouped = merge_traffic_stats([
+            merge_traffic_stats(batches[:2]),
+            merge_traffic_stats(batches[2:]),
+        ])
+        self.assertEqual(direct.body_bytes, 600_000)
+        self.assertEqual(grouped.body_bytes, direct.body_bytes)
+        self.assertAlmostEqual(direct.duration_s, 1.0)
+        self.assertAlmostEqual(grouped.duration_s, direct.duration_s)
+        self.assertAlmostEqual(
+            goodput_mbps(grouped.body_bytes, grouped.duration_s),
+            goodput_mbps(direct.body_bytes, direct.duration_s),
+        )
+
+    def test_merge_post_warmup_windows_then_goodput(self):
+        """Pool 3 MB over 1.5 + 2.5 + 2 seconds, including silence, for 4 Mbps."""
+        windows = [
+            (1_000_000, 2.0, 0.5),
+            (2_000_000, 3.5, 1.0),
+            (0, 2.5, 0.5),
+            (0, 0.5, 1.0),
+        ]
+        batches = []
+        for body_bytes, measurement_seconds, warmup_s in windows:
+            stats = TrafficStats(body_bytes, max(0.0, measurement_seconds - warmup_s))
+            self.assertEqual(
+                goodput_mbps(stats.body_bytes, stats.duration_s),
+                post_warmup_goodput_mbps(body_bytes, measurement_seconds, warmup_s),
+            )
+            batches.append(stats)
+        merged = merge_traffic_stats(batches)
+        self.assertEqual(merged.body_bytes, 3_000_000)
+        self.assertAlmostEqual(merged.duration_s, 6.0)
+        self.assertAlmostEqual(goodput_mbps(merged.body_bytes, merged.duration_s), 4.0)
 
 if __name__ == "__main__":
     unittest.main()
