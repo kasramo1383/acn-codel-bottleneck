@@ -4,7 +4,7 @@ The [Phase 1 agreement](docs/PHASE_1.md) records the current scope, task owners,
 
 ## Start here
 
-- Develop the server and clients over `127.0.0.1` with native Python. Give the server a configurable bind address and port, and give the clients a configurable server URL so the same programs can run in the lab.
+- Develop the server and clients over `127.0.0.1` with native Python. Give the server a configurable bind address and port, and give the clients a configurable server URL so the same programs can run in the lab. Record the shared request schedule and load settings in the [workload guide](docs/WORKLOAD.md).
 - For routing and queue work, follow the [routed testbed runbook](docs/TOPOLOGY.md) on Linux or Ubuntu on WSL 2. Run its HTTP smoke check before bringing in the project workload.
 - For measurements and integration, use the [metric definitions](docs/METRICS.md) for calculation rules, the [module API](docs/MODULE_API.md) for Python interfaces, and the [output schema](docs/OUTPUT_SCHEMA.md) for record formats.
 
@@ -56,7 +56,7 @@ These project references are separate from the course’s four shared class pape
 
 ## Keeping the docs current
 
-Record changes to scope, ownership, or experiment design in the Phase 1 agreement. Keep commands and troubleshooting with the component they describe. Link new component guides from this README so teammates can find them from the repository root.
+Record changes to scope or ownership in the Phase 1 agreement. Use its [decision register](docs/PHASE_1.md#decision-register) to find the owner, prerequisites, and component guide for each experiment decision. Keep commands and troubleshooting with the component they describe. Link new component guides from this README.
 
 ## Project files
 

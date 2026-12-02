@@ -31,7 +31,7 @@ These tasks implement and test the core question from [PROJECT_PROPOSAL.md](PROJ
 
 Start with the [routed testbed](TOPOLOGY.md). Its HTTP smoke check lets the team verify the path without the project server or clients. Once the workload is ready, run it across the same route at default link settings to check addresses, request handling, and metric output before adding shaping.
 
-For the first drop-tail baseline, document the bottleneck egress and collect the verification evidence listed below. Use the same workload and link settings for the matched CoDel run. Keep the unowned router's policy fixed when comparing a change at the owned router.
+For the first drop-tail baseline, apply the [network profile](TOPOLOGY.md#d1-network-profile) and use the accepted workload, measurement, and run criteria from the decision register. Compare CoDel against drop-tail within each bottleneck location.
 
 ## Changes Relative to the Initial Proposal (`v0.1`)
 
@@ -42,9 +42,24 @@ Compared with the pre-meeting sketch in [PROJECT_PROPOSAL.md](PROJECT_PROPOSAL.m
 - **Explicit fault injection & drop simulation:** Workload faults (Nima) and drop simulation/evaluation (Sara) are explicit Phase 1 deliverables.
 - **Bottleneck verification ownership:** Verifying that the network is the true bottleneck is explicitly assigned to Amirreza.
 
-## Items to Pin Down During Implementation
+## Decision register
 
-- **Fault model:** Specify the exact fault types injected in the synthetic dataset (e.g., bursty spikes, stalled flows, or link/packet faults) and keep them identical between drop-tail and CoDel runs.
-- **Owned vs. unowned placement:** Document which router(s) are bottlenecks in each test topology (e.g., owned bottleneck vs. unowned bottleneck) since CoDel can only be deployed on owned routers.
-- **Drop simulation vs. queue drops:** Distinguish controlled/injected link drops (for drop evaluation) from natural queue-induced drops (buffer overflow in drop-tail and target-delay drops in CoDel).
-- **Verification evidence:** Capture link utilization, router queue depth/backlog, drop counters, and RTT inflation alongside CPU/socket stats to substantiate bottleneck verification for the Second TA Meeting.
+The owner finalizes the decision in the linked section. Teammates can propose options and implement the decision together. Keep the decision text and its status in that section.
+
+| ID | Decision | Owner | Prerequisites |
+| --- | --- | --- | --- |
+| D1 | [Network profile](TOPOLOGY.md#d1-network-profile) | Kasra | None |
+| D2 | [Workload and injected faults](WORKLOAD.md#d2-workload-and-injected-faults) | Nima | D1 |
+| D3 | [Short download measurement](METRICS.md#d3-short-download-measurement) | Sara | D2 |
+| D4 | [Bulk download measurement](METRICS.md#d4-bulk-download-measurement) | Amirreza | D2 |
+| D5 | [Run acceptance and evidence](#d5-run-acceptance-and-evidence) | Amirreza | D3 and D4 |
+
+A decision can be finalized only when every prerequisite is finalized and still current. D3 and D4 can proceed in parallel once D2 is final. To finalize an entry, record its revision (`Decided, r1` for the first version) and the prerequisite revisions it used. For example, D3 would record `Based on D2 r1`. If an upstream revision changes, downstream entries that depend on the old revision become stale until their owners review and record a new revision. Drafts are fine while prerequisites are open. Use only a current set of decisions for reported experiments.
+
+### D5 Run acceptance and evidence
+
+Status: Open.
+
+- Set the acceptance criteria for showing that the chosen link limits throughput and where queues form. Specify what to collect from both routers, unloaded and loaded RTT, and whether CPU, socket, or server logs are needed to rule out another bottleneck.
+- Decide which run failures require rejection or repetition. Use the client rules in D3 and D4. Distinguish planned application failures, injected link drops, and natural queue drops.
+- Define the repeats and the records needed to compare matched policies. Give each run its own ID and log files so it can be traced to its network profile and workload.
