@@ -117,17 +117,64 @@ and valid run statuses; do not silently pool interrupted/invalid runs.
 
 ## D3 Short download measurement
 
-Status: Open. Use the [decision register](PHASE_1.md#decision-register) to check prerequisites before finalizing.
+Status: Decided.
 
-- Pick one connection policy and one request timeout. Use them for all matched runs.
-- State when timing starts and stops and check that the full expected response arrived. Use the existing p95 and failure rules above.
+- Connection policy: open a new TCP connection for each request with
+  `Connection: close`; no keep-alive or connection pool. Each download starts
+  with a handshake and slow start and experiences the queue. Open-loop requests
+  can overlap, so a shared connection would let one slow request delay others.
+  Include connect time in the measurement.
+- Request timeout: use a 3 s (3000 ms) overall deadline per request, not a
+  per-read timeout, for all runs. Comparisons with different timeouts are not
+  allowed. A 100-packet queue at 10 Mbit/s adds about 120 ms, and a 64 KiB
+  download should finish well within 3 s even under heavy load. In the fault
+  trial, `delay_ms=5000` must time out because 3 s is less than 5 s;
+  `delay_ms=300` remains a success, only slower.
+- Timing: start a monotonic clock immediately before socket creation and
+  connect; stop when the last body byte arrives, excluding connection close.
+  Record each request's scheduled time separately from its actual start.
+  Count and report starts more than 100 ms late, and flag the run with that
+  count because the offered load is no longer matched.
+- Success: require status 200 and exactly 65536 body bytes matching
+  `Content-Length`. Anything else is an operational failure with reason
+  `timeout`, `connect_error`, `reset`, `early_eof`, `http_status`, or
+  `wrong_length`. Classify only from what the client receives, not the URL.
+  Apply the existing p95 and failure rules above.
+
+In the fault trial, about 8 of 200 requests fail (4%); since p95 marks the
+upper 5% tail, timeout-penalized p95 may barely change, so always report failure
+counts alongside both p95 values.
 
 ## D4 Bulk download measurement
 
-Status: Open. Use the [decision register](PHASE_1.md#decision-register) to check prerequisites before finalizing.
+Status: Decided.
 
-- Pick a fixed client measurement window within the bulk interval. Measure goodput from the bytes the client receives. Set a warmup only if reporting post-warmup goodput.
-- Decide how to flag early EOF. A fixed client window or the existing server log is enough to check when the transfer stopped.
+- Connection and origin: use one TCP connection for bulk and send `GET /bulk`
+  at t = 0, the same origin D2 uses for the short-download schedule. Start the
+  short and bulk clients together in each run.
+- Measurement window: use 10-110 s relative to t = 0, a 100 s window aligned
+  with the short-download schedule at 10-109.5 s. Exclude the first 10 s while
+  TCP fills the queue. The primary metric is `post_warmup_goodput_mbps` with
+  `warmup_s = 10` and `measurement_seconds = 110`; also report
+  `overall_goodput_mbps` for 0-110 s. Count only received body bytes, assigning
+  each whole chunk by its receipt time to the overall counter and, when
+  eligible, the post-warmup counter, following the counting rule above.
+- After measurement: stop counting at 110 s but keep the connection open and
+  continue receiving until the server closes it at 120 s. This keeps bulk
+  load active through the last short downloads and allows early EOF detection.
+- Bulk health: require status 200 and a normal server close near 120 s, with
+  about 1 s tolerance. If EOF, reset, or another error ends the connection
+  before 110 s, the measurement window is incomplete: report both goodput
+  metrics as `null` with reason `bulk_ended_early` and flag the run as invalid.
+  If the connection ends from 110 s up to 119 s, retain the valid goodput
+  measurements but record an `early_eof` warning.
+- Cross-check the client's received data and connection end against the
+  server log's `/bulk` row (`finished_s`, `sent_bytes`, `outcome`); flag the run
+  if they disagree.
+
+Expect goodput around 5 Mbit/s for light load and slightly below 10 Mbit/s for
+heavy load because headers and overhead are excluded; if heavy goodput is much
+lower, check the server log and router counters first under D5.
 
 ## Tests
 
