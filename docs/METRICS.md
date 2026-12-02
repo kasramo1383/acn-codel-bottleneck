@@ -147,10 +147,34 @@ counts alongside both p95 values.
 
 ## D4 Bulk download measurement
 
-Status: Open. Use the [decision register](PHASE_1.md#decision-register) to check prerequisites before finalizing.
+Status: Decided.
 
-- Pick a fixed client measurement window within the bulk interval. Measure goodput from the bytes the client receives. Set a warmup only if reporting post-warmup goodput.
-- Decide how to flag early EOF. A fixed client window or the existing server log is enough to check when the transfer stopped.
+- Connection and origin: use one TCP connection for bulk and send `GET /bulk`
+  at t = 0, the same origin D2 uses for the short-download schedule. Start the
+  short and bulk clients together in each run.
+- Measurement window: use 10-110 s relative to t = 0, a 100 s window aligned
+  with the short-download schedule at 10-109.5 s. Exclude the first 10 s while
+  TCP fills the queue. The primary metric is `post_warmup_goodput_mbps` with
+  `warmup_s = 10` and `measurement_seconds = 110`; also report
+  `overall_goodput_mbps` for 0-110 s. Count only received body bytes, assigning
+  each whole chunk by its receipt time to the overall counter and, when
+  eligible, the post-warmup counter, following the counting rule above.
+- After measurement: stop counting at 110 s but keep the connection open and
+  continue receiving until the server closes it at 120 s. This keeps bulk
+  load active through the last short downloads and allows early EOF detection.
+- Bulk health: require status 200 and a normal server close near 120 s, with
+  about 1 s tolerance. If EOF, reset, or another error ends the connection
+  before 110 s, the measurement window is incomplete: report both goodput
+  metrics as `null` with reason `bulk_ended_early` and flag the run as invalid.
+  If the connection ends from 110 s up to 119 s, retain the valid goodput
+  measurements but record an `early_eof` warning.
+- Cross-check the client's received data and connection end against the
+  server log's `/bulk` row (`finished_s`, `sent_bytes`, `outcome`); flag the run
+  if they disagree.
+
+Expect goodput around 5 Mbit/s for light load and slightly below 10 Mbit/s for
+heavy load because headers and overhead are excluded; if heavy goodput is much
+lower, check the server log and router counters first under D5.
 
 ## Tests
 
