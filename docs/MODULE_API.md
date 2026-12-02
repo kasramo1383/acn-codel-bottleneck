@@ -16,7 +16,7 @@ A future plugin exposes `get_plugin() -> PluginSpec[Config]`. It contains:
 | --- | --- |
 | `name` | Unique command name, independent of other plugins |
 | `kind` | `PluginKind.WORKLOAD`, `ANALYSIS`, or `TOOL` |
-| `api_version` | Plugin/core interface version; initially `1.0` |
+| `api_version` | Minimum required core API version; initially `1.0` |
 | `output_schema_version` | Plugin-owned records/results version; initially `1.0` |
 | `config_type` | Plugin-owned configuration class |
 | `streams` | Tuple of `CsvStream` declarations |
@@ -45,6 +45,26 @@ plugin config in a later step; this contract does not prescribe that mechanism.
 `Mapping` annotations express ownership; frozen dataclasses prevent field
 reassignment but do not recursively freeze nested dictionaries or JSON lists.
 Plugins must not mutate supplied context mappings.
+
+## OutputSink.emit concurrency and failures
+
+Multiple worker threads may call the same sink's `emit` concurrently, even for
+one stream. The sink must be thread-safe and serialize writes without interleaving
+records; ordering between concurrent calls is unspecified. `emit` is synchronous
+and may block for serialization or output I/O. Plugins must account for this delay
+and must not mutate a record during its call.
+
+A successful return means the record was written, not necessarily durably synced
+to disk. Write failures must raise an exception in the calling thread, not be
+silently dropped or deferred to a background writer. Failed writes may leave
+partial output; no rollback or safe retry is guaranteed. The plugin must forward
+worker failures to its run coordinator, stop new work, clean up workers/resources,
+and return `PluginResult` with `RunStatus.FAILED` (suggested `stop_reason`:
+`output_error`), or let the exception escape `run` for core to mark the run failed.
+It must not report success after an output failure.
+
+These are requirements for a future sink and lifecycle implementation; the
+current protocol provides no locking, writing, or exception handling.
 
 ## Results and statuses
 
@@ -78,11 +98,38 @@ plugin columns must not reuse names in `CSV_COMMON_COLUMNS`.
 is accepted only for nullable fields. Schema/type enforcement belongs to the
 future output module; these dataclasses only describe the contract.
 
-`API_VERSION` and `SCHEMA_VERSION` are independent `major.minor` strings starting
-at `1.0`. Plugin output versions follow the same format. Optional additions
-increment minor; removing/renaming a field or changing type, unit, or meaning
-increments major. Readers ignore unknown fields/columns, read columns by name,
-and treat absent optional fields as missing. Unsupported majors must be rejected
-explicitly. Runtime compatibility checks belong to later steps.
+`SCHEMA_VERSION` and plugin output versions use `major.minor`, independently of
+the API version. Optional output additions increment minor; removing/renaming a
+field or changing type, unit, or meaning increments major. Readers ignore unknown
+fields/columns, read columns by name, and treat absent optional fields as missing.
+Unsupported schema majors must be rejected explicitly.
+
+## API version compatibility
+
+`API_VERSION` is the core's provided `major.minor` interface version.
+`PluginSpec.api_version` is the minimum core API required, not the newest version
+it was tested against. Core accepts a plugin only when majors match and the core
+minor is at least the required minor (compare version components numerically).
+
+| Core API | Plugin `api_version` | Decision |
+| --- | --- | --- |
+| `1.0` | `1.0` | Accept |
+| `1.0` | `1.1` | Reject: required capability may be absent |
+| `1.1` | `1.0` | Accept: older plugin remains supported |
+| `1.1` | `1.1` | Accept |
+| `2.0` | `1.0` | Reject: different major |
+
+An API minor adds capabilities without breaking existing plugins, e.g. a context
+service that older plugins need not use. Removing/renaming interfaces, changing
+signatures incompatibly, or changing existing behavioral guarantees requires a
+major bump. These rules are separate from output schema reader compatibility.
+
+Simple recommendation: use the existing `api_version` as the minimum requirement;
+no extra metadata field is needed. A plugin requiring a context capability added
+in API `1.1` must declare `api_version="1.1"`, even if its output schema stays
+`1.0`. Merely testing on core `1.1` does not require raising the minimum.
+No runtime compatibility checks exist yet: a future loader must enforce these
+rules before calling plugin hooks, and future context additions must preserve
+older plugin usage.
 
 See `OUTPUT_SCHEMA.md` for serialization and `METRICS.md` for calculations.

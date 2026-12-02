@@ -61,10 +61,12 @@ These are requirements for a later writer/reader; no codec is implemented here.
 ## Versions and readers
 
 `schema_version` versions the shared envelope and common columns;
-`plugin.api_version` versions the code interface;
+`plugin.api_version` declares the minimum required core code-interface version;
 `plugin.output_schema_version` versions plugin records and results.
 
-Versions use `major.minor`. Adding an optional field/column is a minor change;
+Versions use `major.minor`. The following reader rules apply to shared and plugin
+output schemas, not API compatibility (see `MODULE_API.md`).
+Adding an optional field/column is a minor change;
 removing, renaming, or changing type, units, or meaning is a major change.
 Optional means a compatible reader can accept its absence in an older minor
 schema; nullable separately describes whether an existing cell can contain null.
