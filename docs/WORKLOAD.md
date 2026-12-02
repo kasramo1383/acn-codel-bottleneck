@@ -55,3 +55,48 @@ Run the fault trial once per queue policy, at light load on the owned bottleneck
 - **D3 (Sara):** short downloads are 64 KiB with `Content-Length`, so "full response arrived" means 65,536 body bytes. In the fault trial, D3's timeout decides whether `delay_ms=5000` counts as a timeout.
 - **D4 (Amirreza):** bulk runs for 0–120 s and ends when the server closes the connection. Choose the measurement window inside it, for example 10–110 s, which matches the short-download window. The server log's `/bulk` row (`finished_s`, `sent_bytes`, `outcome`) shows when the transfer actually stopped, for flagging an early EOF.
 - **Bottleneck evidence (D5):** in heavy runs, the shaped interface should carry close to 10 Mbit/s and build a backlog. If it doesn't, check the server log. `headers_s − received_s` near zero means the server replied immediately, so any delay is in the network.
+
+### Short-client implementation
+
+`netbench/clients/short.py` exports `ShortConfig`, `SPEC`, and
+`run(ctx, config) -> PluginResult`. It uses only the standard library. The
+D2/D3 defaults are 200 requests, 0.5 s apart starting at 10 s, 65,536 body bytes,
+with a 3000 ms overall deadline and a fresh `Connection: close` connection for
+every request. Set `fault_trial=True` for the exact rotation above. Classification
+uses received status, headers, body, and socket errors, not the requested fault.
+
+For integration, pass a shared absolute monotonic `origin_s` in `ShortConfig`
+when coordinating with the bulk client. If omitted, the origin is sampled on
+entry to `run`. Scheduling is open loop: outstanding downloads do not postpone
+later starts. Cancellation stops pending work and closes active connections;
+cancelled and never-started requests do not enter either p95 or failure rate.
+Starts more than 100 ms late are counted and flag the run as `invalid` with
+`late_starts`, as required by D3.
+
+Core owns output: create `OutputWriter(SPEC, plugin_config=asdict(config), ...)`,
+use its `run_id` and `artifact_dir` in a `RunContext`, then call
+`writer.finalize(run(ctx, config))`. `run` does not finalize the writer.
+`short_requests.csv` records relative scheduled/start times, lateness, status,
+failure reason, HTTP status, body bytes, actual elapsed time, and nullable
+successful completion time. Rows are buffered until downloads settle and emitted
+through `ctx.output`, so synchronous output I/O does not delay scheduled starts.
+The returned results include both p95 metrics, counts, failure rate/reasons,
+cancellation/never-started counts, deadline, and late-start count. An operational
+request failure alone does not make the entire run fail; output errors propagate.
+
+Count/timing/deadline overrides are for development and fast tests, not changes
+to the decided experiment. Matched D3 experiments must retain the 3000 ms deadline.
+`SPEC` provides plugin registration metadata and parser hooks, not a standalone CLI.
+
+```sh
+python3 -m unittest tests.clients.test_short -v
+```
+
+The integration tests use a real local `netbench.server.TrafficServer`, an
+ephemeral port, and small schedules. They require permission to create localhost
+TCP sockets. `ShortUnitTests` also exercises output, metrics, faults, cancellation,
+open-loop overlap, and overall deadlines with an in-memory transport:
+
+```sh
+python3 -m unittest tests.clients.test_short.ShortUnitTests -v
+```
