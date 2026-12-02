@@ -64,3 +64,12 @@ The first-meeting score is **30 shared points + 70 individual points**. Each stu
 
 - [Phase 1 task breakdown](docs/PHASE_1.md)
 - [Proposal](docs/PROJECT_PROPOSAL.md)
+- [Traffic server](docs/TRAFFIC.md)
+- [Module API](docs/MODULE_API.md) · [Output schema](docs/OUTPUT_SCHEMA.md) · [Metrics](docs/METRICS.md)
+
+## Quick start
+
+```sh
+python3 -m netbench.server --port 8080      # serve /short and /bulk
+python3 -m unittest discover -s tests -v    # tests
+```
