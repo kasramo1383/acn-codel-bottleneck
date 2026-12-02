@@ -122,7 +122,12 @@ def goodput_mbps(body_bytes: int, duration_s: float) -> float | None:
 def post_warmup_goodput_mbps(
     post_warmup_body_bytes: int, measurement_seconds: float, warmup_s: float
 ) -> float | None:
-    """Calculate goodput from already-counted post-warmup bytes and time."""
+    """Calculate goodput from already-counted post-warmup bytes and time.
+
+    When measurement_seconds <= warmup_s, callers must supply zero bytes;
+    None then means insufficient_measurement_window. Positive bytes without
+    a positive window remain invalid, rather than being silently discarded.
+    """
     _nonnegative_finite(measurement_seconds, "measurement_seconds")
     _nonnegative_finite(warmup_s, "warmup_s")
     duration_s = max(0.0, measurement_seconds - warmup_s)

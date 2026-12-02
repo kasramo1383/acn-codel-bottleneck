@@ -67,16 +67,30 @@ negative duration, and nonfinite duration are invalid and raise `ValueError`.
 uses `max(0, measurement_seconds - warmup_s)` as its duration. Both durations
 must be finite and nonnegative. Zero warmup gives the overall window. A run
 ending at or before warmup returns `None` when post-warmup bytes are zero; the
-future plugin must report `insufficient_measurement_window` as the reason.
+future plugin must report JSON `null` with `insufficient_measurement_window`
+as the reason.
 Nonzero post-warmup bytes without a positive window are inconsistent and rejected.
 
 Caller counts post-warmup bytes during receipt, with a common origin before
-connection start. Each chunk delivered at or after `start + warmup_s` belongs
-entirely to the second counter. No packet-level timing or proportional splitting
-is inferred, and rows must not simply be subtracted from sampled CSV data. Both
-windows share the same end, including trailing silence. This function accepts
-already-counted bytes: it does not implement receipt or a clock. A fixed warmup
-does not guarantee steady state, so the metric is named post-warmup.
+connection start. Only when `measurement_seconds > warmup_s` does each chunk
+delivered at or after `start + warmup_s` and no later than measurement end
+belong entirely to the second counter. If measurement ends at or before the
+warmup boundary, the post-warmup window is empty and its counter must stay zero,
+even for a chunk delivered exactly at that boundary. Overall body bytes still
+include that chunk. No packet-level timing or proportional splitting is inferred,
+and rows must not simply be subtracted from sampled CSV data. Both windows share
+the same end, including trailing silence. This function accepts already-counted
+bytes: it does not implement receipt or a clock, reset counters, or return a
+reason field; the caller applies this counting rule and reports the reason.
+A fixed warmup does not guarantee steady state, so the metric is named post-warmup.
+
+For example, with times in seconds relative to start, a 100-byte chunk received
+at `2`, measurement ending at `2`, and `warmup_s = 2` all coincide. Overall body
+bytes are `100`, but post-warmup body bytes are `0` because the post-warmup
+window is empty. `post_warmup_goodput_mbps(0, 2, 2)` returns `None`, reported as
+`null` with reason `insufficient_measurement_window`, without an error.
+Passing `(100, 2, 2)` instead violates the counting rule and still raises
+`ValueError`; the function must not silently accept positive bytes in zero time.
 
 ## Merging statistics
 

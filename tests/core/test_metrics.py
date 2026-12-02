@@ -199,12 +199,51 @@ class GoodputTests(unittest.TestCase):
         self.assertEqual(post_warmup_goodput_mbps(1_000_000, 2, 0), 4)
 
     def test_no_post_warmup_window(self):
-        """Finishing before or exactly at warmup produces no second rate."""
-        for duration in (0, 1, 2):
-            with self.subTest(duration=duration):
-                self.assertIsNone(post_warmup_goodput_mbps(0, duration, 2))
+        """An empty post-warmup counter produces no rate without a window."""
+        for duration, warmup in ((0, 0), (0, 2), (1, 2), (2, 2)):
+            with self.subTest(duration=duration, warmup=warmup):
+                self.assertIsNone(post_warmup_goodput_mbps(0, duration, warmup))
+
+    def test_chunk_at_warmup_and_measurement_end(self):
+        """Coincident chunk, end, and warmup times leave the second counter empty."""
+        measurement_seconds = 2
+        warmup_s = 2
+        chunks = [(2, 100)]
+        body_bytes = sum(chunk_bytes for _, chunk_bytes in chunks)
+        post_warmup_body_bytes = sum(
+            chunk_bytes for received_s, chunk_bytes in chunks
+            if measurement_seconds > warmup_s
+            and warmup_s <= received_s <= measurement_seconds
+        )
+        self.assertEqual(body_bytes, 100)
+        self.assertEqual(post_warmup_body_bytes, 0)
+        self.assertIsNone(post_warmup_goodput_mbps(
+            post_warmup_body_bytes, measurement_seconds, warmup_s
+        ))
+
+    def test_measurement_ends_before_warmup(self):
+        """Chunks received before warmup count only toward overall goodput."""
+        measurement_seconds = 1
+        warmup_s = 2
+        chunks = [(0.5, 40), (1, 60)]
+        body_bytes = sum(chunk_bytes for _, chunk_bytes in chunks)
+        post_warmup_body_bytes = sum(
+            chunk_bytes for received_s, chunk_bytes in chunks
+            if measurement_seconds > warmup_s
+            and warmup_s <= received_s <= measurement_seconds
+        )
+        self.assertEqual(body_bytes, 100)
+        self.assertEqual(post_warmup_body_bytes, 0)
+        self.assertIsNone(post_warmup_goodput_mbps(
+            post_warmup_body_bytes, measurement_seconds, warmup_s
+        ))
+
+    def test_positive_bytes_without_post_warmup_window(self):
+        """Positive post-warmup bytes in zero time remain inconsistent."""
+        for duration, warmup in ((0, 0), (0, 2), (1, 2), (2, 2)):
+            with self.subTest(duration=duration, warmup=warmup):
                 with self.assertRaises(ValueError):
-                    post_warmup_goodput_mbps(1, duration, 2)
+                    post_warmup_goodput_mbps(100, duration, warmup)
 
     def test_silent_post_warmup_window(self):
         """An existing post-warmup window with no bytes has rate zero."""
