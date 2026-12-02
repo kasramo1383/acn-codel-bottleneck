@@ -4,8 +4,9 @@
 
 `netbench/core/contracts.py` contains declarations only. The separate
 `netbench/core/output.py` implements `OutputWriter`, the synchronous output sink.
-There is no registry, CLI, configuration loader, clock, lifecycle, transport,
-or workload here. `Clock`, `Cancellation`, and `OutputSink` are typing protocols.
+`netbench/core/runtime.py` implements `SystemClock` and `CancellationFlag`.
+There is no registry, CLI, configuration loader, lifecycle, transport, or
+workload here. `Clock`, `Cancellation`, and `OutputSink` are typing protocols.
 Importing these modules performs no I/O or background work.
 The implementation uses only Python's standard library; Python 3.10+ is required.
 
@@ -35,9 +36,12 @@ plugin config in a later step; this contract does not prescribe that mechanism.
 - `common_config`: read-only view by contract of effective common JSON settings.
 - `clock`: `monotonic()` returns seconds; `utc_now()` returns aware UTC datetime;
   `wait_until(deadline)` accepts an absolute monotonic deadline. These methods
-  define an injectable interface only. Cancellation-aware waiting is future work.
+  are implemented by `SystemClock`; nonfinite deadlines raise `ValueError`, and
+  elapsed deadlines return immediately. Cancellation-aware waiting is future work.
 - `cancellation`: read-only `cancelled` flag and optional `reason`. Plugins must
   stop new work and clean up in-flight work when cancellation is observed.
+  `CancellationFlag.cancel(reason=None)` is thread-safe and preserves the first
+  request, including an absent or empty reason; later calls do nothing.
 - `output`: `emit(stream, record)` accepts plugin fields only. Core adds common
   columns. `register_artifact(name, path, media_type)` declares an existing
   ancillary file with a run-relative path; it does not write that file.
