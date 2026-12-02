@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from logging import Logger
+from pathlib import Path
 import unittest
 from unittest.mock import Mock
 
@@ -96,6 +97,7 @@ class ContractTests(unittest.TestCase):
             cancellation=cancellation,
             output=output,
             logger=Logger("test-plugin"),
+            artifact_dir=Path("results/test-run"),
         )
         parser = ArgumentParser()
         plugin.configure_parser(parser)

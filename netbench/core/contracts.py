@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
 from logging import Logger
+from pathlib import Path
 from typing import Callable, Generic, Mapping, Protocol, TypeAlias, TypeVar
 
 
@@ -132,6 +133,7 @@ class RunContext:
     cancellation: Cancellation
     output: OutputSink
     logger: Logger
+    artifact_dir: Path
 
 
 @dataclass(frozen=True)
