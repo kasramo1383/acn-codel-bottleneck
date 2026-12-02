@@ -12,7 +12,19 @@ python3 -m netbench.server --port 8080      # --host 0.0.0.0, --log server_reque
 ```
 
 Run it on the server side of the bottleneck, so that responses cross the
-shaped link toward the clients.
+shaped link toward the clients. In the [routed lab](TOPOLOGY.md), run it from
+the repo root:
+
+```sh
+sudo ip netns exec acn-server python3 -m netbench.server --host 10.77.1.1 --port 8080
+```
+
+The clients, in `acn-client`, use `http://10.77.1.1:8080`. The log file is
+owned by root because the server runs under `sudo`.
+
+The experiment's actual sizes, schedule, loads and fault trial are decision
+D2 in [WORKLOAD.md](WORKLOAD.md). This guide covers only what the server can
+do. Keep injected faults out of the main queue comparison.
 
 ## Endpoints
 
