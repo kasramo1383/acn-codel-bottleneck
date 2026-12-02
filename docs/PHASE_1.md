@@ -27,6 +27,12 @@ These tasks implement and test the core question from [PROJECT_PROPOSAL.md](PROJ
 6. **AQM Comparison (`CoDel simulation` — Kasra):** Applies CoDel on the controlled/owned router(s) in the same topologies and runs matched experiments against the drop-tail baseline.
 7. **Loss Analysis (`Drop evaluation` — Sara):** Simulates drops and evaluates how packet drops affect short-flow p95 completion time and bulk throughput under both queue policies.
 
+## Integration handoff
+
+Start with the [routed testbed](TOPOLOGY.md). Its HTTP smoke check lets the team verify the path without the project server or clients. Once the workload is ready, run it across the same route at default link settings to check addresses, request handling, and metric output before adding shaping.
+
+For the first drop-tail baseline, document the bottleneck egress and collect the verification evidence listed below. Use the same workload and link settings for the matched CoDel run. Keep the unowned router's policy fixed when comparing a change at the owned router.
+
 ## Changes Relative to the Initial Proposal (`v0.1`)
 
 Compared with the pre-meeting sketch in [PROJECT_PROPOSAL.md](PROJECT_PROPOSAL.md):

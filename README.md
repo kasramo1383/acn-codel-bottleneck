@@ -1,13 +1,19 @@
 # Team Project · CoDel and Drop-Tail at a Shared TCP Bottleneck
 
-This README is the working guide for our team project. The [proposal](docs/PROJECT_PROPOSAL.md) has the initial research question, method, candidate references, and questions for the first TA meeting. The TA-agreed checkpoint and Phase 1 task breakdown are recorded in [PHASE_1.md](docs/PHASE_1.md).
+The [Phase 1 agreement](docs/PHASE_1.md) records the current scope, task owners, and open experiment decisions. The [original proposal](docs/PROJECT_PROPOSAL.md) preserves the design we brought to the first TA meeting.
+
+## Start here
+
+- Develop the server and clients over `127.0.0.1` with native Python. Give the server a configurable bind address and port, and give the clients a configurable server URL so the same programs can run in the lab.
+- For routing and queue work, follow the [routed testbed runbook](docs/TOPOLOGY.md) on Linux or Ubuntu on WSL 2. Run its HTTP smoke check before bringing in the project workload.
+- For measurements and integration, use the [metric definitions](docs/METRICS.md) for calculation rules, the [module API](docs/MODULE_API.md) for Python interfaces, and the [output schema](docs/OUTPUT_SCHEMA.md) for record formats.
 
 ## Project at a glance
 
 **Area:** Packet Networks & End-to-End Protocols  
 **Question:** Under light and heavy background load, how does CoDel compared with drop-tail affect the 95th-percentile completion time of short TCP downloads and the throughput of a competing bulk download?
 
-We plan to create a shared, fixed-capacity bottleneck in a Linux VM. The server sends a short-download workload and a competing bulk transfer through that bottleneck. We compare CoDel and drop-tail at both load levels, keeping TCP settings, link capacity, base RTT, packet limit, and request schedule matched between policies. We repeat runs and report variation. Queue backlog and drop counts help explain client measurements.
+We plan to create a shared, fixed-capacity bottleneck in the routed Linux testbed, which runs on Ubuntu under WSL 2. The server sends a short-download workload and a competing bulk transfer through that bottleneck. We compare CoDel and drop-tail at both load levels, keeping TCP settings, link capacity, base RTT, packet limit, and request schedule matched between policies. We repeat runs and report variation. Queue backlog and drop counts help explain client measurements.
 
 ```text
 Server → Shared bottleneck router/queue → Limited-capacity link → Client-side network
@@ -39,12 +45,6 @@ The primary cells form the core question: change the router’s queue policy and
 
 Each member owns one domain and one design aspect to understand and defend. These roles guide preparation and integration; they are not independent subprojects. Everyone should understand how the router, workload, and client measurements fit together.
 
-### Kasra’s role: bottleneck router and queue management
-
-Your part is the shared constrained link and the queue in front of it. You configure whether that queue uses drop-tail or CoDel, verify that the interface is actually the bottleneck, and collect backlog/drop evidence. Nima creates the traffic; Sara measures short-download completion times; Amirreza measures bulk throughput. Your router evidence helps explain why those outcomes changed or did not change.
-
-**First proposed deliverable (pre-meeting):** run the drop-tail baseline under both load levels and show that the intended interface limits throughput and develops sustained backlog under heavy load. For the confirmed Phase 1 task assignments (including multi-link/routing, owned vs. unowned routers, and CoDel simulation), see [PHASE_1.md](docs/PHASE_1.md).
-
 ## References to start with
 
 - Nichols and Jacobson, [*Controlling Queue Delay* (2012)](https://doi.org/10.1145/2208917.2209336): introduces CoDel and the distinction between short-lived useful bursts and persistent queueing delay.
@@ -54,11 +54,9 @@ Your part is the shared constrained link and the queue in front of it. You confi
 
 These project references are separate from the course’s four shared class papers. During each of the three project phases, each student must study at least one project-specific research paper and explain how it informs a decision or interpretation.
 
-## First TA meeting
+## Keeping the docs current
 
-Present the problem, question, selected matrix cells, baseline, metrics, and why the single-bottleneck scope is feasible. Discuss alternatives and the largest uncertainty: whether the testbed creates a sustained queue at the intended interface. Ask the TA to confirm the comparison and queue limits, the Phase 1 owners and checkable deliverables, and the evidence required at the next meeting. Agreed Phase 1 decisions are recorded in [PHASE_1.md](docs/PHASE_1.md).
-
-The first-meeting score is **30 shared points + 70 individual points**. Each student may be asked about the whole proposal, with emphasis on their domain and design aspect. Completed code is not required for that meeting.
+Record changes to scope, ownership, or experiment design in the Phase 1 agreement. Keep commands and troubleshooting with the component they describe. Link new component guides from this README so teammates can find them from the repository root.
 
 ## Project files
 
