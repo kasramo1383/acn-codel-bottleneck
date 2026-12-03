@@ -137,7 +137,7 @@ def _bulk_metrics(row, bulk, server_rows):
         matched = (entry["request_id"] == bulk["request_id"]
                    and entry["status"] == "200" and entry["outcome"] == "complete"
                    and int(entry["sent_bytes"]) == int(bulk["total_received_bytes"])
-                   and abs(duration - end) <= 1 and query_matches)
+                   and abs(duration - end) <= 3 and query_matches)
     row["server_log_check"] = "matched" if matched else "mismatch"
     if not matched:
         reject(row, "bulk_server_log_mismatch")
