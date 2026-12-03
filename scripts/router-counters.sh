@@ -20,6 +20,8 @@ printf 'snapshot_start_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
 printf 'namespace=%s interface=%s\n' "$namespace" "$interface"
 printf '\n--- tc -s qdisc ---\n'
 ip netns exec "$namespace" tc -s qdisc show dev "$interface"
+printf '\n--- tc -s class ---\n'
+ip netns exec "$namespace" tc -s class show dev "$interface"
 printf '\n--- ip -s link ---\n'
 ip -n "$namespace" -s link show dev "$interface"
 printf '\nsnapshot_end_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"

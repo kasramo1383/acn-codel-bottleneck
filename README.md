@@ -8,6 +8,29 @@ The [Phase 1 agreement](docs/PHASE_1.md) records the current scope, task owners,
 - For routing and queue work, follow the [routed testbed runbook](docs/TOPOLOGY.md) on Linux or Ubuntu on WSL 2. Run its HTTP smoke check before bringing in the project workload.
 - For measurements and integration, use the [metric definitions](docs/METRICS.md) for calculation rules, the [module API](docs/MODULE_API.md) for Python interfaces, and the [output schema](docs/OUTPUT_SCHEMA.md) for record formats.
 
+## D5 experiment handoff
+
+The main experiment tooling is ready for lab execution; no lab verification is
+claimed yet. Follow the [step-by-step campaign guide](docs/EXPERIMENTS.md) for
+setup, per-attempt D1 reset, fresh server logs, baseline verification, rejection
+and replacement handling, and archival. The runner uses the existing `pair` CLI
+with one shared origin and read-only timed router snapshots; it never escalates
+privileges or changes the queue configuration.
+
+```bash
+python3 -m netbench.experiments plan --output results/phase1/plan.json
+python3 -m netbench.experiments --help
+python3 -m unittest discover -v
+```
+
+`plan` creates the 18 original main attempts (three repetitions in six cells),
+with alternating policy order and unique attempt IDs. `run` launches one pair
+and collects evidence. `evaluate` retains one CSV row for every attempt,
+including rejections; `replace` links a fresh attempt to its rejected predecessor;
+`summarize` reports accepted per-run values and median/min-max per cell. Pending
+slots and incomplete cells are explicit. Fault and packet-drop trials stay out
+of the main table. See the guide for complete commands and artifact paths.
+
 ## Project at a glance
 
 **Area:** Packet Networks & End-to-End Protocols  
