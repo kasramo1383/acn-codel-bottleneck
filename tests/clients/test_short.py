@@ -90,6 +90,21 @@ class ShortTests(unittest.TestCase):
         self.assertEqual(len(server_rows), 3)
         self.assertEqual(len({row["client"] for row in server_rows}), 3)
 
+    def test_attempt_prefix_matches_wire_ids_and_csv_across_runs(self):
+        prefix = "attempt /&?-"
+        _, rows = self.execute(replace(self.config, request_id_prefix=prefix))
+        _, other = self.execute(replace(self.config, request_id_prefix="next-"))
+        self.assertEqual([row["request_id"] for row in rows], [prefix + f"s{index}" for index in range(3)])
+        self.assertFalse({row["request_id"] for row in rows} & {row["request_id"] for row in other})
+        deadline = time.monotonic() + 1
+        while time.monotonic() < deadline:
+            records = list(csv.DictReader(StringIO(self.log.getvalue())))
+            if len(records) == 6:
+                break
+            time.sleep(0.001)
+        self.assertEqual({row["request_id"] for row in records},
+                         {row["request_id"] for row in rows + other})
+
     def test_open_loop_does_not_wait_for_prior_response(self):
         def path(index, fault_trial):
             suffix = "&delay_ms=300" if index == 0 else ""

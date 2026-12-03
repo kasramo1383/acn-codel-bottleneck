@@ -26,6 +26,7 @@ class ShortConfig:
     request_timeout_ms: float = 3000.0
     fault_trial: bool = False
     origin_s: float | None = None
+    request_id_prefix: str = ""
 
 
 STREAM = CsvStream("short_requests", (
@@ -68,6 +69,8 @@ def validate(config: ShortConfig) -> None:
         raise ValueError("request_timeout_ms must be positive")
     if not isinstance(config.fault_trial, bool):
         raise ValueError("fault_trial must be boolean")
+    if not isinstance(config.request_id_prefix, str):
+        raise ValueError("request_id_prefix must be a string")
 
 
 def request_path(index: int, fault_trial: bool) -> str:
@@ -89,8 +92,11 @@ async def _download(ctx, config, index, row, started):
     try:
         reader, writer = await asyncio.open_connection(url.hostname, url.port or 80)
         connected = True
+        path = request_path(index, config.fault_trial)
+        if config.request_id_prefix:
+            path = path.replace(f"id=s{index}&", urlencode({"id": row["request_id"]}) + "&", 1)
         request = (
-            f"GET {request_path(index, config.fault_trial)} HTTP/1.1\r\n"
+            f"GET {path} HTTP/1.1\r\n"
             f"Host: {url.netloc}\r\nConnection: close\r\n\r\n"
         )
         writer.write(request.encode("ascii"))
@@ -142,7 +148,7 @@ async def _one(ctx, config, origin, index):
         return None
     started = ctx.clock.monotonic()
     row = dict(
-        request_id=f"s{index}", scheduled_s=scheduled, started_s=started - origin,
+        request_id=f"{config.request_id_prefix}s{index}", scheduled_s=scheduled, started_s=started - origin,
         start_lateness_ms=max(0.0, (started - origin - scheduled) * 1000),
         status=RequestStatus.FAILED.value, reason=None, http_status=None,
         body_bytes=0, elapsed_ms=0.0, completion_ms=None,
@@ -237,6 +243,7 @@ def configure_parser(parser: ArgumentParser) -> None:
     parser.add_argument("--start-delay-s", type=float, default=10.0)
     parser.add_argument("--request-timeout-ms", type=float, default=3000.0)
     parser.add_argument("--fault-trial", action="store_true")
+    parser.add_argument("--request-id-prefix", default="")
     parser.add_argument("--origin-s", type=float)
 
 
