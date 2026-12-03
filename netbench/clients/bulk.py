@@ -29,6 +29,7 @@ class BulkConfig:
     timeout_s: float = 5.0
     chunk_size: int = 65536
     server_log: Path | None = None
+    start_monotonic: float | None = None
 
 
 BULK_STREAM = CsvStream("bulk", (
@@ -45,6 +46,11 @@ BULK_STREAM = CsvStream("bulk", (
 
 def validate(config: BulkConfig) -> None:
     """Reject invalid settings before any network or output activity."""
+    if config.start_monotonic is not None:
+        value = config.start_monotonic
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value)):
+            raise ValueError("start_monotonic must be finite or None")
     url = urlsplit(config.server_url)
     if (url.scheme != "http" or not url.hostname or url.username is not None
             or url.password is not None or url.path not in ("", "/")
@@ -117,8 +123,22 @@ def run(ctx: RunContext, config: BulkConfig) -> PluginResult:
     response = transport = None
     done = Event()
     timed_out = Event()
-    start = ctx.clock.monotonic()
+    start = (ctx.clock.monotonic() if config.start_monotonic is None
+             else config.start_monotonic)
     deadline = start + config.duration_s + config.close_tolerance_s + config.timeout_s
+    connect_finished = Event()
+    connect_abandoned = Event()
+    connect_errors = []
+
+    def connect():
+        try:
+            connection.connect()
+        except Exception as exc:
+            connect_errors.append(exc)
+        finally:
+            connect_finished.set()
+            if connect_abandoned.is_set():
+                connection.close()
 
     def watch():
         while not done.wait(0.01):
@@ -136,10 +156,18 @@ def run(ctx: RunContext, config: BulkConfig) -> PluginResult:
     watcher = Thread(target=watch, daemon=True)
     watcher.start()
     try:
-        if not ctx.cancellation.cancelled:
-            connection.connect()
-            transport = connection.sock
+        while not ctx.cancellation.cancelled and ctx.clock.monotonic() < start:
+            ctx.clock.wait_until(min(start, ctx.clock.monotonic() + 0.01))
+        if not ctx.cancellation.cancelled and not timed_out.is_set():
+            connector = Thread(target=connect, daemon=True)
+            connector.start()
+            while not connect_finished.wait(0.01):
+                if ctx.cancellation.cancelled or timed_out.is_set():
+                    break
             if not ctx.cancellation.cancelled and not timed_out.is_set():
+                if connect_errors:
+                    raise connect_errors[0]
+                transport = connection.sock
                 connection.request("GET", "/bulk?" + urlencode(query))
                 response = connection.getresponse()
                 http_status = response.status
@@ -167,9 +195,11 @@ def run(ctx: RunContext, config: BulkConfig) -> PluginResult:
         elapsed = max(0.0, ctx.clock.monotonic() - start)
         done.set()
         watcher.join()
+        connect_abandoned.set()
         if response is not None:
             response.close()
-        connection.close()
+        if connect_finished.is_set():
+            connection.close()
         if transport is not None:
             transport.close()
 
@@ -210,6 +240,7 @@ def run(ctx: RunContext, config: BulkConfig) -> PluginResult:
         "cancellation_reason": ctx.cancellation.reason,
         "warmup_s": config.warmup_s,
         "measurement_seconds": config.measurement_seconds,
+        "start_monotonic": start,
     })
 
 
@@ -218,6 +249,7 @@ def configure_parser(parser: ArgumentParser) -> None:
     parser.add_argument("--load", choices=("light", "heavy"), default="heavy")
     parser.add_argument("--request-id", default="bulk")
     parser.add_argument("--server-log", type=Path)
+    parser.add_argument("--start-monotonic", type=float)
     for name in ("warmup_s", "measurement_seconds", "duration_s",
                  "close_tolerance_s", "timeout_s"):
         parser.add_argument("--" + name.replace("_", "-"), type=float,

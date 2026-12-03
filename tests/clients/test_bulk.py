@@ -12,6 +12,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs
 
 from netbench.clients.bulk import BulkConfig, get_plugin, run, validate
@@ -219,6 +220,9 @@ class BulkConfigTests(unittest.TestCase):
         self.assertEqual(BulkConfig(**vars(parser.parse_args([]))), BulkConfig())
         validate(BulkConfig())
         for changes in ({"warmup_s": True}, {"measurement_seconds": float("nan")},
+                        {"start_monotonic": True},
+                        {"start_monotonic": float("inf")},
+                        {"start_monotonic": "100"},
                         {"warmup_s": 110}, {"duration_s": 100},
                         {"chunk_size": 0}, {"chunk_size": True},
                         {"load": "medium"}, {"timeout_s": 0},
@@ -228,6 +232,144 @@ class BulkConfigTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 validate(replace(BulkConfig(), **changes))
 
+
+class BulkControlledTests(unittest.TestCase):
+    def context(self, clock):
+        return RunContext(
+            run_id="controlled", common_config={}, clock=clock,
+            cancellation=CancellationFlag(), output=Mock(),
+            logger=logging.getLogger("bulk-test"), artifact_dir=Path("."))
+
+    def test_exact_goodput_boundaries_with_shared_origin(self):
+        clock = Mock()
+        clock.monotonic.return_value = 1002.0
+        ctx = self.context(clock)
+        response = Mock(status=200)
+        response.getheader.return_value = None
+        chunks = iter(((9.999, 11), (10.0, 13), (10.001, 17),
+                       (109.999, 19), (110.0, 23), (110.001, 29),
+                       (119.0, 31), (120.0, 0)))
+
+        def read_chunk(size):
+            elapsed, count = next(chunks)
+            clock.monotonic.return_value = 1000.0 + elapsed
+            return b"x" * count
+
+        response.read1.side_effect = read_chunk
+        with patch("netbench.clients.bulk.http.client.HTTPConnection") as factory:
+            factory.return_value.getresponse.return_value = response
+            result = run(ctx, BulkConfig(start_monotonic=1000.0))
+        self.assertEqual(result.status, RunStatus.SUCCESS)
+        metrics = result.results
+        self.assertEqual(metrics["start_monotonic"], 1000.0)
+        self.assertEqual(metrics["elapsed_s"], 120.0)
+        self.assertEqual(metrics["body_bytes"], 83)
+        self.assertEqual(metrics["post_warmup_body_bytes"], 72)
+        self.assertEqual(metrics["total_received_bytes"], 143)
+        self.assertEqual(metrics["overall_goodput_mbps"], 8 * 83 / 110 / 1e6)
+        self.assertEqual(metrics["post_warmup_goodput_mbps"], 8 * 72 / 100 / 1e6)
+        ctx.output.emit.assert_called_once()
+
+    def test_future_origin_waits_before_connect(self):
+        clock = Mock()
+        clock.monotonic.return_value = 50.0
+        clock.wait_until.side_effect = lambda deadline: setattr(
+            clock.monotonic, "return_value", deadline)
+        ctx = self.context(clock)
+        with patch("netbench.clients.bulk.http.client.HTTPConnection") as factory:
+            connection = factory.return_value
+            connection.connect.side_effect = lambda: self.assertEqual(
+                clock.monotonic(), 50.05)
+            connection.getresponse.return_value.status = 503
+            result = run(ctx, BulkConfig(start_monotonic=50.05))
+        connection.connect.assert_called_once()
+        self.assertEqual(result.results["start_monotonic"], 50.05)
+        self.assertEqual(result.results["elapsed_s"], 0.0)
+
+    def test_automatic_origin_is_persisted_in_summary(self):
+        ctx = self.context(SystemClock())
+        with tempfile.TemporaryDirectory() as temporary:
+            writer = OutputWriter(get_plugin(), results_dir=Path(temporary))
+            ctx = replace(ctx, output=writer, artifact_dir=writer.artifact_dir)
+            before = ctx.clock.monotonic()
+            with patch("netbench.clients.bulk.http.client.HTTPConnection") as factory:
+                factory.return_value.getresponse.return_value.status = 503
+                result = run(ctx, BulkConfig())
+            after = ctx.clock.monotonic()
+            writer.finalize(result, warnings=result.results["warnings"])
+            summary = json.loads((writer.artifact_dir / "summary.json").read_text())
+        origin = summary["results"]["start_monotonic"]
+        self.assertEqual(origin, result.results["start_monotonic"])
+        self.assertGreaterEqual(origin, before)
+        self.assertLessEqual(origin, after)
+
+    def test_cancellation_while_waiting_for_origin_never_connects(self):
+        clock = Mock()
+        clock.monotonic.return_value = 50.0
+        ctx = self.context(clock)
+        clock.wait_until.side_effect = lambda deadline: ctx.cancellation.cancel()
+        with patch("netbench.clients.bulk.http.client.HTTPConnection") as factory:
+            result = run(ctx, BulkConfig(start_monotonic=60.0))
+        factory.return_value.connect.assert_not_called()
+        self.assertEqual(result.status, RunStatus.INTERRUPTED)
+        self.assertEqual(result.results["start_monotonic"], 60.0)
+
+    def test_connect_errors_are_transferred_to_caller(self):
+        for error in (OSError("connection failed"), RuntimeError("unexpected")):
+            with self.subTest(error=type(error).__name__):
+                ctx = self.context(SystemClock())
+                with patch("netbench.clients.bulk.http.client.HTTPConnection") as factory:
+                    connection = factory.return_value
+                    connection.connect.side_effect = error
+                    if isinstance(error, OSError):
+                        result = run(ctx, BulkConfig())
+                        self.assertEqual(result.status, RunStatus.INVALID)
+                        self.assertEqual(result.results["connection_error"], "OSError")
+                    else:
+                        with self.assertRaisesRegex(RuntimeError, "unexpected"):
+                            run(ctx, BulkConfig())
+                connection.request.assert_not_called()
+                connection.close.assert_called()
+
+    def test_cancellation_does_not_wait_for_connect_and_closes_late_socket(self):
+        entered = threading.Event()
+        release = threading.Event()
+        closed = threading.Event()
+        ctx = self.context(SystemClock())
+
+        def blocked_connect():
+            entered.set()
+            release.wait()
+
+        def cancel_connect():
+            if entered.wait(1):
+                ctx.cancellation.cancel("stop during connect")
+
+        with patch("netbench.clients.bulk.http.client.HTTPConnection") as factory:
+            connection = factory.return_value
+            connection.connect.side_effect = blocked_connect
+            connection.close.side_effect = closed.set
+            canceller = threading.Thread(target=cancel_connect)
+            canceller.start()
+            fallback = threading.Timer(2, release.set)
+            fallback.start()
+            try:
+                started = time.monotonic()
+                result = run(ctx, BulkConfig(timeout_s=30))
+                self.assertLess(time.monotonic() - started, 0.5)
+                self.assertFalse(release.is_set())
+                self.assertEqual(result.status, RunStatus.INTERRUPTED)
+                self.assertEqual(result.stop_reason, "cancelled")
+                self.assertIsNone(result.results["overall_goodput_mbps"])
+                self.assertIsNone(result.results["post_warmup_goodput_mbps"])
+                connection.request.assert_not_called()
+            finally:
+                release.set()
+                fallback.cancel()
+                fallback.join()
+                canceller.join()
+            self.assertTrue(closed.wait(1))
+            connection.request.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()
