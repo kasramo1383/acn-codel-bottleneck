@@ -25,7 +25,7 @@ These tasks implement and test the core question from [PROJECT_PROPOSAL.md](PROJ
 4. **Sanity Check (`Bottleneck verification` — Amirreza):** Proves with measurement evidence that the intended network link/queue—not client/server CPU, disk, or application overhead—is the active bottleneck.
 5. **Baseline & Topology Scenarios (`drop-tail simulation` — Nima & Kasra):** Designs topologies mixing owned routers (under our queue-policy control) and unowned routers (outside our control), and runs the drop-tail baseline across them.
 6. **AQM Comparison (`CoDel simulation` — Kasra):** Applies CoDel on the controlled/owned router(s) in the same topologies and runs matched experiments against the drop-tail baseline.
-7. **Loss Analysis (`Drop evaluation` — Sara):** Simulates drops and evaluates how packet drops affect short-flow p95 completion time and bulk throughput under both queue policies.
+7. **Loss Analysis (`Drop evaluation` — Sara):** Simulates drops and evaluates how packet drops affect short-flow p95 completion time and bulk throughput under both queue policies. See the [drop evaluation plan](DROP_EVALUATION.md) for the separate netem-loss trial and pending setting approvals.
 
 ## Integration handoff
 

@@ -1,1 +1,1 @@
-"""Workload clients using the shared core interfaces."""
+"""Workload clients using the shared core contracts."""
