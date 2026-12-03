@@ -62,6 +62,12 @@ Status: Decided. Owner: Amirreza. Prerequisites D3 and D4 in the
 [metric definitions](METRICS.md) are decided. This decision fixes the protocol;
 it does not claim that lab runs or bottleneck verification have already passed.
 
+Implementation: `python3 -m netbench.experiments` provides planning, one-attempt
+pair execution with timed snapshots, offline evaluation, linked replacements,
+and per-cell reporting. Follow the [D5 lab execution guide](EXPERIMENTS.md) for
+commands, ordering, and retained artifacts. Implementation tests use synthetic
+evidence; actual routed verification and the main campaign remain lab work.
+
 #### Matched runs and repetitions
 
 - Collect three accepted repetitions per scenario/load/policy cell: owned
