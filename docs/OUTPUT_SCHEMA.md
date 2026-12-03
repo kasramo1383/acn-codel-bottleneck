@@ -74,3 +74,26 @@ Readers ignore unknown fields, select CSV columns by name rather than index,
 and reject unsupported major versions. A new minor column must be nullable or
 have a documented missing-value interpretation. No compatibility reader is
 implemented. The writer emits the current schema version.
+
+
+## D5 experiment artifacts (supplemental)
+
+`netbench.experiments` does not change the client schema. Its unique experiment
+attempt ID links to the core pair's `run_id` through `attempt.json` and the
+`client_run_id` column in `attempts.csv`. `plan.json` retains original slots and
+replacement chains; one attempt directory is reserved exclusively per UUID.
+`evidence/snapshots.json` records the shared monotonic origin, checkpoint, target,
+actual start/end times relative to origin, raw stdout/stderr paths and command
+exit status. Raw snapshot stdout now includes `tc -s class` as well as qdisc and
+link counters. A nonzero or missing exit status is incomplete evidence.
+
+The main attempt CSV retains accepted, rejected, and pending rows. It includes
+all D5 counts/metrics, reasons and warnings, replacement links, baseline ID,
+TX rate/backlog/drop verdict and artifact paths. Lists/maps are JSON CSV fields;
+null is `\N`, never zero. `evaluation.json` preserves each attempted run's full
+offline verdict and parsed shaped-leaf samples. `cells.csv` reports each metric
+per cell, all accepted per-run values, median/minimum/maximum, completeness,
+and rejection counts/reasons, without pooling requests across runs. See the
+[execution guide](EXPERIMENTS.md) and `netbench/experiments/evaluation.py:COLUMNS`
+for the supplemental columns and exact workflow. Keep separate tables for fault
+and packet-drop trials.
