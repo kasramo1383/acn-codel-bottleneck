@@ -76,6 +76,31 @@ have a documented missing-value interpretation. No compatibility reader is
 implemented. The writer emits the current schema version.
 
 
+## Separate drop-evaluation analysis (1.0)
+
+`netbench.dropeval` reads core-owned pair summaries/streams without modifying
+this envelope, plugin schemas, or the main experiment table. Its ancillary
+plan, reviewed evidence, attempt and results JSON formats are independently
+versioned `1.0` (`netbench.dropeval.plan`, `.evidence`, `.attempt`, `.results`).
+The full field/acceptance/runbook contract is in
+[DROP_EVALUATION.md](DROP_EVALUATION.md#implemented-offline-interface-version-10).
+`drop-results.csv` is the analysis projection of results rows, not a standard
+core CSV stream; it uses the same null/backslash encoding, JSON cells for nested
+values, and explicit configured-loss, own-policy zero-control, acceptance and
+loss-limited columns. Missing values are null, never NaN; these analysis readers
+accept compatible `1.x` inputs and reject unsupported major versions.
+
+Drop-evaluation attempts use a unique `runs[].server_log` per attempt/retry and
+`--request-id-prefix <run_id>-` for short IDs (`<run_id>-s0` ... `-s199`);
+standalone short clients retain `s0` ... unless a prefix is provided. The printed
+PAIR command includes the client namespace and expands a required future `START`.
+`short_server_log_check` independently records the raw short-log cross-check.
+Evidence `baseline.snapshots` maps `"10"`, `"20"`, `"60"`, `"100"`, `"110"` to
+raw `scripts/router-counters.sh` files, resolved relative to the evidence JSON.
+`baseline_measurements` stores parsed timestamps, TX bytes, leaf backlog/drops,
+computed link rate and leaf drop delta; hand-entered baseline numbers are ignored.
+The local reader is pending consolidation with Amirreza's D5 verification tool.
+
 ## D5 experiment artifacts (supplemental)
 
 `netbench.experiments` does not change the client schema. Its unique experiment
