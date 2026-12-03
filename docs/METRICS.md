@@ -183,3 +183,64 @@ Run from the repository root using only the standard library:
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+## Bulk client implementation
+
+`netbench/clients/bulk.py` exposes `BulkConfig`, `validate(config)`,
+`run(ctx, config) -> PluginResult`, and `get_plugin()`. It uses one HTTP/TCP
+connection and never retries. Pass `BulkConfig(start_monotonic=...)` (or
+`--start-monotonic`) to use the same origin as the short-download schedule,
+in the context clock's monotonic time domain. The client waits until a future
+origin before connecting; a past origin retains the original window boundaries
+and denominators. With no supplied origin, it samples the context clock before
+connecting. The effective origin is returned as `results.start_monotonic`,
+including when it was selected automatically. This module does not launch
+another client.
+
+Defaults implement D2/D4: light requests carry `rate_mbps=5`; heavy requests
+omit pacing; both request `duration_s=120`. Counting ends at 110 s, independently
+of subsequent reads. `body_bytes` covers 0-110 s;
+`post_warmup_body_bytes` covers 10-110 s; `total_received_bytes` includes the
+post-measurement drain. Chunk receipt time is recorded after each `read1`,
+without proportional splitting or counting HTTP headers. Metrics use the core
+functions and fixed window denominators, including silent periods.
+
+The declared `bulk` CSV stream is emitted only through `ctx.output.emit`.
+The caller owns `OutputWriter` construction and `finalize`; the plugin returns
+its JSON results through `PluginResult`. Pass `result.results["warnings"]` to
+`writer.finalize(result, warnings=...)` to populate the common warning envelope.
+An EOF before measurement ends makes both metrics null with `bulk_ended_early`;
+a normal EOF after measurement but before the close tolerance produces
+`early_eof` while retaining measurements. HTTP errors, resets, unexpected body
+framing, and late/missing closes invalidate the run. Cancellation interrupts
+in-flight socket reads, returns `interrupted`, and leaves metrics null. It also
+stops waiting promptly during connect (including DNS lookup), without waiting
+for the connect timeout. An abandoned daemon connector closes its connection
+when it finishes and never sends an HTTP request. Connect
+and response headers have `timeout_s` timeouts; the total connection deadline
+is `duration_s + close_tolerance_s + timeout_s` from the client origin, so a
+silent body cannot hang forever. There are no per-read body timeouts.
+
+If a server log is available locally, set `server_log=Path(...)`. The client
+looks for exactly one `/bulk` row with `request_id`, checks status/outcome,
+compares `sent_bytes` to the complete received body, and compares server
+`finished_s - received_s` to client elapsed time within the close tolerance.
+It briefly waits for a row flushed just after EOF. Missing, ambiguous, unreadable,
+or disagreeing logs flag the run invalid without discarding complete-window
+measurements. Use a unique request ID when reusing a log across runs. With no
+log supplied, results explicitly say `server_log_check="not_checked"`; this is
+not evidence that the cross-check or the decided
+[D5 acceptance protocol](PHASE_1.md#d5-run-acceptance-and-evidence) passed.
+
+Timing and chunk settings are configurable for smoke tests, not alternative
+experiment decisions. `tests/clients/test_bulk.py` uses the real project server
+on an ephemeral loopback port, short 0.4 s transfers, and real TCP fault handlers.
+It verifies the core-written CSV/JSON, pacing, drain, early EOF, reset, HTTP
+errors, cancellation, deadline, and server-log disagreement. Controlled-clock
+tests additionally verify exact byte attribution before, at, and after 10 s
+and 110 s, fixed denominators, shared origins, and cancellation during a blocked
+connect with eventual cleanup. Run with:
+
+```sh
+python3 -m unittest tests.clients.test_bulk -v
+```
