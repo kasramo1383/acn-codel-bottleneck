@@ -46,7 +46,7 @@ This is a comparison metric, not an estimate of actual failed completion time.
 Comparisons require identical timeout settings. Always report success/failure
 counts alongside both p95 values; a small failure fraction may barely affect p95.
 Failure rate is `failure_count / (success_count + failure_count)`, or null with
-no attempts. Failure reasons are counted by the future plugin, not this module.
+no attempts. Failure reasons are counted by the short client, not this module.
 
 ## Overall and post-warmup goodput
 
@@ -67,7 +67,7 @@ negative duration, and nonfinite duration are invalid and raise `ValueError`.
 uses `max(0, measurement_seconds - warmup_s)` as its duration. Both durations
 must be finite and nonnegative. Zero warmup gives the overall window. A run
 ending at or before warmup returns `None` when post-warmup bytes are zero; the
-future plugin must report JSON `null` with `insufficient_measurement_window`
+caller must report JSON `null` with `insufficient_measurement_window`
 as the reason.
 Nonzero post-warmup bytes without a positive window are inconsistent and rejected.
 
@@ -195,7 +195,7 @@ origin before connecting; a past origin retains the original window boundaries
 and denominators. With no supplied origin, it samples the context clock before
 connecting. The effective origin is returned as `results.start_monotonic`,
 including when it was selected automatically. This module does not launch
-another client.
+another client; `python3 -m netbench pair` provides that coordination.
 
 Defaults implement D2/D4: light requests carry `rate_mbps=5`; heavy requests
 omit pacing; both request `duration_s=120`. Counting ends at 110 s, independently
@@ -244,3 +244,52 @@ connect with eventual cleanup. Run with:
 ```sh
 python3 -m unittest tests.clients.test_bulk -v
 ```
+
+## Running clients together
+
+The core CLI now constructs client contexts, runs the plugins, and finalizes
+their output. Use `python3 -m netbench run short`, `python3 -m netbench run bulk`,
+or `python3 -m netbench pair`; append `--help` for plugin-specific settings.
+Pair runs use two threads in one process and **one exact monotonic origin**,
+injected as `ShortConfig.origin_s` and `BulkConfig.start_monotonic`. Short
+`scheduled_s` / `started_s` and bulk byte windows are relative to that same
+value, not independent samples taken at thread entry.
+
+`--start-at` takes absolute `time.monotonic()` seconds. A future origin holds
+both clients before any request; a past origin preserves the schedule/window
+boundaries and can produce late short starts or insufficient bulk coverage.
+When omitted, the coordinator chooses the origin immediately before output
+setup and worker launch. Thread scheduling, connection setup, and HTTP request
+latency are not subtracted from elapsed time or the goodput denominators.
+This coordinates application timing; it cannot guarantee simultaneous network
+events or replace D5 evidence checks.
+
+One run directory contains both client CSVs and a common summary. Effective
+client settings record the shared origin. Pair metrics remain separated under
+`results.clients.short.results` and `results.clients.bulk.results`; no
+percentiles or byte counters are pooled. `results.first_problem` identifies
+the first observed non-success client and its reason, or external cancellation
+(`plugin: null`), and cannot be overwritten by the peer's cancellation. Escaping
+exceptions fail the attempt; other non-success client results also cancel
+the peer. Ordinary failed short requests remain D3 outcomes and do not by
+themselves trigger cancellation. Cancelled and never-started requests remain
+excluded from p95, and interrupted bulk goodputs remain null. SIGINT/SIGTERM
+preserve partial output after both clients stop.
+
+A short, **development-only** loopback smoke run (server in another terminal):
+
+```sh
+python3 -m netbench.server --host 127.0.0.1 --port 8080
+python3 -m netbench pair --server-url http://127.0.0.1:8080 --load light \
+  --request-count 4 --interval-s 0.03 --start-delay-s 0.03 \
+  --warmup-s 0.04 --measurement-seconds 0.2 --duration-s 0.4 \
+  --close-tolerance-s 0.08 --timeout-s 0.3 --label smoke
+python3 -m unittest tests.test_cli -v
+```
+
+The integration tests use the real traffic server on ephemeral loopback ports,
+short transfers, future shared origins, in-flight and pre-start signal
+cancellation, and failure propagation in both directions. They require ordinary
+TCP socket permission but no sudo, namespaces, or router configuration. See
+`MODULE_API.md` for the composite output layout and exit codes. The decided
+D2-D5 defaults and acceptance criteria are unchanged.

@@ -230,7 +230,7 @@ def run(ctx: RunContext, config: ShortConfig) -> PluginResult:
 
 
 def configure_parser(parser: ArgumentParser) -> None:
-    """Expose the workload settings for a future core CLI loader."""
+    """Expose the workload settings to the core CLI loader."""
     parser.add_argument("--server-url", default="http://127.0.0.1:8080")
     parser.add_argument("--request-count", type=int, default=200)
     parser.add_argument("--interval-s", type=float, default=0.5)
@@ -245,3 +245,6 @@ SPEC = PluginSpec(
     output_schema_version="1.0", config_type=ShortConfig, streams=(STREAM,),
     configure_parser=configure_parser, validate=validate, run=run,
 )
+
+def get_plugin() -> PluginSpec[ShortConfig]:
+    return SPEC

@@ -5,14 +5,15 @@
 `netbench/core/contracts.py` contains declarations only. The separate
 `netbench/core/output.py` implements `OutputWriter`, the synchronous output sink.
 `netbench/core/runtime.py` implements `SystemClock` and `CancellationFlag`.
-There is no registry, CLI, configuration loader, lifecycle, transport, or
-workload here. `Clock`, `Cancellation`, and `OutputSink` are typing protocols.
+`netbench/__main__.py` loads the two built-in client plugins; the client
+coordinator lives in `netbench/core/runner.py`. There is no dynamic registry or
+external configuration loader. `Clock`, `Cancellation`, and `OutputSink` are typing protocols.
 Importing these modules performs no I/O or background work.
 The implementation uses only Python's standard library; Python 3.10+ is required.
 
 ## PluginSpec
 
-A future plugin exposes `get_plugin() -> PluginSpec[Config]`. It contains:
+A plugin exposes `get_plugin() -> PluginSpec[Config]`. It contains:
 
 | Field | Contract |
 | --- | --- |
@@ -27,8 +28,71 @@ A future plugin exposes `get_plugin() -> PluginSpec[Config]`. It contains:
 | `run(context, config)` | Return PluginResult; no direct standard CSV/JSON writes |
 
 A plugin must not import another plugin. Its import and `get_plugin()` must not
-start threads, open connections, or write files. Core constructs the effective
-plugin config in a later step; this contract does not prescribe that mechanism.
+start threads, open connections, or write files. The CLI calls each client's
+`configure_parser`, constructs its dataclass from matching argparse fields,
+and validates settings before creating output or starting work.
+
+## Client CLI and coordination
+
+Run from the repository root, without sudo:
+
+```sh
+python3 -m netbench run short --server-url http://127.0.0.1:8080
+python3 -m netbench run bulk --server-url http://127.0.0.1:8080 --load light
+python3 -m netbench pair --server-url http://127.0.0.1:8080 --load heavy --label baseline
+python3 -m netbench pair --help
+```
+
+`run short` and `run bulk` expose their plugin's parser options. `pair` exposes
+both sets, with one shared `--server-url`. All commands support `--results-dir`
+(default `results`), `--label`, and `--start-at SECONDS`. The latter is a finite
+**absolute `time.monotonic()` value**, not UTC or a relative delay. Both clients
+wait cooperatively until that origin before starting work. A past origin is
+not rebased; the short schedule and bulk windows retain their original bounds.
+Without it, the coordinator samples one origin before launching workers.
+Standalone runs also accept the existing `--origin-s` (short) or
+`--start-monotonic` (bulk), but not together with `--start-at`. Pair runs reject
+these independent origin options: only `--start-at` controls their shared origin.
+
+`execute(plugins, configs, *, results_dir="results", label=None,
+start_at=None, cancellation=None)` returns `(artifact_dir, PluginResult)`.
+It builds `RunContext` and `OutputWriter`, then runs each client on its own
+thread in the **same process**, sharing the clock, cancellation flag, output,
+run ID, directory, and exact origin. It injects that origin into
+`ShortConfig.origin_s` and `BulkConfig.start_monotonic`. `configs` is a mapping
+keyed by client name; effective settings, including the injected origin, are
+saved in the output configuration. The coordinator joins every client before
+finalizing output; it does not kill threads or retry requests.
+
+Each invocation creates one fresh run directory and prints its absolute path
+on completion. Standalone runs retain their plugin's standard CSV/summary
+format. A pair is a composite `pair` output plugin with `short_requests.csv`,
+`bulk.csv`, and one `summary.json`; CSV common `plugin_name` is `pair` for both
+streams. `config.plugin.short` and `config.plugin.bulk` retain each effective
+configuration. `config.common.start_monotonic` and `results.start_monotonic`
+record the shared origin. `results.clients.short` and `results.clients.bulk`
+each contain `status`, `stop_reason`, and the unchanged plugin-owned `results`.
+Client warnings are retained there and prefixed by client name in the common
+warnings envelope.
+
+The first observed non-success client result (`failed`, `invalid`, or
+`interrupted`), or exception escaping a client, requests cancellation of its
+peer. `results.first_problem` preserves the initiating client's `plugin`,
+`status`, and `stop_reason`; a peer's subsequent interruption cannot replace
+it. Exceptions become `failed` / `plugin_exception` with their type and message
+in that client's results. The aggregate status follows the first problem,
+not the order in which threads are joined. Successful completion sets
+`first_problem` to null. SIGINT/SIGTERM request shared cancellation and retain
+partial results; external cancellation uses `plugin: null` and the signal name
+as `stop_reason`. An injected `CancellationFlag` also supports programmatic
+cancellation. Plugins must observe cancellation cooperatively.
+
+Exit codes are 0 for success, 1 for failed/invalid runs or output errors,
+2 for argument/configuration errors, and 130 for interruption (including
+SIGTERM). An output error during finalization cannot guarantee a complete
+summary; existing partial artifacts remain. Operational short-request failures
+remain measured outcomes, not coordinator failures. CLI success does not imply
+that D5 run acceptance/evidence requirements have passed.
 
 ## RunContext
 
@@ -37,7 +101,8 @@ plugin config in a later step; this contract does not prescribe that mechanism.
 - `clock`: `monotonic()` returns seconds; `utc_now()` returns aware UTC datetime;
   `wait_until(deadline)` accepts an absolute monotonic deadline. These methods
   are implemented by `SystemClock`; nonfinite deadlines raise `ValueError`, and
-  elapsed deadlines return immediately. Cancellation-aware waiting is future work.
+  elapsed deadlines return immediately. `SystemClock.wait_until` itself is not
+  cancellation-aware; the coordinator polls shared-origin waits every 10 ms.
 - `cancellation`: read-only `cancelled` flag and optional `reason`. Plugins must
   stop new work and clean up in-flight work when cancellation is observed.
   `CancellationFlag.cancel(reason=None)` is thread-safe and preserves the first
@@ -74,7 +139,8 @@ and return `PluginResult` with `RunStatus.FAILED` (suggested `stop_reason`:
 It must not report success after an output failure.
 
 `OutputWriter` implements these sink guarantees; the protocol itself provides
-no locking, writing, or exception handling. Run coordination remains future work.
+no locking, writing, or exception handling. The client coordinator converts
+escaping exceptions to failed results and cancels the peer before finalization.
 
 ## OutputWriter
 
@@ -164,8 +230,8 @@ Simple recommendation: use the existing `api_version` as the minimum requirement
 no extra metadata field is needed. A plugin requiring a context capability added
 in API `1.1` must declare `api_version="1.1"`, even if its output schema stays
 `1.0`. Merely testing on core `1.1` does not require raising the minimum.
-No runtime compatibility checks exist yet: a future loader must enforce these
-rules before calling plugin hooks, and future context additions must preserve
-older plugin usage.
+The CLI checks built-in plugin API compatibility before calling parser hooks;
+the coordinator checks it again before validating effective configurations.
+Future context additions must preserve older plugin usage.
 
 See `OUTPUT_SCHEMA.md` for serialization and `METRICS.md` for calculations.

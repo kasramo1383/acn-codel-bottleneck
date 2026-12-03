@@ -70,5 +70,14 @@ Record changes to scope or ownership in the Phase 1 agreement. Use its [decision
 
 ```sh
 python3 -m netbench.server --port 8080      # serve /short and /bulk
+python3 -m netbench pair --load light       # another terminal; shared client origin
+python3 -m netbench run short --help        # standalone client options
 python3 -m unittest discover -s tests -v    # tests
 ```
+
+Client commands create a fresh directory under `results/` (override with
+`--results-dir`) containing CSV records and `summary.json`. Pair runs share one
+process, time origin, and cancellation signal. See the [module API](docs/MODULE_API.md#client-cli-and-coordination)
+for `--start-at`, exit codes, and the paired summary layout; shortened loopback
+examples in [metrics](docs/METRICS.md#running-clients-together) are development
+checks, not replacements for the decided experiment settings.
