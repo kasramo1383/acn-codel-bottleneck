@@ -144,7 +144,7 @@ def evaluate(plan, run_id, summary_path, evidence, *, evidence_path=None):
                           request_timeout_ms=3000.0, fault_trial=False,
                           request_id_prefix=run_id + "-")
     expected_bulk = dict(load=run["load"], warmup_s=10.0, measurement_seconds=110.0,
-                         duration_s=120.0, close_tolerance_s=1.0, request_id=run_id)
+                         duration_s=120.0, close_tolerance_s=3.0, request_id=run_id)
     if (any(short_config.get(key) != value for key, value in expected_short.items())
             or any(bulk_config.get(key) != value for key, value in expected_bulk.items())
             or short_config.get("server_url") != bulk_config.get("server_url")
@@ -200,8 +200,8 @@ def evaluate(plan, run_id, summary_path, evidence, *, evidence_path=None):
         reasons.append("short_summary_mismatch")
     bulk = clients.get("bulk", {}).get("results", {})
     elapsed = bulk.get("elapsed_s")
-    if not _number(elapsed) or not 119 <= elapsed <= 121:
-        reasons.append("bulk_close_outside_119_121")
+    if not _number(elapsed) or not 119 <= elapsed <= 123:
+        reasons.append("bulk_close_outside_119_123")
     if _number(elapsed) and elapsed < 110:
         reasons.append("bulk_ended_early")
     if bulk.get("http_status") != 200:

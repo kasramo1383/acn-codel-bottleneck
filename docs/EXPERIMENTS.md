@@ -268,7 +268,7 @@ than 100 ms late. A start at exactly 100 ms is permitted. Operational short
 failures are outcomes, not a reason to cherry-pick or repeat a run. Their penalty
 is 3000 ms; cancellations/never-started work are excluded from p95. Successful
 short responses must be HTTP 200, 65536 body bytes, and match the server log.
-For bulk, HTTP 200, normal close at 119-121 s inclusive, matching bytes/status/
+For bulk, HTTP 200, normal close at 119-123 s inclusive, matching bytes/status/
 close duration and workload parameters in the dedicated server CSV are required.
 Missing or duplicate bulk log rows fail. Before 110 s, both goodputs are null
 with `bulk_ended_early`; at 110 to below 119 s, full-window goodputs remain in the

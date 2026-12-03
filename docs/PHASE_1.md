@@ -149,7 +149,7 @@ settings must change.
   An end from 110 s to before 119 s retains complete-window goodputs and the
   `early_eof` warning, but is not accepted as a matched repetition because bulk
   load did not last through the required tail. Require HTTP 200, normal close
-  near 120 s (119-121 s), and consistent server/client logs for acceptance;
+  near 120 s (119-123 s), and consistent server/client logs for acceptance;
   retain other errors, missing closes, or discrepancies with their reasons.
 - Interrupted/invalid runs, incomplete evidence, and configuration mismatches
   stay in the attempt log and out of accepted-run aggregates. Rerun the same

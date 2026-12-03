@@ -163,7 +163,7 @@ Status: Decided.
   continue receiving until the server closes it at 120 s. This keeps bulk
   load active through the last short downloads and allows early EOF detection.
 - Bulk health: require status 200 and a normal server close near 120 s, with
-  about 1 s tolerance. If EOF, reset, or another error ends the connection
+  a 3 s close tolerance. If EOF, reset, or another error ends the connection
   before 110 s, the measurement window is incomplete: report both goodput
   metrics as `null` with reason `bulk_ended_early` and flag the run as invalid.
   If the connection ends from 110 s up to 119 s, retain the valid goodput

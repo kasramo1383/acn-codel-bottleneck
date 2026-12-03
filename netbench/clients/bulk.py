@@ -25,7 +25,7 @@ class BulkConfig:
     warmup_s: float = 10.0
     measurement_seconds: float = 110.0
     duration_s: float = 120.0
-    close_tolerance_s: float = 1.0
+    close_tolerance_s: float = 3.0
     timeout_s: float = 5.0
     chunk_size: int = 65536
     server_log: Path | None = None

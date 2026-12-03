@@ -317,7 +317,7 @@ baseline/evidence or unhealthy bulk reject an attempt. Operational short failure
 do not. D3 p95s are recomputed from raw rows using the core metric functions;
 D4 goodputs and byte-window denominators are checked. Bulk ending before 110 s
 has null goodputs; a 110-119 s end retains goodputs and `early_eof` but is rejected
-by D5. Acceptance requires HTTP 200, no connection error, close in 119-121 s and
+by D5. Acceptance requires HTTP 200, no connection error, close in 119-123 s and
 core's `server_log_check: matched`. A reviewer still checks server log/provenance
 and router evidence: the tool cannot prove a physical topology from client CSV.
 

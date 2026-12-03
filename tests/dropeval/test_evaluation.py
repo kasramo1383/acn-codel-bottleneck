@@ -262,7 +262,8 @@ class EvaluationTests(EvaluationFixture):
     def test_d4_early_ends_and_normal_close_boundaries(self):
         for elapsed, accepted, null_goodput in ((109.99, False, True), (110, False, False),
                                               (118.99, False, False), (119, True, False),
-                                              (121, True, False), (121.01, False, False)):
+                                              (121, True, False), (123, True, False),
+                                              (123.01, False, False)):
             with self.subTest(elapsed=elapsed):
                 self.bulk_results["elapsed_s"] = elapsed
                 record = self.evaluate()

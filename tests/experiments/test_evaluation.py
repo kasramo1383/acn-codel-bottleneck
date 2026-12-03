@@ -71,12 +71,12 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(row["acceptance_status"], "accepted", row["reasons"])
 
     def test_bulk_closing_boundaries_and_retained_windows(self):
-        for end in (109.999, 110, 118.999, 119, 120, 121, 121.001):
+        for end in (109.999, 110, 118.999, 119, 120, 121, 123, 123.001):
             root = self.root / str(end)
             completed(root, self.attempt, end=end)
             row = evaluate_attempt(self.attempt, root)
             with self.subTest(end=end):
-                self.assertEqual(row["acceptance_status"] == "accepted", 119 <= end <= 121, row)
+                self.assertEqual(row["acceptance_status"] == "accepted", 119 <= end <= 123, row)
                 if end < 110:
                     self.assertIsNone(row["overall_goodput_mbps"])
                     self.assertIn("bulk_ended_early", row["reasons"])

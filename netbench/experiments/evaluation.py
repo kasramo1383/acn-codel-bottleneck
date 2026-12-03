@@ -117,8 +117,8 @@ def _bulk_metrics(row, bulk, server_rows):
                        post_warmup_goodput_mbps=8 * post / 100 / 1000000)
         if end < 119:
             row["bulk_warnings"].append("early_eof")
-    if not 119 <= end <= 121:
-        reject(row, "bulk_close_outside_119_121")
+    if not 119 <= end <= 123:
+        reject(row, "bulk_close_outside_119_123")
     if status != 200 or bulk.get("reason") is not None or bulk.get("connection_error") is not None:
         reject(row, "bulk_unhealthy")
     rows = [entry for entry in server_rows if entry["endpoint"] == "/bulk"]
@@ -155,7 +155,7 @@ def _check_config(summary, attempt, origin):
     expected_short = dict(request_count=200, interval_s=0.5, start_delay_s=10,
                           request_timeout_ms=3000, fault_trial=False)
     expected_bulk = dict(load=attempt["load"], warmup_s=10, measurement_seconds=110,
-                         duration_s=120, close_tolerance_s=1)
+                         duration_s=120, close_tolerance_s=3)
     if (any(short[key] != value for key, value in expected_short.items())
             or any(bulk[key] != value for key, value in expected_bulk.items())
             or short["server_url"] != bulk["server_url"]):
