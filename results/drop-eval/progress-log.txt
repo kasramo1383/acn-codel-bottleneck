@@ -1,0 +1,217 @@
+2026-12-03T13:55:01+0000 BASELINE owned start
+2026-12-03T13:57:12+0000 BASELINE owned: rc=0 link_mbps=9.707 interior_backlog=[281744, 206420, 363876] leaf_drops=409 bulk_elapsed=122.54588890215382 http=200 log_check=matched
+2026-12-03T13:57:51+0000 RUN seq=1 owned/light drop-tail loss=0 rep=1 id=drop-896f3cc3e5fa466da5df041795e398b9-owned-light-r1-loss0-drop-tail-2ef1ed0511a545ac954e1d5722b021ab
+2026-12-03T13:58:14+0000 RUN seq=1 owned/light drop-tail loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-drop-tail-b6b31a996b1e436fad98e038a9a9a613
+2026-12-03T14:00:23+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-drop-tail-b6b31a996b1e436fad98e038a9a9a613", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:00:23+0000 RESULT accepted=True reasons=[] p95=66.57749449368566 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:00:23+0000 RUN seq=2 owned/light codel loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333
+2026-12-03T14:02:32+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333", "accepted": false, "rejection_reasons": ["unverified_configuration_matches"]}
+2026-12-03T14:02:32+0000 RESULT accepted=False reasons=['unverified_configuration_matches'] p95=66.5870594792068 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:02:33+0000 RETRY plan plan-retry1.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333-retry-0915cee0b3f94275956f7f76c95eed8d
+2026-12-03T14:02:33+0000 RUN seq=55 owned/light codel loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333-retry-0915cee0b3f94275956f7f76c95eed8d
+2026-12-03T14:04:42+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333-retry-0915cee0b3f94275956f7f76c95eed8d", "accepted": false, "rejection_reasons": ["unverified_configuration_matches"]}
+2026-12-03T14:04:42+0000 RESULT accepted=False reasons=['unverified_configuration_matches'] p95=66.52156363707036 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:04:42+0000 RETRY plan plan-retry2.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333-retry-9706b1e4b3ab4f4bb0923ec8baa850e1
+2026-12-03T14:04:42+0000 RUN seq=56 owned/light codel loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333-retry-9706b1e4b3ab4f4bb0923ec8baa850e1
+2026-12-03T14:06:59+0000 RUN seq=57 owned/light codel loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333-retry-ffc9dd6d85584f639524626eb22a0b30
+2026-12-03T14:09:08+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0-codel-6df88ee7d42f4b278a0d9f35106e8333-retry-ffc9dd6d85584f639524626eb22a0b30", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:09:08+0000 RESULT accepted=True reasons=[] p95=66.53447495773435 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:09:08+0000 RUN seq=3 owned/light drop-tail loss=0.1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0.1-drop-tail-b340b0b571214f04ac0193f638f4c09c
+2026-12-03T14:11:18+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0.1-drop-tail-b340b0b571214f04ac0193f638f4c09c", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:11:18+0000 RESULT accepted=True reasons=[] p95=66.78503837902099 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T14:11:18+0000 RUN seq=4 owned/light codel loss=0.1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0.1-codel-8d7bc5d16ca14eaca740b6ecc89792da
+2026-12-03T14:13:27+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss0.1-codel-8d7bc5d16ca14eaca740b6ecc89792da", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:13:27+0000 RESULT accepted=True reasons=[] p95=66.80162604898214 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T14:13:27+0000 RUN seq=5 owned/light drop-tail loss=1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss1-drop-tail-d0e7fa1af1d64332ad6a42f0e81a98e4
+2026-12-03T14:15:37+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss1-drop-tail-d0e7fa1af1d64332ad6a42f0e81a98e4", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:15:37+0000 RESULT accepted=True reasons=[] p95=89.8252575425431 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T14:15:37+0000 RUN seq=6 owned/light codel loss=1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss1-codel-3aa82f7775ce48e89396aa017e03ee36
+2026-12-03T14:17:46+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r1-loss1-codel-3aa82f7775ce48e89396aa017e03ee36", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:17:46+0000 RESULT accepted=True reasons=[] p95=75.88683164212851 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T14:17:46+0000 RUN seq=7 owned/heavy drop-tail loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss0-drop-tail-845d8ba347884885855f6488f40d4151
+2026-12-03T14:19:58+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss0-drop-tail-845d8ba347884885855f6488f40d4151", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:19:58+0000 RESULT accepted=True reasons=[] p95=2672.586506931111 fail=0.145 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:19:58+0000 RUN seq=8 owned/heavy codel loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss0-codel-c065357560324cbf999d6deecc16bbd1
+2026-12-03T14:22:08+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss0-codel-c065357560324cbf999d6deecc16bbd1", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:22:08+0000 RESULT accepted=True reasons=[] p95=356.4864212181411 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:22:08+0000 RUN seq=9 owned/heavy drop-tail loss=0.1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss0.1-drop-tail-165e0f7d276c425a9722d53bde44811d
+2026-12-03T14:24:20+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss0.1-drop-tail-165e0f7d276c425a9722d53bde44811d", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:24:20+0000 RESULT accepted=True reasons=[] p95=1045.9122725296766 fail=0.045 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:24:20+0000 RUN seq=10 owned/heavy codel loss=0.1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss0.1-codel-2bbaa7084bd04a0bae14fae6994bb784
+2026-12-03T14:26:30+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss0.1-codel-2bbaa7084bd04a0bae14fae6994bb784", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:26:30+0000 RESULT accepted=True reasons=[] p95=432.82324057071065 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:26:30+0000 RUN seq=11 owned/heavy drop-tail loss=1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss1-drop-tail-76702613ebc74fa48e95d0bd3c14e774
+2026-12-03T14:28:43+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss1-drop-tail-76702613ebc74fa48e95d0bd3c14e774", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:28:43+0000 RESULT accepted=True reasons=[] p95=275.54553619120225 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:28:43+0000 RUN seq=12 owned/heavy codel loss=1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss1-codel-3ef3442297684ac4bbeb436c1d84ff91
+2026-12-03T14:30:53+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r1-loss1-codel-3ef3442297684ac4bbeb436c1d84ff91", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:30:53+0000 RESULT accepted=True reasons=[] p95=408.0311364261433 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:30:53+0000 BASELINE unowned start
+2026-12-03T14:33:06+0000 BASELINE unowned: rc=1 link_mbps=9.703 interior_backlog=[290816, 269632, 462499] leaf_drops=386 bulk_elapsed=123.39088310627267 http=200 log_check=matched
+2026-12-03T14:33:06+0000 RUN seq=13 unowned/heavy drop-tail loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0-drop-tail-14716a50caf546dc9bf6ce632d9b03c5
+2026-12-03T14:35:18+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0-drop-tail-14716a50caf546dc9bf6ce632d9b03c5", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:35:18+0000 RESULT accepted=True reasons=[] p95=2642.1950321644545 fail=0.16 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:35:18+0000 RUN seq=14 unowned/heavy codel loss=0 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0-codel-ceccb76eb150497a829c20dbe5770d74
+2026-12-03T14:37:30+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0-codel-ceccb76eb150497a829c20dbe5770d74", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:37:30+0000 RESULT accepted=True reasons=[] p95=2539.7175826132298 fail=0.155 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:37:30+0000 RUN seq=15 unowned/heavy drop-tail loss=0.1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0.1-drop-tail-857aed36ce78417bbf5ea981bd058abc
+2026-12-03T14:39:43+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0.1-drop-tail-857aed36ce78417bbf5ea981bd058abc", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified_shared_origin_verified", "unveri
+2026-12-03T14:39:43+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=2415.6125041423347 fail=0.09 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:39:43+0000 RETRY plan plan-retry4.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0.1-drop-tail-857aed36ce78417bbf5ea981bd058abc-retry-c958e16cc3f44f158696d75570e2e697
+2026-12-03T14:39:43+0000 RUN seq=58 unowned/heavy drop-tail loss=0.1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0.1-drop-tail-857aed36ce78417bbf5ea981bd058abc-retry-c958e16cc3f44f158696d75570e2e697
+2026-12-03T14:41:55+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0.1-drop-tail-857aed36ce78417bbf5ea981bd058abc-retry-c958e16cc3f44f158696d75570e2e697", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:41:55+0000 RESULT accepted=True reasons=[] p95=1696.19451733306 fail=0.105 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:41:55+0000 RUN seq=16 unowned/heavy codel loss=0.1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0.1-codel-a09b9302a0ef48f49298cb88dfcff77f
+2026-12-03T14:44:07+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss0.1-codel-a09b9302a0ef48f49298cb88dfcff77f", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:44:07+0000 RESULT accepted=True reasons=[] p95=1001.3887011678898 fail=0.11 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:44:07+0000 RUN seq=17 unowned/heavy drop-tail loss=1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss1-drop-tail-4236bbe1bee549b995d05a0c58455737
+2026-12-03T14:46:19+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss1-drop-tail-4236bbe1bee549b995d05a0c58455737", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:46:19+0000 RESULT accepted=True reasons=[] p95=322.2303926479068 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:46:19+0000 RUN seq=18 unowned/heavy codel loss=1 rep=1 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss1-codel-6cb56ef74d7d41e588a0a3e2bc070038
+2026-12-03T14:48:31+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r1-loss1-codel-6cb56ef74d7d41e588a0a3e2bc070038", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:48:31+0000 RESULT accepted=True reasons=[] p95=320.50433577969665 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:48:31+0000 RUN seq=19 owned/light codel loss=0 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss0-codel-80790010ad8241159932b0a95febefd0
+2026-12-03T14:50:40+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss0-codel-80790010ad8241159932b0a95febefd0", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:50:40+0000 RESULT accepted=True reasons=[] p95=66.47654566913843 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:50:40+0000 RUN seq=20 owned/light drop-tail loss=0 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss0-drop-tail-bc220f86c3d046edb113105ef6260124
+2026-12-03T14:52:50+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss0-drop-tail-bc220f86c3d046edb113105ef6260124", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:52:50+0000 RESULT accepted=True reasons=[] p95=66.54872072394937 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T14:52:50+0000 RUN seq=21 owned/light codel loss=0.1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss0.1-codel-1ead2ee2df0146e68be800962b66f191
+2026-12-03T14:54:59+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss0.1-codel-1ead2ee2df0146e68be800962b66f191", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:54:59+0000 RESULT accepted=True reasons=[] p95=66.70797031838447 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T14:54:59+0000 RUN seq=22 owned/light drop-tail loss=0.1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss0.1-drop-tail-7759ab1f5a18456c8cbbd9a24d80bf2c
+2026-12-03T14:57:09+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss0.1-drop-tail-7759ab1f5a18456c8cbbd9a24d80bf2c", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:57:09+0000 RESULT accepted=True reasons=[] p95=66.56191612128168 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T14:57:09+0000 RUN seq=23 owned/light codel loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss1-codel-a12041b3b8d24ba1b6b1f661dfca209a
+2026-12-03T14:59:18+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss1-codel-a12041b3b8d24ba1b6b1f661dfca209a", "accepted": true, "rejection_reasons": []}
+2026-12-03T14:59:18+0000 RESULT accepted=True reasons=[] p95=86.73386506270617 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T14:59:18+0000 RUN seq=24 owned/light drop-tail loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss1-drop-tail-d9209f41496c4b2dbfcb649170f2c70c
+2026-12-03T15:01:28+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r2-loss1-drop-tail-d9209f41496c4b2dbfcb649170f2c70c", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:01:28+0000 RESULT accepted=True reasons=[] p95=91.12346649635582 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T15:01:28+0000 RUN seq=25 owned/heavy codel loss=0 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0-codel-0e547dd4aeaa4aff907530ad7a5f58aa
+2026-12-03T15:03:38+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0-codel-0e547dd4aeaa4aff907530ad7a5f58aa", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:03:38+0000 RESULT accepted=True reasons=[] p95=205.32073024660107 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:03:38+0000 RUN seq=26 owned/heavy drop-tail loss=0 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0-drop-tail-a3536695fb2b4165b612ff46d2477c02
+2026-12-03T15:05:50+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0-drop-tail-a3536695fb2b4165b612ff46d2477c02", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:05:50+0000 RESULT accepted=True reasons=[] p95=2520.5450682900846 fail=0.175 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:05:50+0000 RUN seq=27 owned/heavy codel loss=0.1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0.1-codel-d00e681104d3460b91c1ed441e565de5
+2026-12-03T15:08:00+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0.1-codel-d00e681104d3460b91c1ed441e565de5", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:08:00+0000 RESULT accepted=True reasons=[] p95=355.9660719474777 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:08:00+0000 RUN seq=28 owned/heavy drop-tail loss=0.1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0.1-drop-tail-0dc604f11e554ce0831c737be4492829
+2026-12-03T15:10:13+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0.1-drop-tail-0dc604f11e554ce0831c737be4492829", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified_shared_origin_verified", "unverifi
+2026-12-03T15:10:13+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=2190.997049328871 fail=0.07 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:10:13+0000 RETRY plan plan-retry5.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0.1-drop-tail-0dc604f11e554ce0831c737be4492829-retry-b6ef739a4d6e4aa59842140685b4f44f
+2026-12-03T15:10:13+0000 RUN seq=59 owned/heavy drop-tail loss=0.1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0.1-drop-tail-0dc604f11e554ce0831c737be4492829-retry-b6ef739a4d6e4aa59842140685b4f44f
+2026-12-03T15:12:25+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss0.1-drop-tail-0dc604f11e554ce0831c737be4492829-retry-b6ef739a4d6e4aa59842140685b4f44f", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:12:25+0000 RESULT accepted=True reasons=[] p95=1858.159769861958 fail=0.13 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:12:25+0000 RUN seq=29 owned/heavy codel loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss1-codel-2fbc748a54a84187826aa7367c3eef88
+2026-12-03T15:14:35+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss1-codel-2fbc748a54a84187826aa7367c3eef88", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:14:35+0000 RESULT accepted=True reasons=[] p95=1197.7144685108215 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:14:35+0000 RUN seq=30 owned/heavy drop-tail loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss1-drop-tail-fbd917d45b46456690b4b96a2769a131
+2026-12-03T15:16:48+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r2-loss1-drop-tail-fbd917d45b46456690b4b96a2769a131", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:16:48+0000 RESULT accepted=True reasons=[] p95=463.16288004163584 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:16:48+0000 RUN seq=31 unowned/heavy codel loss=0 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss0-codel-9ba93c76a8c64d3699d3223fb07759cd
+2026-12-03T15:19:00+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss0-codel-9ba93c76a8c64d3699d3223fb07759cd", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:19:00+0000 RESULT accepted=True reasons=[] p95=2480.6839544326067 fail=0.16 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:19:00+0000 RUN seq=32 unowned/heavy drop-tail loss=0 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss0-drop-tail-f3edf668bf6f421fa7ca81fb298624e3
+2026-12-03T15:21:12+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss0-drop-tail-f3edf668bf6f421fa7ca81fb298624e3", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:21:12+0000 RESULT accepted=True reasons=[] p95=2464.51446050778 fail=0.075 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:21:12+0000 RUN seq=33 unowned/heavy codel loss=0.1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss0.1-codel-1e2bb65e37034921982dde5510c90596
+2026-12-03T15:23:23+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss0.1-codel-1e2bb65e37034921982dde5510c90596", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:23:23+0000 RESULT accepted=True reasons=[] p95=2069.5127711631358 fail=0.105 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:23:23+0000 RUN seq=34 unowned/heavy drop-tail loss=0.1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss0.1-drop-tail-663f13bdde554c5ba54f32cb159a4944
+2026-12-03T15:25:36+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss0.1-drop-tail-663f13bdde554c5ba54f32cb159a4944", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:25:36+0000 RESULT accepted=True reasons=[] p95=2164.992935932242 fail=0.06 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:25:36+0000 RUN seq=35 unowned/heavy codel loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-codel-105ca458ba7942bbaa8abc94f860f57e
+2026-12-03T15:27:48+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-codel-105ca458ba7942bbaa8abc94f860f57e", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified_shared_origin_verified", "unverified_e
+2026-12-03T15:27:48+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=272.88596155121905 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:27:48+0000 RETRY plan plan-retry6.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-codel-105ca458ba7942bbaa8abc94f860f57e-retry-cf47ef24de7f4625ad49cb52ad3c8b1c
+2026-12-03T15:27:48+0000 RUN seq=60 unowned/heavy codel loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-codel-105ca458ba7942bbaa8abc94f860f57e-retry-cf47ef24de7f4625ad49cb52ad3c8b1c
+2026-12-03T15:30:01+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-codel-105ca458ba7942bbaa8abc94f860f57e-retry-cf47ef24de7f4625ad49cb52ad3c8b1c", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified
+2026-12-03T15:30:01+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=452.95024747028936 fail=0.035 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:30:01+0000 RETRY plan plan-retry7.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-codel-105ca458ba7942bbaa8abc94f860f57e-retry-4d7bb08101fd411c971f51cd90cfaefb
+2026-12-03T15:30:01+0000 RUN seq=61 unowned/heavy codel loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-codel-105ca458ba7942bbaa8abc94f860f57e-retry-4d7bb08101fd411c971f51cd90cfaefb
+2026-12-03T15:32:11+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-codel-105ca458ba7942bbaa8abc94f860f57e-retry-4d7bb08101fd411c971f51cd90cfaefb", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:32:11+0000 RESULT accepted=True reasons=[] p95=270.88405783288175 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:32:11+0000 RUN seq=36 unowned/heavy drop-tail loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-drop-tail-c4fcc960ee4d4f8790200f2476290221
+2026-12-03T15:34:24+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-drop-tail-c4fcc960ee4d4f8790200f2476290221", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified_shared_origin_verified", "unverifi
+2026-12-03T15:34:24+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=300.63980501145124 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:34:24+0000 RETRY plan plan-retry8.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-drop-tail-c4fcc960ee4d4f8790200f2476290221-retry-4950551c53274dadaff2b1fa1551dda4
+2026-12-03T15:34:24+0000 RUN seq=62 unowned/heavy drop-tail loss=1 rep=2 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-drop-tail-c4fcc960ee4d4f8790200f2476290221-retry-4950551c53274dadaff2b1fa1551dda4
+2026-12-03T15:36:36+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r2-loss1-drop-tail-c4fcc960ee4d4f8790200f2476290221-retry-4950551c53274dadaff2b1fa1551dda4", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:36:36+0000 RESULT accepted=True reasons=[] p95=597.6038776803729 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:36:36+0000 RUN seq=37 owned/light drop-tail loss=0 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss0-drop-tail-d1eb63317f9f45ea896b74f704b4107f
+2026-12-03T15:38:46+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss0-drop-tail-d1eb63317f9f45ea896b74f704b4107f", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:38:46+0000 RESULT accepted=True reasons=[] p95=66.56642220914364 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:38:46+0000 RUN seq=38 owned/light codel loss=0 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss0-codel-72c4b27556a645c6ba85a24ee37d8786
+2026-12-03T15:40:55+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss0-codel-72c4b27556a645c6ba85a24ee37d8786", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:40:55+0000 RESULT accepted=True reasons=[] p95=65.88173464406282 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:40:55+0000 RUN seq=39 owned/light drop-tail loss=0.1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss0.1-drop-tail-d02b93a5fb5d415b818ded75ec229c1b
+2026-12-03T15:43:05+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss0.1-drop-tail-d02b93a5fb5d415b818ded75ec229c1b", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:43:05+0000 RESULT accepted=True reasons=[] p95=66.59077266231179 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T15:43:05+0000 RUN seq=40 owned/light codel loss=0.1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss0.1-codel-6f487ff175b24ed6bfd57c777840a132
+2026-12-03T15:45:14+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss0.1-codel-6f487ff175b24ed6bfd57c777840a132", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:45:14+0000 RESULT accepted=True reasons=[] p95=66.52231374755502 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T15:45:14+0000 RUN seq=41 owned/light drop-tail loss=1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss1-drop-tail-fd15d56287964594868aeab552ab8e0f
+2026-12-03T15:47:24+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss1-drop-tail-fd15d56287964594868aeab552ab8e0f", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:47:24+0000 RESULT accepted=True reasons=[] p95=96.92442321684203 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T15:47:24+0000 RUN seq=42 owned/light codel loss=1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss1-codel-0cc4e776860046c493b1b4250953dcdf
+2026-12-03T15:49:33+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-light-r3-loss1-codel-0cc4e776860046c493b1b4250953dcdf", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:49:33+0000 RESULT accepted=True reasons=[] p95=99.63810474146158 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=True
+2026-12-03T15:49:33+0000 RUN seq=43 owned/heavy drop-tail loss=0 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0-drop-tail-397a7067f256463fadb985b653e4981a
+2026-12-03T15:51:45+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0-drop-tail-397a7067f256463fadb985b653e4981a", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:51:45+0000 RESULT accepted=True reasons=[] p95=2654.9612920964137 fail=0.1 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:51:45+0000 RUN seq=44 owned/heavy codel loss=0 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0-codel-57b42e1c044847dc94cab0e8f04cbf16
+2026-12-03T15:53:55+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0-codel-57b42e1c044847dc94cab0e8f04cbf16", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:53:55+0000 RESULT accepted=True reasons=[] p95=345.7615089369936 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:53:55+0000 RUN seq=45 owned/heavy drop-tail loss=0.1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0.1-drop-tail-bc2a62b51e394a4b998a0c10b60c8b53
+2026-12-03T15:56:08+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0.1-drop-tail-bc2a62b51e394a4b998a0c10b60c8b53", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified_shared_origin_verified", "unverifi
+2026-12-03T15:56:08+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=1750.5921601317825 fail=0.085 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:56:08+0000 RETRY plan plan-retry9.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0.1-drop-tail-bc2a62b51e394a4b998a0c10b60c8b53-retry-2d20c205775a476e9c0e85305c3b6c69
+2026-12-03T15:56:08+0000 RUN seq=63 owned/heavy drop-tail loss=0.1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0.1-drop-tail-bc2a62b51e394a4b998a0c10b60c8b53-retry-2d20c205775a476e9c0e85305c3b6c69
+2026-12-03T15:58:20+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0.1-drop-tail-bc2a62b51e394a4b998a0c10b60c8b53-retry-2d20c205775a476e9c0e85305c3b6c69", "accepted": true, "rejection_reasons": []}
+2026-12-03T15:58:20+0000 RESULT accepted=True reasons=[] p95=982.3908160906285 fail=0.045 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T15:58:20+0000 RUN seq=46 owned/heavy codel loss=0.1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0.1-codel-2edbf6a58c674933ac920ea8e81c04ed
+2026-12-03T16:00:31+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss0.1-codel-2edbf6a58c674933ac920ea8e81c04ed", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:00:31+0000 RESULT accepted=True reasons=[] p95=360.0943754892789 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:00:31+0000 RUN seq=47 owned/heavy drop-tail loss=1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss1-drop-tail-9e3b6df352eb43558e620f74a12f889b
+2026-12-03T16:02:44+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss1-drop-tail-9e3b6df352eb43558e620f74a12f889b", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified_shared_origin_verified", "unverified
+2026-12-03T16:02:44+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=337.7923692809415 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:02:44+0000 RETRY plan plan-retry10.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss1-drop-tail-9e3b6df352eb43558e620f74a12f889b-retry-dd13b78d302f4b0e85bd0ab6f5dbd634
+2026-12-03T16:02:44+0000 RUN seq=64 owned/heavy drop-tail loss=1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss1-drop-tail-9e3b6df352eb43558e620f74a12f889b-retry-dd13b78d302f4b0e85bd0ab6f5dbd634
+2026-12-03T16:04:56+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss1-drop-tail-9e3b6df352eb43558e620f74a12f889b-retry-dd13b78d302f4b0e85bd0ab6f5dbd634", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:04:56+0000 RESULT accepted=True reasons=[] p95=290.4926245799286 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:04:56+0000 RUN seq=48 owned/heavy codel loss=1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss1-codel-f0c62a37b2d14deabdabfff2ab3edb1c
+2026-12-03T16:07:06+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-owned-heavy-r3-loss1-codel-f0c62a37b2d14deabdabfff2ab3edb1c", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:07:06+0000 RESULT accepted=True reasons=[] p95=356.56608904246235 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:07:06+0000 RUN seq=49 unowned/heavy drop-tail loss=0 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-drop-tail-e94ab41fa23146e295701105f8d7968c
+2026-12-03T16:09:18+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-drop-tail-e94ab41fa23146e295701105f8d7968c", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:09:18+0000 RESULT accepted=True reasons=[] p95=2792.9829278495154 fail=0.125 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:09:18+0000 RUN seq=50 unowned/heavy codel loss=0 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-codel-73bfd5768ee74e07a79c0943e3398bc2
+2026-12-03T16:11:31+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-codel-73bfd5768ee74e07a79c0943e3398bc2", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified_shared_origin_verified", "unverified_e
+2026-12-03T16:11:31+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=2535.7599481008947 fail=0.16 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:11:31+0000 RETRY plan plan-retry11.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-codel-73bfd5768ee74e07a79c0943e3398bc2-retry-a8f17006981d4598b7f4063600e9ae38
+2026-12-03T16:11:31+0000 RUN seq=65 unowned/heavy codel loss=0 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-codel-73bfd5768ee74e07a79c0943e3398bc2-retry-a8f17006981d4598b7f4063600e9ae38
+2026-12-03T16:13:43+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-codel-73bfd5768ee74e07a79c0943e3398bc2-retry-a8f17006981d4598b7f4063600e9ae38", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified
+2026-12-03T16:13:43+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=2423.4435317106545 fail=0.165 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:13:43+0000 RETRY plan plan-retry12.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-codel-73bfd5768ee74e07a79c0943e3398bc2-retry-50ebeeee656341d69f0c25d01a5ec48b
+2026-12-03T16:13:43+0000 RUN seq=66 unowned/heavy codel loss=0 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-codel-73bfd5768ee74e07a79c0943e3398bc2-retry-50ebeeee656341d69f0c25d01a5ec48b
+2026-12-03T16:15:56+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0-codel-73bfd5768ee74e07a79c0943e3398bc2-retry-50ebeeee656341d69f0c25d01a5ec48b", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:15:56+0000 RESULT accepted=True reasons=[] p95=2592.36777885817 fail=0.18 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:15:56+0000 RUN seq=51 unowned/heavy drop-tail loss=0.1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0.1-drop-tail-84d94debe1624aa0a0f558f98b42e186
+2026-12-03T16:18:08+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0.1-drop-tail-84d94debe1624aa0a0f558f98b42e186", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:18:08+0000 RESULT accepted=True reasons=[] p95=655.5914976634085 fail=0.045 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:18:08+0000 RUN seq=52 unowned/heavy codel loss=0.1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0.1-codel-9b4545fa1a6d4454b42c7e37c7e8ce97
+2026-12-03T16:20:21+0000 EVAL rc=1 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0.1-codel-9b4545fa1a6d4454b42c7e37c7e8ce97", "accepted": false, "rejection_reasons": ["pair_invalid", "bulk_close_outside_119_123", "bulk_connection_unhealthy", "bulk_not_success", "unverified_shared_origin_verified", "unverified
+2026-12-03T16:20:21+0000 RESULT accepted=False reasons=['pair_invalid', 'bulk_close_outside_119_123', 'bulk_connection_unhealthy', 'bulk_not_success', 'unverified_shared_origin_verified', 'unverified_evidence_complete'] p95=2095.3589288517824 fail=0.15 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:20:21+0000 RETRY plan plan-retry13.json: new id drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0.1-codel-9b4545fa1a6d4454b42c7e37c7e8ce97-retry-bb8a749ffeef4859a5e20f536870167f
+2026-12-03T16:20:21+0000 RUN seq=67 unowned/heavy codel loss=0.1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0.1-codel-9b4545fa1a6d4454b42c7e37c7e8ce97-retry-bb8a749ffeef4859a5e20f536870167f
+2026-12-03T16:22:33+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss0.1-codel-9b4545fa1a6d4454b42c7e37c7e8ce97-retry-bb8a749ffeef4859a5e20f536870167f", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:22:33+0000 RESULT accepted=True reasons=[] p95=1148.9031948149204 fail=0.045 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:22:33+0000 RUN seq=53 unowned/heavy drop-tail loss=1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss1-drop-tail-cd9ec1f1be0d4344926337b3d9975502
+2026-12-03T16:24:43+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss1-drop-tail-cd9ec1f1be0d4344926337b3d9975502", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:24:43+0000 RESULT accepted=True reasons=[] p95=262.93379284907076 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:24:43+0000 RUN seq=54 unowned/heavy codel loss=1 rep=3 id=drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss1-codel-81f5a72395474655a624d2eb3c8183cf
+2026-12-03T16:26:53+0000 EVAL rc=0 {"run_id": "drop-916b505c3ad840fbb604f3b7ae1ebade-unowned-heavy-r3-loss1-codel-81f5a72395474655a624d2eb3c8183cf", "accepted": true, "rejection_reasons": []}
+2026-12-03T16:26:53+0000 RESULT accepted=True reasons=[] p95=270.7751472946255 fail=0.0 bulk=['post_warmup_goodput_mbps', 'overall_goodput_mbps'] loss_limited=False
+2026-12-03T16:26:53+0000 DRIVER FINISHED
