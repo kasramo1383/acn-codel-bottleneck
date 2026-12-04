@@ -30,6 +30,27 @@ p95 = short-download p95, success only, in ms. Failure = failure rate. Goodput =
 
 Timeout-penalized p95 (median) is 3000 ms in these cells: owned heavy drop-tail 0 %, unowned heavy both policies at 0 % and 0.1 %. Owned heavy drop-tail at 0.1 % is 2293 ms; it equals the success-only p95 in every cell with no failures. See the CSV for every per-run value.
 
+### Plots
+
+Each plot shows the accepted runs as dots, the median as a line and min to max as bars, against configured loss.
+
+Owned heavy: success-only p95 and failure rate.
+
+![Owned heavy, success-only p95](../results/drop-eval/plots/owned-heavy-p95_success_ms.svg)
+![Owned heavy, failure rate](../results/drop-eval/plots/owned-heavy-failure_rate.svg)
+
+Unowned heavy and owned light: success-only p95.
+
+![Unowned heavy, success-only p95](../results/drop-eval/plots/unowned-heavy-p95_success_ms.svg)
+![Owned light, success-only p95](../results/drop-eval/plots/owned-light-p95_success_ms.svg)
+
+Owned heavy: bulk goodput (10 to 110 s).
+
+![Owned heavy, bulk goodput](../results/drop-eval/plots/owned-heavy-post_warmup_goodput_mbps.svg)
+
+The other seven plots (timeout-penalized p95, and failure rate and goodput for the other cases) are in
+[`results/drop-eval/plots/`](../results/drop-eval/plots/).
+
 ## Interpretation
 
 - **Owned heavy, no loss:** CoDel's median p95 is about 2309 ms lower than drop-tail's (346 vs 2655) with no failures; ranges do not overlap. The clear difference persists at 0.1 % loss.

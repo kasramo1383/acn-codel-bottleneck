@@ -43,6 +43,8 @@ Heavy drop-tail runs, TX rate on the shaped interface between the 10 s and 110 s
   retransmissions = 9.78 Mbit/s TX. The link is full and the application receives what it asks for: light-load
   goodput is exactly 5.000 Mbit/s.
 
+![Link accounting on the shaped interface](../results/phase1-20261203T123542Z/plots/link-accounting.svg)
+
 ## Results (median of 3 accepted runs; min to max in brackets)
 
 p95 = short-download completion time p95 in ms. Penalized = timeout-penalized p95 (3000 ms per failure).
@@ -82,6 +84,19 @@ never-started or cancelled request, or a bulk health warning. Every server-log c
   consistent with data still queued after the server stops at 120 s, but it was not measured directly.
 - Sara's separate [drop evaluation](DROP_RESULTS.md) ran on a different host (Linux, kernel 6.8).
   At 0 % loss it shows the same direction for owned heavy (2655 vs 346 ms). It is not pooled with this campaign.
+
+Standing queue at the bottleneck (backlog in the 20, 60 and 100 s snapshots, as delay on the 10 Mbit/s link):
+
+![Standing-queue delay](../results/phase1-20261203T123542Z/plots/standing-queue-delay.svg)
+
+Short-download completion times, owned heavy (three accepted runs pooled for display only; p95 values above
+are per run):
+
+![Short-download completion CDF](../results/phase1-20261203T123542Z/plots/short-completion-cdf.svg)
+
+Bulk connection close times in all 20 attempts, with the old and new D4 windows:
+
+![Bulk close times](../results/phase1-20261203T123542Z/plots/bulk-close-times.svg)
 
 ## Rejected attempts (2), both kept in `attempts.csv`
 
