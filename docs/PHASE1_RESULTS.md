@@ -80,7 +80,7 @@ never-started or cancelled request, or a bulk health warning. Every server-log c
 - **Bulk close time is a side signal:** light 120.005 to 120.011 s, owned heavy CoDel 120.29 to 120.80 s,
   and every heavy run with a drop-tail bottleneck 121.06 to 121.66 s (`plots/bulk-close-times.svg`). It is
   consistent with data still queued after the server stops at 120 s, but it was not measured directly.
-- Sara's separate [drop evaluation](DROP_RESULTS.md) ran on a different host (shared Linux server, kernel 6.8).
+- Sara's separate [drop evaluation](DROP_RESULTS.md) ran on a different host (Linux, kernel 6.8).
   At 0 % loss it shows the same direction for owned heavy (2655 vs 346 ms). It is not pooled with this campaign.
 
 ## Rejected attempts (2), both kept in `attempts.csv`

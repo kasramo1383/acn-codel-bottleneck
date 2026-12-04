@@ -1,0 +1,28 @@
+snapshot_start_utc=2026-12-03T15:23:10.852649325Z
+namespace=acn-unowned interface=to-client
+
+--- tc -s qdisc ---
+qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000
+ Sent 137328835 bytes 91572 pkt (dropped 417, overlimits 28140 requeues 0) 
+ backlog 242240b 53p requeues 0
+qdisc pfifo 10: parent 1:1 limit 100p
+ Sent 137328835 bytes 91572 pkt (dropped 417, overlimits 0 requeues 0) 
+ backlog 242240b 53p requeues 0
+
+--- tc -s class ---
+class htb 1:1 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 137330349 bytes 91573 pkt (dropped 417, overlimits 28141 requeues 0) 
+ backlog 240726b 52p requeues 0
+ lended: 28146 borrowed: 0 giants: 0
+ tokens: -18867 ctokens: -18867
+
+
+--- ip -s link ---
+3: to-client@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc htb state UP mode DEFAULT group default qlen 1000
+    link/ether 3a:35:97:6e:4a:30 brd ff:ff:ff:ff:ff:ff link-netns acn-client
+    RX:  bytes packets errors dropped  missed   mcast           
+      85490431 1245927      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+    5028671496 1297149      0       0       0       0 
+
+snapshot_end_utc=2026-12-03T15:23:10.857606661Z

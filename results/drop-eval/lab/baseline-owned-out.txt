@@ -1,0 +1,2 @@
+2026-12-03T13:55:01+0000 BASELINE owned start
+2026-12-03T13:57:12+0000 BASELINE owned: rc=0 link_mbps=9.707 interior_backlog=[281744, 206420, 363876] leaf_drops=409 bulk_elapsed=122.54588890215382 http=200 log_check=matched

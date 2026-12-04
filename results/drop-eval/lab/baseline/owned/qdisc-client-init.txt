@@ -1,0 +1,2 @@
+qdisc noqueue 0: dev lo root refcnt 2 
+qdisc noqueue 0: dev to-unowned root refcnt 2 

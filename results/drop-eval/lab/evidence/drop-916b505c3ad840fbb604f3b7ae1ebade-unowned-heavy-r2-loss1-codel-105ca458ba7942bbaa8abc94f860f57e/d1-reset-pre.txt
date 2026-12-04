@@ -1,0 +1,6 @@
+ip netns exec acn-owned tc qdisc replace dev to-unowned root handle 99: pfifo limit 100
+ip netns exec acn-unowned tc qdisc replace dev to-client root handle 99: pfifo limit 100
+ip netns exec acn-owned tc qdisc replace dev to-unowned root handle 10: codel limit 100 noecn
+ip netns exec acn-unowned tc qdisc replace dev to-client root handle 1: htb default 1
+ip netns exec acn-unowned tc class replace dev to-client parent 1: classid 1:1 htb rate 10mbit ceil 10mbit
+ip netns exec acn-unowned tc qdisc replace dev to-client parent 1:1 handle 10: pfifo limit 100

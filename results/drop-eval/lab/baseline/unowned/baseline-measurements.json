@@ -1,0 +1,9 @@
+{
+ "link_mbps": 9.703021211926044,
+ "interior_backlog_bytes": [
+  290816,
+  269632,
+  462499
+ ],
+ "leaf_drop_delta": 386
+}

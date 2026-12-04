@@ -1,0 +1,19 @@
+snapshot_start_utc=2026-12-03T15:47:02.872200972Z
+namespace=acn-unowned interface=to-client
+
+--- tc -s qdisc ---
+qdisc pfifo 99: root refcnt 2 limit 100p
+ Sent 453495024 bytes 394521 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+
+--- tc -s class ---
+
+--- ip -s link ---
+3: to-client@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo state UP mode DEFAULT group default qlen 1000
+    link/ether 3a:35:97:6e:4a:30 brd ff:ff:ff:ff:ff:ff link-netns acn-client
+    RX:  bytes packets errors dropped  missed   mcast           
+     107502392 1568374      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+    6369849067 1628505      0       0       0       0 
+
+snapshot_end_utc=2026-12-03T15:47:02.877923249Z

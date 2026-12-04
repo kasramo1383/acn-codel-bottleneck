@@ -1,0 +1,6 @@
+class htb 1:1 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 153426836 bytes 102205 pkt (dropped 255, overlimits 33552 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 33555 borrowed: 0 giants: 0
+ tokens: -681 ctokens: -681
+

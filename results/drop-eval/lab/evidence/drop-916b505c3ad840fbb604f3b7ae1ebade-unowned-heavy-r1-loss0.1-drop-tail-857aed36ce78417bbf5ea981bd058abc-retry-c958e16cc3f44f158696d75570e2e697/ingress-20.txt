@@ -1,0 +1,10 @@
+filter protocol ip pref 49152 u32 chain 0 
+filter protocol ip pref 49152 u32 chain 0 fh 800: ht divisor 1 
+filter protocol ip pref 49152 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 terminal flowid not_in_hw 
+  match 00000000/00000000 at 0
+	action order 1: mirred (Egress Redirect to device ifb-drop) stolen
+	index 1 ref 1 bind 1 installed 28 sec firstused 20 sec
+	Action statistics:
+	Sent 24017737 bytes 16544 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+

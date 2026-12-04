@@ -1,0 +1,11 @@
+qdisc noqueue 0: dev lo root refcnt 2 
+qdisc noqueue 0: dev to-unowned root refcnt 2 
+qdisc ingress ffff: dev to-unowned parent ffff:fff1 ---------------- 
+qdisc netem 10: dev ifb-drop root refcnt 2 limit 10000 loss 0.1%
+filter protocol ip pref 49152 u32 chain 0 
+filter protocol ip pref 49152 u32 chain 0 fh 800: ht divisor 1 
+filter protocol ip pref 49152 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 terminal flowid not_in_hw 
+  match 00000000/00000000 at 0
+	action order 1: mirred (Egress Redirect to device ifb-drop) stolen
+	index 1 ref 1 bind 1
+

@@ -1,0 +1,3 @@
+qdisc netem 10: root refcnt 2 limit 10000 loss 0.1%
+ Sent 74874506 bytes 49900 pkt (dropped 19, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

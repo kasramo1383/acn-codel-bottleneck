@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" role="img">
+<title>owned/heavy: Success-only short p95 (ms)</title>
+<rect width="820" height="430" fill="white"/>
+<g font-family="serif" font-size="14" fill="#222">
+<text x="40" y="28">owned/heavy: Success-only short p95 (ms)</text>
+<text x="40" y="50">Accepted runs: dots; median: line; min-max: bars. Incomplete cells remain provisional.</text>
+<path d="M90 75 V330 H750" fill="none" stroke="#333"/>
+<text x="310" y="390">Configured loss (%) - linear axis</text>
+<text x="8" y="330.00">0</text>
+<text x="8" y="280.00">588</text>
+<text x="8" y="230.00">1.18e+03</text>
+<text x="8" y="180.00">1.76e+03</text>
+<text x="8" y="130.00">2.35e+03</text>
+<text x="8" y="80.00">2.94e+03</text>
+<text x="90.00" y="355">0</text>
+<text x="155.00" y="355">0.1</text>
+<text x="740.00" y="355">1</text>
+<path d="M90.00 115.66 V102.73" stroke="#ac4424"/>
+<circle cx="90.00" cy="102.73" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<circle cx="90.00" cy="115.66" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<circle cx="90.00" cy="104.23" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<path d="M155.00 246.46 V171.98" stroke="#ac4424"/>
+<circle cx="155.00" cy="241.06" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<circle cx="155.00" cy="171.98" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<circle cx="155.00" cy="246.46" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<path d="M740.00 306.57 V290.61" stroke="#ac4424"/>
+<circle cx="740.00" cy="306.57" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<circle cx="740.00" cy="290.61" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<circle cx="740.00" cy="305.30" r="3" fill="#ac4424" fill-opacity="0.65"/>
+<polyline points="90.00,104.23 155.00,241.06 740.00,305.30" fill="none" stroke="#ac4424"/>
+<text x="90" y="415" fill="#ac4424">drop-tail</text>
+<path d="M90.00 312.54 V299.68" stroke="#176c83"/>
+<circle cx="90.00" cy="299.68" r="3" fill="#176c83" fill-opacity="0.65"/>
+<circle cx="90.00" cy="312.54" r="3" fill="#176c83" fill-opacity="0.65"/>
+<circle cx="90.00" cy="300.60" r="3" fill="#176c83" fill-opacity="0.65"/>
+<path d="M155.00 299.73 V293.19" stroke="#176c83"/>
+<circle cx="155.00" cy="293.19" r="3" fill="#176c83" fill-opacity="0.65"/>
+<circle cx="155.00" cy="299.73" r="3" fill="#176c83" fill-opacity="0.65"/>
+<circle cx="155.00" cy="299.38" r="3" fill="#176c83" fill-opacity="0.65"/>
+<path d="M740.00 299.68 V228.15" stroke="#176c83"/>
+<circle cx="740.00" cy="295.30" r="3" fill="#176c83" fill-opacity="0.65"/>
+<circle cx="740.00" cy="228.15" r="3" fill="#176c83" fill-opacity="0.65"/>
+<circle cx="740.00" cy="299.68" r="3" fill="#176c83" fill-opacity="0.65"/>
+<polyline points="90.00,300.60 155.00,299.38 740.00,295.30" fill="none" stroke="#176c83"/>
+<text x="290" y="415" fill="#176c83">codel</text>
+</g></svg>
