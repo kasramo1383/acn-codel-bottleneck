@@ -1,0 +1,18 @@
+{
+  "idle_rtt_ms": 0.124,
+  "tcp_settings": {
+    "server": {
+      "congestion_control": "cubic",
+      "ecn": "2",
+      "rmem": "4096 131072 6291456",
+      "wmem": "4096 16384 4194304"
+    },
+    "client": {
+      "congestion_control": "cubic",
+      "ecn": "2",
+      "rmem": "4096 131072 6291456",
+      "wmem": "4096 16384 4194304"
+    }
+  },
+  "notes": "WSL2 lab, measured by preflight"
+}

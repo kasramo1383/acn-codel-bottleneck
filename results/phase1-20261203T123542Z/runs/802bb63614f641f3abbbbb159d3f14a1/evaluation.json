@@ -1,0 +1,129 @@
+{
+  "run_id": "802bb63614f641f3abbbbb159d3f14a1",
+  "client_run_id": "20261203T125709.571386Z-802bb63614f641f3abbbbb159d3f14a1-c4a65c1f33a1",
+  "scenario": "owned",
+  "load": "heavy",
+  "policy": "drop-tail",
+  "repetition": 1,
+  "pair_id": "owned-heavy-1",
+  "replaces": null,
+  "replaced_by": "fe5dc520a0c7420197a9b37ee187c0d9",
+  "acceptance_status": "rejected",
+  "reasons": [
+    "pair_incomplete_or_failed",
+    "incomplete_artifacts:D2_D3_D4_configuration_mismatch",
+    "matched_configuration_mismatch"
+  ],
+  "attempted_count": null,
+  "success_count": null,
+  "failure_count": null,
+  "never_started_count": null,
+  "cancelled_count": null,
+  "late_start_count": null,
+  "failure_rate": null,
+  "failure_reasons": null,
+  "p95_success_ms": null,
+  "p95_timeout_penalized_ms": null,
+  "post_warmup_goodput_mbps": null,
+  "overall_goodput_mbps": null,
+  "bulk_end_s": null,
+  "bulk_http_status": null,
+  "bulk_warnings": null,
+  "server_log_check": null,
+  "bottleneck_verified": true,
+  "baseline_run_id": "3765b996c42b4fc49eba2a4d34def4ce",
+  "tx_mbps": 9.777358304439991,
+  "backlog_nonzero_count": 3,
+  "leaf_drop_delta": 137,
+  "attempt_dir": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/802bb63614f641f3abbbbb159d3f14a1",
+  "client_dir": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/802bb63614f641f3abbbbb159d3f14a1/clients/20261203T125709.571386Z-802bb63614f641f3abbbbb159d3f14a1-c4a65c1f33a1",
+  "server_log": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/802bb63614f641f3abbbbb159d3f14a1/server.csv",
+  "snapshots": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/802bb63614f641f3abbbbb159d3f14a1/evidence",
+  "environment": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/802bb63614f641f3abbbbb159d3f14a1/environment.json",
+  "summary": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/802bb63614f641f3abbbbb159d3f14a1/clients/20261203T125709.571386Z-802bb63614f641f3abbbbb159d3f14a1-c4a65c1f33a1/summary.json",
+  "_evidence": {
+    "verified": true,
+    "reasons": [],
+    "tx_mbps": 9.777358304439991,
+    "backlog_nonzero_count": 3,
+    "leaf_drop_delta": 137,
+    "snapshots": [
+      {
+        "tx_bytes": 12294486,
+        "leaf_bytes": 12546987,
+        "drops": 9,
+        "backlog_bytes": 207492.0,
+        "backlog_packets": 71,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 10.051511500500006,
+        "checkpoint": 10
+      },
+      {
+        "tx_bytes": 24537016,
+        "leaf_bytes": 25045275,
+        "drops": 27,
+        "backlog_bytes": 246856.0,
+        "backlog_packets": 84,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 20.05655364950001,
+        "checkpoint": 20
+      },
+      {
+        "tx_bytes": 73414100,
+        "leaf_bytes": 74933109,
+        "drops": 72,
+        "backlog_bytes": 191280.0,
+        "backlog_packets": 66,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 60.0644849105,
+        "checkpoint": 60
+      },
+      {
+        "tx_bytes": 122279760,
+        "leaf_bytes": 124880417,
+        "drops": 123,
+        "backlog_bytes": 286662.0,
+        "backlog_packets": 98,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 100.05201374050002,
+        "checkpoint": 100
+      },
+      {
+        "tx_bytes": 134494140,
+        "leaf_bytes": 137325869,
+        "drops": 146,
+        "backlog_bytes": 228614.0,
+        "backlog_packets": 77,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 110.0373360515,
+        "checkpoint": 110
+      }
+    ],
+    "origin": 80.17028013
+  }
+}

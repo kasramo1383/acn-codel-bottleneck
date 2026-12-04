@@ -1,0 +1,143 @@
+{
+  "run_id": "de1b9b08b9f8471d9d5fb1dbe9f391ab",
+  "client_run_id": "20261203T134958.101350Z-de1b9b08b9f8471d9d5fb1dbe9f391ab-553479ca379b",
+  "scenario": "owned",
+  "load": "light",
+  "policy": "codel",
+  "repetition": 3,
+  "pair_id": "owned-light-3",
+  "replaces": null,
+  "replaced_by": null,
+  "acceptance_status": "accepted",
+  "reasons": [],
+  "attempted_count": 200,
+  "success_count": 200,
+  "failure_count": 0,
+  "never_started_count": 0,
+  "cancelled_count": 0,
+  "late_start_count": 0,
+  "failure_rate": 0.0,
+  "failure_reasons": {},
+  "p95_success_ms": 65.53033620014048,
+  "p95_timeout_penalized_ms": 65.53033620014048,
+  "post_warmup_goodput_mbps": 5.0,
+  "overall_goodput_mbps": 4.999545454545454,
+  "bulk_end_s": 120.01074937300018,
+  "bulk_http_status": 200,
+  "bulk_warnings": [],
+  "server_log_check": "matched",
+  "bottleneck_verified": null,
+  "baseline_run_id": "3765b996c42b4fc49eba2a4d34def4ce",
+  "tx_mbps": 6.217325380579698,
+  "backlog_nonzero_count": 3,
+  "leaf_drop_delta": 161,
+  "attempt_dir": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/de1b9b08b9f8471d9d5fb1dbe9f391ab",
+  "client_dir": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/de1b9b08b9f8471d9d5fb1dbe9f391ab/clients/20261203T134958.101350Z-de1b9b08b9f8471d9d5fb1dbe9f391ab-553479ca379b",
+  "server_log": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/de1b9b08b9f8471d9d5fb1dbe9f391ab/server.csv",
+  "snapshots": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/de1b9b08b9f8471d9d5fb1dbe9f391ab/evidence",
+  "environment": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/de1b9b08b9f8471d9d5fb1dbe9f391ab/environment.json",
+  "summary": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/de1b9b08b9f8471d9d5fb1dbe9f391ab/clients/20261203T134958.101350Z-de1b9b08b9f8471d9d5fb1dbe9f391ab-553479ca379b/summary.json",
+  "_server_url": "http://10.77.1.1:8080",
+  "_environment": {
+    "idle_rtt_ms": 0.124,
+    "tcp_settings": {
+      "server": {
+        "congestion_control": "cubic",
+        "ecn": "2",
+        "rmem": "4096 131072 6291456",
+        "wmem": "4096 16384 4194304"
+      },
+      "client": {
+        "congestion_control": "cubic",
+        "ecn": "2",
+        "rmem": "4096 131072 6291456",
+        "wmem": "4096 16384 4194304"
+      }
+    }
+  },
+  "_evidence": {
+    "verified": true,
+    "reasons": [],
+    "tx_mbps": 6.217325380579698,
+    "backlog_nonzero_count": 3,
+    "leaf_drop_delta": 161,
+    "snapshots": [
+      {
+        "tx_bytes": 1640337605,
+        "leaf_bytes": 6698531,
+        "drops": 0,
+        "backlog_bytes": 39701.0,
+        "backlog_packets": 9,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "codel",
+          "10:",
+          "parent 1:1 limit 100p target 5000us interval 100000us "
+        ],
+        "time_s": 10.032635287000176,
+        "checkpoint": 10
+      },
+      {
+        "tx_bytes": 1648076782,
+        "leaf_bytes": 14687025,
+        "drops": 16,
+        "backlog_bytes": 42687.0,
+        "backlog_packets": 6,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "codel",
+          "10:",
+          "parent 1:1 limit 100p target 5000us interval 100000us "
+        ],
+        "time_s": 20.022466004000307,
+        "checkpoint": 20
+      },
+      {
+        "tx_bytes": 1679223160,
+        "leaf_bytes": 46719201,
+        "drops": 83,
+        "backlog_bytes": 49038.0,
+        "backlog_packets": 7,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "codel",
+          "10:",
+          "parent 1:1 limit 100p target 5000us interval 100000us "
+        ],
+        "time_s": 60.02211517700039,
+        "checkpoint": 60
+      },
+      {
+        "tx_bytes": 1710303311,
+        "leaf_bytes": 78755873,
+        "drops": 147,
+        "backlog_bytes": 47229.0,
+        "backlog_packets": 7,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "codel",
+          "10:",
+          "parent 1:1 limit 100p target 5000us interval 100000us "
+        ],
+        "time_s": 100.02065351800002,
+        "checkpoint": 100
+      },
+      {
+        "tx_bytes": 1718043411,
+        "leaf_bytes": 86748959,
+        "drops": 161,
+        "backlog_bytes": 0.0,
+        "backlog_packets": 0,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "codel",
+          "10:",
+          "parent 1:1 limit 100p target 5000us interval 100000us "
+        ],
+        "time_s": 110.01878848750039,
+        "checkpoint": 110
+      }
+    ],
+    "origin": 3241.821250273
+  }
+}

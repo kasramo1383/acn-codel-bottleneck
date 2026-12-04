@@ -1,0 +1,145 @@
+{
+  "run_id": "51708036814b421aafbe228ed3e50873",
+  "client_run_id": "20261203T135750.811320Z-51708036814b421aafbe228ed3e50873-cf31fa7dda80",
+  "scenario": "unowned",
+  "load": "heavy",
+  "policy": "codel",
+  "repetition": 2,
+  "pair_id": "unowned-heavy-2",
+  "replaces": null,
+  "replaced_by": null,
+  "acceptance_status": "accepted",
+  "reasons": [],
+  "attempted_count": 200,
+  "success_count": 199,
+  "failure_count": 1,
+  "never_started_count": 0,
+  "cancelled_count": 0,
+  "late_start_count": 0,
+  "failure_rate": 0.005,
+  "failure_reasons": {
+    "timeout": 1
+  },
+  "p95_success_ms": 1872.7601980001496,
+  "p95_timeout_penalized_ms": 2084.818140800051,
+  "post_warmup_goodput_mbps": 8.51435584,
+  "overall_goodput_mbps": 8.608596945454545,
+  "bulk_end_s": 121.11277577500005,
+  "bulk_http_status": 200,
+  "bulk_warnings": [],
+  "server_log_check": "matched",
+  "bottleneck_verified": null,
+  "baseline_run_id": "1158ff64314840b5ac641b3ebca546d4",
+  "tx_mbps": 9.78730987140556,
+  "backlog_nonzero_count": 3,
+  "leaf_drop_delta": 129,
+  "attempt_dir": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/51708036814b421aafbe228ed3e50873",
+  "client_dir": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/51708036814b421aafbe228ed3e50873/clients/20261203T135750.811320Z-51708036814b421aafbe228ed3e50873-cf31fa7dda80",
+  "server_log": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/51708036814b421aafbe228ed3e50873/server.csv",
+  "snapshots": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/51708036814b421aafbe228ed3e50873/evidence",
+  "environment": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/51708036814b421aafbe228ed3e50873/environment.json",
+  "summary": "/mnt/d/ACN/Project/acn-codel-bottleneck/results/phase1-20261203T123542Z/runs/51708036814b421aafbe228ed3e50873/clients/20261203T135750.811320Z-51708036814b421aafbe228ed3e50873-cf31fa7dda80/summary.json",
+  "_server_url": "http://10.77.1.1:8080",
+  "_environment": {
+    "idle_rtt_ms": 0.124,
+    "tcp_settings": {
+      "server": {
+        "congestion_control": "cubic",
+        "ecn": "2",
+        "rmem": "4096 131072 6291456",
+        "wmem": "4096 16384 4194304"
+      },
+      "client": {
+        "congestion_control": "cubic",
+        "ecn": "2",
+        "rmem": "4096 131072 6291456",
+        "wmem": "4096 16384 4194304"
+      }
+    }
+  },
+  "_evidence": {
+    "verified": true,
+    "reasons": [],
+    "tx_mbps": 9.78730987140556,
+    "backlog_nonzero_count": 3,
+    "leaf_drop_delta": 129,
+    "snapshots": [
+      {
+        "tx_bytes": 2033093722,
+        "leaf_bytes": 12560543,
+        "drops": 6,
+        "backlog_bytes": 210520.0,
+        "backlog_packets": 72,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 10.06558039950005,
+        "checkpoint": 10
+      },
+      {
+        "tx_bytes": 2045287602,
+        "leaf_bytes": 25011897,
+        "drops": 19,
+        "backlog_bytes": 220046.0,
+        "backlog_packets": 76,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 20.04425157500009,
+        "checkpoint": 20
+      },
+      {
+        "tx_bytes": 2094256155,
+        "leaf_bytes": 75030510,
+        "drops": 76,
+        "backlog_bytes": 246856.0,
+        "backlog_packets": 84,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 60.063156806500274,
+        "checkpoint": 60
+      },
+      {
+        "tx_bytes": 2143203259,
+        "leaf_bytes": 125025694,
+        "drops": 124,
+        "backlog_bytes": 235186.0,
+        "backlog_packets": 81,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 100.07057874550014,
+        "checkpoint": 100
+      },
+      {
+        "tx_bytes": 2155432275,
+        "leaf_bytes": 137513892,
+        "drops": 135,
+        "backlog_bytes": 232084.0,
+        "backlog_packets": 79,
+        "burst_bytes": 1600.0,
+        "identity": [
+          "pfifo",
+          "10:",
+          "parent 1:1 limit 100p"
+        ],
+        "time_s": 110.0632750530001,
+        "checkpoint": 110
+      }
+    ],
+    "origin": 3714.58762503
+  }
+}

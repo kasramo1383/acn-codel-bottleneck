@@ -1,0 +1,21 @@
+snapshot_start_utc=2026-12-03T13:59:33.652688600Z
+namespace=acn-owned interface=to-unowned
+
+--- tc -s qdisc ---
+qdisc codel 10: root refcnt 17 limit 100p target 5ms interval 100ms 
+ Sent 125488245 bytes 83705 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  count 0 lastcount 0 ldelay 0us drop_next 0us
+  maxpacket 0 ecn_mark 0 drop_overlimit 0
+
+--- tc -s class ---
+
+--- ip -s link ---
+3: to-unowned@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc codel state UP mode DEFAULT group default qlen 1000
+    link/ether 96:48:ac:02:b2:3d brd ff:ff:ff:ff:ff:ff link-netns acn-unowned
+    RX:  bytes packets errors dropped  missed   mcast           
+      49056647  729784      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+    2144186049  761620      0       0       0       0 
+
+snapshot_end_utc=2026-12-03T13:59:33.668410703Z
