@@ -78,10 +78,66 @@ class CaptureTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 inspect_capture(self.path)
 
-    def test_flag_change_with_a_different_sequence_is_not_a_retransmit_fallback(self):
-        write_capture(self.path, [packet(True, 0xc2), packet(True, 2, sequence=2), packet(False, 0x12)])
+    def test_ecn_synack_after_plain_syn_retry_is_negotiated(self):
+        for endian in ("<", ">"):
+            write_capture(self.path, [packet(True, 0xc2), packet(True, 2),
+                                     packet(False, 0x52), packet(False, 0x52)], endian)
+            result = inspect_capture(self.path)
+            self.assertEqual(result["flows"], 1)
+            self.assertEqual(result["complete_handshakes"], 1)
+            self.assertEqual(result["negotiated"], 1)
+            self.assertEqual(result["fallback"], 0)
+            self.assertEqual(result["disabled"], 0)
+
+    def test_reused_port_with_new_sequence_is_a_separate_connection(self):
+        for endian in ("<", ">"):
+            write_capture(self.path, [packet(True, 0xc2), packet(False, 0x52),
+                                     packet(True, 2, sequence=200),
+                                     packet(False, 0x12, sequence=300, acknowledgment=201),
+                                     packet(False, 0x52)], endian)
+            result = inspect_capture(self.path)
+            self.assertEqual(result["flows"], 2)
+            self.assertEqual(result["complete_handshakes"], 2)
+            self.assertEqual(result["negotiated"], 1)
+            self.assertEqual(result["disabled"], 1)
+            self.assertEqual(result["fallback"], 0)
+
+    def test_new_sequence_does_not_inherit_previous_ecn_offer(self):
+        write_capture(self.path, [packet(True, 0xc2), packet(True, 2, sequence=2),
+                                 packet(False, 0x52, acknowledgment=3)])
+        result = inspect_capture(self.path)
+        self.assertEqual(result["flows"], 2)
+        self.assertEqual(result["complete_handshakes"], 1)
+        self.assertEqual(result["negotiated"], 0)
+        self.assertEqual(result["fallback"], 0)
+        self.assertEqual(result["disabled"], 0)
+
+    def test_synack_acknowledgment_must_match_client_initial_sequence(self):
+        write_capture(self.path, [packet(True, 0xc2), packet(False, 0x52, acknowledgment=3)])
+        result = inspect_capture(self.path)
+        self.assertEqual(result["flows"], 2)
+        self.assertEqual(result["complete_handshakes"], 0)
+        self.assertEqual(result["negotiated"], 0)
+
+    def test_client_initial_sequence_wraparound(self):
+        write_capture(self.path, [packet(True, 0xc2, sequence=0xffffffff),
+                                 packet(False, 0x52, acknowledgment=0)])
+        result = inspect_capture(self.path)
+        self.assertEqual(result["flows"], 1)
+        self.assertEqual(result["negotiated"], 1)
+
+    def test_changed_server_sequence_is_not_a_synack_retransmission(self):
+        write_capture(self.path, [packet(True, 0xc2), packet(False, 0x52),
+                                 packet(False, 0x52, sequence=2)])
         with self.assertRaisesRegex(ValueError, "sequence"):
             inspect_capture(self.path)
+
+    def test_data_without_handshake_remains_an_incomplete_flow(self):
+        write_capture(self.path, [packet(False, 0x18, 2, data=True)])
+        result = inspect_capture(self.path)
+        self.assertEqual(result["flows"], 1)
+        self.assertEqual(result["complete_handshakes"], 0)
+        self.assertEqual(result["ect"], 1)
 
     def test_unrequested_synack_ecn_downgrade_is_not_a_disabled_control(self):
         write_capture(self.path, [packet(True, 2), packet(False, 0x52), packet(False, 0x12)])

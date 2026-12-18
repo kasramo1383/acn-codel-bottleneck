@@ -43,10 +43,10 @@ def nstat_raw(value=0, ce=0):
             f"IpExtInCEPkts {ce} 0.0\nTcpExtTCPDeliveredCE {ce} 0.0\n")
 
 
-def packet(serverward, flags, ecn=0, data=False, client_port=40000, sequence=1):
+def packet(serverward, flags, ecn=0, data=False, client_port=40000, sequence=1, acknowledgment=2):
     source, destination = ("10.77.3.2", "10.77.1.1") if serverward else ("10.77.1.1", "10.77.3.2")
     source_port, destination_port = (client_port, 8080) if serverward else (8080, client_port)
-    tcp = struct.pack("!HHIIBBHHH", source_port, destination_port, sequence, 1, 5 << 4, flags, 1000, 0, 0)
+    tcp = struct.pack("!HHIIBBHHH", source_port, destination_port, sequence, acknowledgment, 5 << 4, flags, 1000, 0, 0)
     body = b"payload" if data else b""
     ip = struct.pack("!BBHHHBBH4s4s", 0x45, ecn, 40 + len(body), 0, 0, 64, 6, 0,
                      socket.inet_aton(source), socket.inet_aton(destination))

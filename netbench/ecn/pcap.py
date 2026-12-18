@@ -9,6 +9,7 @@ CLIENT = "10.77.3.2"
 
 def inspect_capture(path, port=8080):
     flows = {}
+    endpoints = set()
     result = dict(packets=0, ect=0, ce=0, ece=0, cwr=0)
     with open(path, "rb") as handle:
         header = handle.read(24)
@@ -64,14 +65,17 @@ def inspect_capture(path, port=8080):
             if tcp_length < 20 or len(tcp) < tcp_length or total < ihl + tcp_length:
                 raise ValueError("invalid/truncated TCP header")
             key = (source_port if serverward else destination_port, port)
-            flow = flows.setdefault(key, dict(syn=None, synack=None, offered=False, downgraded=False))
+            endpoints.add(key)
             flags = tcp[13]
             result["packets"] += 1
             if flags & 2:
                 field = "syn" if serverward and not flags & 16 else "synack" if not serverward and flags & 16 else None
                 if field:
+                    sequence, acknowledgment = struct.unpack("!II", tcp[4:12])
+                    initial_sequence = sequence if field == "syn" else (acknowledgment - 1) & 0xffffffff
+                    flow = flows.setdefault(key + (initial_sequence,),
+                                            dict(syn=None, synack=None, offered=False, downgraded=False))
                     ecn_flags = flags & 0xc0
-                    sequence = struct.unpack("!I", tcp[4:8])[0]
                     sequence_key = field + "_sequence"
                     if flow[field] is not None and flow[sequence_key] != sequence:
                         raise ValueError("inconsistent retransmitted handshake sequence")
@@ -94,13 +98,15 @@ def inspect_capture(path, port=8080):
                 result["ece"] += 1
             if not serverward and flags & 0x80:
                 result["cwr"] += 1
-    if not flows or not result["packets"]:
+    if not result["packets"]:
         raise ValueError("capture has no workload TCP flows")
-    result.update(flows=len(flows), complete_handshakes=0, negotiated=0, disabled=0, fallback=0)
+    missing_handshakes = endpoints - {key[:2] for key in flows}
+    result.update(flows=len(flows) + len(missing_handshakes), complete_handshakes=0,
+                  negotiated=0, disabled=0, fallback=0)
     for flow in flows.values():
         if flow["syn"] is not None and flow["synack"] is not None:
             result["complete_handshakes"] += 1
-            result["negotiated"] += flow["syn"] == 0xc0 and flow["synack"] == 0x40
+            result["negotiated"] += flow["offered"] and flow["synack"] == 0x40
             fallback = flow["offered"] and flow["downgraded"] and flow["synack"] == 0
             result["fallback"] += fallback
             result["disabled"] += (flow["syn"] == 0 and flow["synack"] == 0

@@ -170,9 +170,14 @@ handshakes for at least all successful short requests plus the bulk transfer;
 failed connections may have incomplete handshakes. In enabled mode, completed
 handshakes must either negotiate classic ECN or show an observed downgrade after
 an ECN-capable SYN/SYN-ACK retransmission. Linux clearing ECN flags on a retry is
-recorded separately as `capture.fallback`, not counted as `capture.negotiated`
-or an initially disabled connection. Mixed negotiated/fallback runs are allowed;
-all-fallback runs still fail because ECN was never exercised. An unexplained
+recorded separately as `capture.fallback` when the SYN-ACK also disables ECN,
+not counted as `capture.negotiated` or an initially disabled connection. If an
+ECN SYN-ACK answering the original offer arrives after a plain SYN retry, the
+connection still counts as negotiated. Connections are identified by endpoint
+ports and the client's initial sequence number; SYN-ACK acknowledgment numbers
+match replies to that connection, so port reuse does not merge handshakes.
+Mixed negotiated/fallback runs are allowed; all-fallback runs still fail because
+ECN was never exercised. An unexplained
 non-ECN handshake or an upgrade of flags on a retransmission still fails.
 Noecn mode requires disabled handshakes, without fallback. Enabled runs must
 contain ECN-capable data and all heavy marking/feedback checks below still apply.
