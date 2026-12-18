@@ -1,0 +1,695 @@
+{
+  "schema_version": "ecn-report-1",
+  "red": {
+    "limit": 150000,
+    "min": 15000,
+    "max": 45000,
+    "avpkt": 1000,
+    "burst": 25,
+    "probability": 0.1
+  },
+  "repetitions": 3,
+  "complete": true,
+  "cells": [
+    {
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "noecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 2600.761907920241,
+        "min": 2541.5476585738356,
+        "max": 2638.6921865399922
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 3000.0,
+        "min": 3000.0,
+        "max": 3000.0
+      },
+      "failure_rate": {
+        "median": 0.1,
+        "min": 0.075,
+        "max": 0.13
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 8.55849088,
+        "min": 8.55744832,
+        "max": 8.56509376
+      },
+      "overall_goodput_mbps": {
+        "median": 8.640610909090908,
+        "min": 8.628605672727272,
+        "max": 8.650088727272726
+      },
+      "leaf_drop_delta": {
+        "median": 526.0,
+        "min": 523.0,
+        "max": 605.0
+      },
+      "leaf_mark_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runs": [
+        "5342c2913c814863b928b2cb9c0fe3a9",
+        "d7217d8a6636405982dfaf34c77bf800",
+        "a714326e65da4d688fd049dcbec74ece"
+      ]
+    },
+    {
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "accepted": 3,
+      "rejected": 3,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 2614.394471375271,
+        "min": 2493.4666097164145,
+        "max": 2667.6089593674983
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 3000.0,
+        "min": 3000.0,
+        "max": 3000.0
+      },
+      "failure_rate": {
+        "median": 0.14,
+        "min": 0.09,
+        "max": 0.15
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 8.55524736,
+        "min": 8.55316224,
+        "max": 8.5733184
+      },
+      "overall_goodput_mbps": {
+        "median": 8.64524450909091,
+        "min": 8.633871127272727,
+        "max": 8.66356829090909
+      },
+      "leaf_drop_delta": {
+        "median": 461.0,
+        "min": 365.0,
+        "max": 489.0
+      },
+      "leaf_mark_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runs": [
+        "e5f8639b078c42beb7d42cfcef89146e",
+        "7e70b4ddf74540759162cfe9787e5442",
+        "98719bc6cb434d89b1b680bdd421622d"
+      ]
+    },
+    {
+      "load": "heavy",
+      "policy": "codel",
+      "mode": "noecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 359.9013327620916,
+        "min": 354.6222330536679,
+        "max": 1188.7205149512736
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 359.9013327620916,
+        "min": 354.6222330536679,
+        "max": 1188.7205149512736
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 8.468251519999999,
+        "min": 8.461416960000001,
+        "max": 8.47068416
+      },
+      "overall_goodput_mbps": {
+        "median": 8.567947636363638,
+        "min": 8.5617344,
+        "max": 8.569316654545455
+      },
+      "leaf_drop_delta": {
+        "median": 1425.0,
+        "min": 1413.0,
+        "max": 1444.0
+      },
+      "leaf_mark_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runs": [
+        "32dc6c33e42348d8bc15f8ea505dce37",
+        "23aeb89d3de8426ba6456875a1d1ff6e",
+        "ad26a433ebf54926b91c7b6219807232"
+      ]
+    },
+    {
+      "load": "heavy",
+      "policy": "codel",
+      "mode": "ecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 162.46256688609716,
+        "min": 145.49131775274873,
+        "max": 167.8663263563065
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 162.46256688609716,
+        "min": 145.49131775274873,
+        "max": 167.8663263563065
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 8.473116800000001,
+        "min": 8.47219008,
+        "max": 8.475781119999999
+      },
+      "overall_goodput_mbps": {
+        "median": 8.57216,
+        "min": 8.562050327272727,
+        "max": 8.57437149090909
+      },
+      "leaf_drop_delta": {
+        "median": 25.0,
+        "min": 23.0,
+        "max": 33.0
+      },
+      "leaf_mark_delta": {
+        "median": 1430.0,
+        "min": 1427.0,
+        "max": 1442.0
+      },
+      "runs": [
+        "1a06bace2f0d4f459071a00495ea982f",
+        "51b34d01529940a39e13332382c6299e",
+        "1ee4600d5f3a4f1f92b064bb915230aa"
+      ]
+    },
+    {
+      "load": "heavy",
+      "policy": "red",
+      "mode": "noecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 501.9315655808896,
+        "min": 438.5749038308856,
+        "max": 1269.239965640007
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 501.9315655808896,
+        "min": 438.5749038308856,
+        "max": 1269.239965640007
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 8.476012800000001,
+        "min": 8.456899199999999,
+        "max": 8.479488
+      },
+      "overall_goodput_mbps": {
+        "median": 8.557522036363638,
+        "min": 8.531721309090909,
+        "max": 8.574792727272726
+      },
+      "leaf_drop_delta": {
+        "median": 1289.0,
+        "min": 1273.0,
+        "max": 1304.0
+      },
+      "leaf_mark_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runs": [
+        "0e3433cc08e84c538b1ef32aa41f02e7",
+        "f06dc9344433480586219c9c08dc4da8",
+        "5385039c4e8f4814ae30c525a84c86a9"
+      ]
+    },
+    {
+      "load": "heavy",
+      "policy": "red",
+      "mode": "ecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 1166.1705157719541,
+        "min": 305.23497541435063,
+        "max": 1184.5446874387562
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 1166.1705157719541,
+        "min": 305.23497541435063,
+        "max": 1184.5446874387562
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 8.474970240000001,
+        "min": 8.47392768,
+        "max": 8.4904928
+      },
+      "overall_goodput_mbps": {
+        "median": 8.569421963636364,
+        "min": 8.561207854545456,
+        "max": 8.570264436363635
+      },
+      "leaf_drop_delta": {
+        "median": 51.0,
+        "min": 29.0,
+        "max": 56.0
+      },
+      "leaf_mark_delta": {
+        "median": 1470.0,
+        "min": 1463.0,
+        "max": 1528.0
+      },
+      "runs": [
+        "232dc2ed79ae401b93503746ff27c36b",
+        "c6eabbca3fb643cdafce7b8666d39c55",
+        "1b2960d0d2ea475988f83dbe2700cdc5"
+      ]
+    },
+    {
+      "load": "light",
+      "policy": "pfifo",
+      "mode": "noecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 66.63419031538069,
+        "min": 66.57429849728942,
+        "max": 66.64844872429967
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 66.63419031538069,
+        "min": 66.57429849728942,
+        "max": 66.64844872429967
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 4.9855,
+        "min": 4.98125,
+        "max": 4.99125
+      },
+      "overall_goodput_mbps": {
+        "median": 4.984318181818182,
+        "min": 4.9827272727272724,
+        "max": 4.986818181818181
+      },
+      "leaf_drop_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "leaf_mark_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runs": [
+        "b1095049ed1042a3a8a82bda86da123d",
+        "19e4e08e019c4024aa8a84c7847e70b8",
+        "2a9dd5042a224edf97ed9a9c3da61830"
+      ]
+    },
+    {
+      "load": "light",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 66.72113128006458,
+        "min": 66.64766017347574,
+        "max": 66.99766484089196
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 66.72113128006458,
+        "min": 66.64766017347574,
+        "max": 66.99766484089196
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 4.9845,
+        "min": 4.982,
+        "max": 4.99025
+      },
+      "overall_goodput_mbps": {
+        "median": 4.98590909090909,
+        "min": 4.983636363636363,
+        "max": 4.986590909090909
+      },
+      "leaf_drop_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "leaf_mark_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runs": [
+        "a0511295b5554a2f80c904de3684a0c6",
+        "12cab391958948c5b47055a095cf920b",
+        "9fe9d23953944e72bef71410b432b658"
+      ]
+    },
+    {
+      "load": "light",
+      "policy": "codel",
+      "mode": "noecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 66.80682222358882,
+        "min": 66.62352066487074,
+        "max": 66.9665896333754
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 66.80682222358882,
+        "min": 66.62352066487074,
+        "max": 66.9665896333754
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 4.98725,
+        "min": 4.986,
+        "max": 4.989
+      },
+      "overall_goodput_mbps": {
+        "median": 4.987272727272727,
+        "min": 4.985,
+        "max": 4.99
+      },
+      "leaf_drop_delta": {
+        "median": 20.0,
+        "min": 19.0,
+        "max": 27.0
+      },
+      "leaf_mark_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runs": [
+        "7418e3c8efb749a4a520a2b055ec0f60",
+        "d4eeb0934aae49f1ae1bc0b0f4451756",
+        "4a5f7086b5934a54822e66e50838c253"
+      ]
+    },
+    {
+      "load": "light",
+      "policy": "codel",
+      "mode": "ecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 66.7885803617537,
+        "min": 66.57267888076603,
+        "max": 67.44728232733905
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 66.7885803617537,
+        "min": 66.57267888076603,
+        "max": 67.44728232733905
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 4.9875,
+        "min": 4.98375,
+        "max": 4.98875
+      },
+      "overall_goodput_mbps": {
+        "median": 4.988636363636363,
+        "min": 4.985227272727273,
+        "max": 4.988863636363637
+      },
+      "leaf_drop_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "leaf_mark_delta": {
+        "median": 19.0,
+        "min": 8.0,
+        "max": 19.0
+      },
+      "runs": [
+        "5951e77fe3f049a1a8b67b7866254d88",
+        "ff80a72bec254b38b16892f76156d283",
+        "ad294bdba27f4290810ae3d6c49ceab8"
+      ]
+    },
+    {
+      "load": "light",
+      "policy": "red",
+      "mode": "noecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 67.79771507717668,
+        "min": 66.79167882539332,
+        "max": 71.78568732924758
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 67.79771507717668,
+        "min": 66.79167882539332,
+        "max": 71.78568732924758
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 4.989,
+        "min": 4.98175,
+        "max": 4.99
+      },
+      "overall_goodput_mbps": {
+        "median": 4.988636363636363,
+        "min": 4.983409090909091,
+        "max": 4.99
+      },
+      "leaf_drop_delta": {
+        "median": 74.0,
+        "min": 70.0,
+        "max": 77.0
+      },
+      "leaf_mark_delta": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runs": [
+        "8696c26e215e4aca90980d6c8ef46877",
+        "c7fc12c134fc4892aac14c0122fb9dea",
+        "169383512a244b718e2376dc7ad7d3fb"
+      ]
+    },
+    {
+      "load": "light",
+      "policy": "red",
+      "mode": "ecn",
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0,
+      "complete": true,
+      "p95_success_ms": {
+        "median": 66.74311561509967,
+        "min": 66.67935368604958,
+        "max": 67.08937929943204
+      },
+      "p95_timeout_penalized_ms": {
+        "median": 66.74311561509967,
+        "min": 66.67935368604958,
+        "max": 67.08937929943204
+      },
+      "failure_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "post_warmup_goodput_mbps": {
+        "median": 4.98325,
+        "min": 4.9795,
+        "max": 4.987
+      },
+      "overall_goodput_mbps": {
+        "median": 4.983181818181818,
+        "min": 4.981363636363636,
+        "max": 4.986136363636363
+      },
+      "leaf_drop_delta": {
+        "median": 4.0,
+        "min": 3.0,
+        "max": 6.0
+      },
+      "leaf_mark_delta": {
+        "median": 64.0,
+        "min": 62.0,
+        "max": 68.0
+      },
+      "runs": [
+        "92a8b0df4acc4ae1885cff361f7e8bb7",
+        "752e458b5caa4892a106c480e02ea79e",
+        "73d7e27b779240d9b1a3451556a812f9"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "load": "heavy",
+      "policy": "pfifo",
+      "contrast": "ecn minus noecn",
+      "complete": true,
+      "deltas": {
+        "p95_success_ms": 13.632563455030322,
+        "p95_timeout_penalized_ms": 0.0,
+        "failure_rate": 0.04000000000000001,
+        "post_warmup_goodput_mbps": -0.0032435200000016096,
+        "overall_goodput_mbps": 0.004633600000001792,
+        "leaf_drop_delta": -65.0,
+        "leaf_mark_delta": 0.0
+      }
+    },
+    {
+      "load": "heavy",
+      "policy": "codel",
+      "contrast": "ecn minus noecn",
+      "complete": true,
+      "deltas": {
+        "p95_success_ms": -197.43876587599445,
+        "p95_timeout_penalized_ms": -197.43876587599445,
+        "failure_rate": 0.0,
+        "post_warmup_goodput_mbps": 0.004865280000002414,
+        "overall_goodput_mbps": 0.0042123636363626815,
+        "leaf_drop_delta": -1400.0,
+        "leaf_mark_delta": 1430.0
+      }
+    },
+    {
+      "load": "heavy",
+      "policy": "red",
+      "contrast": "ecn minus noecn",
+      "complete": true,
+      "deltas": {
+        "p95_success_ms": 664.2389501910645,
+        "p95_timeout_penalized_ms": 664.2389501910645,
+        "failure_rate": 0.0,
+        "post_warmup_goodput_mbps": -0.0010425600000001367,
+        "overall_goodput_mbps": 0.011899927272725819,
+        "leaf_drop_delta": -1238.0,
+        "leaf_mark_delta": 1470.0
+      }
+    },
+    {
+      "load": "light",
+      "policy": "pfifo",
+      "contrast": "ecn minus noecn",
+      "complete": true,
+      "deltas": {
+        "p95_success_ms": 0.08694096468389034,
+        "p95_timeout_penalized_ms": 0.08694096468389034,
+        "failure_rate": 0.0,
+        "post_warmup_goodput_mbps": -0.001000000000000334,
+        "overall_goodput_mbps": 0.0015909090909085322,
+        "leaf_drop_delta": 0.0,
+        "leaf_mark_delta": 0.0
+      }
+    },
+    {
+      "load": "light",
+      "policy": "codel",
+      "contrast": "ecn minus noecn",
+      "complete": true,
+      "deltas": {
+        "p95_success_ms": -0.01824186183512211,
+        "p95_timeout_penalized_ms": -0.01824186183512211,
+        "failure_rate": 0.0,
+        "post_warmup_goodput_mbps": 0.00024999999999941735,
+        "overall_goodput_mbps": 0.0013636363636360116,
+        "leaf_drop_delta": -20.0,
+        "leaf_mark_delta": 19.0
+      }
+    },
+    {
+      "load": "light",
+      "policy": "red",
+      "contrast": "ecn minus noecn",
+      "complete": true,
+      "deltas": {
+        "p95_success_ms": -1.0545994620770074,
+        "p95_timeout_penalized_ms": -1.0545994620770074,
+        "failure_rate": 0.0,
+        "post_warmup_goodput_mbps": -0.005749999999999922,
+        "overall_goodput_mbps": -0.0054545454545449346,
+        "leaf_drop_delta": -70.0,
+        "leaf_mark_delta": 64.0
+      }
+    }
+  ]
+}

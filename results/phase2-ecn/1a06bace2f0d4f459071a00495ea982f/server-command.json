@@ -1,0 +1,15 @@
+[
+  "ip",
+  "netns",
+  "exec",
+  "acn-server",
+  "/usr/bin/python3",
+  "-m",
+  "netbench.server",
+  "--host",
+  "10.77.1.1",
+  "--port",
+  "8080",
+  "--log",
+  "results/phase2-ecn/1a06bace2f0d4f459071a00495ea982f/server.csv"
+]

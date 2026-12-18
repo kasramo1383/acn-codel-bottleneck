@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0",
+  "plugin": {
+    "name": "pair",
+    "kind": "workload",
+    "api_version": "1.0",
+    "output_schema_version": "1.0"
+  },
+  "config": {
+    "common": {
+      "start_monotonic": 5392454.730504856
+    },
+    "plugin": {
+      "short": {
+        "server_url": "http://10.77.1.1:8080",
+        "request_count": 200,
+        "interval_s": 0.5,
+        "start_delay_s": 10.0,
+        "request_timeout_ms": 3000.0,
+        "fault_trial": false,
+        "origin_s": 5392454.730504856,
+        "request_id_prefix": ""
+      },
+      "bulk": {
+        "server_url": "http://10.77.1.1:8080",
+        "load": "light",
+        "request_id": "bulk-169383512a244b718e2376dc7ad7d3fb",
+        "warmup_s": 10.0,
+        "measurement_seconds": 110.0,
+        "duration_s": 120.0,
+        "close_tolerance_s": 3.0,
+        "timeout_s": 5.0,
+        "chunk_size": 65536,
+        "server_log": "results/phase2-ecn/169383512a244b718e2376dc7ad7d3fb/server.csv",
+        "start_monotonic": 5392454.730504856
+      }
+    }
+  },
+  "label": "169383512a244b718e2376dc7ad7d3fb",
+  "environment": {},
+  "run_id": "20261218T214714.793478Z-169383512a244b718e2376dc7ad7d3fb-f94efe556b4b",
+  "status": "success",
+  "stop_reason": null,
+  "warnings": [],
+  "artifacts": [],
+  "streams": [
+    {
+      "name": "short_requests",
+      "path": "short_requests.csv",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "schema_version",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "plugin_name",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "plugin_api_version",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "plugin_output_schema_version",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "scheduled_s",
+          "type": "number",
+          "nullable": false,
+          "unit": "s"
+        },
+        {
+          "name": "started_s",
+          "type": "number",
+          "nullable": false,
+          "unit": "s"
+        },
+        {
+          "name": "start_lateness_ms",
+          "type": "number",
+          "nullable": false,
+          "unit": "ms"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "nullable": true,
+          "unit": null
+        },
+        {
+          "name": "http_status",
+          "type": "integer",
+          "nullable": true,
+          "unit": null
+        },
+        {
+          "name": "body_bytes",
+          "type": "integer",
+          "nullable": false,
+          "unit": "B"
+        },
+        {
+          "name": "elapsed_ms",
+          "type": "number",
+          "nullable": false,
+          "unit": "ms"
+        },
+        {
+          "name": "completion_ms",
+          "type": "number",
+          "nullable": true,
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "path": "bulk.csv",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "schema_version",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "plugin_name",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "plugin_api_version",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "plugin_output_schema_version",
+          "type": "string",
+          "nullable": false,
+          "unit": null
+        },
+        {
+          "name": "body_bytes",
+          "type": "integer",
+          "nullable": false,
+          "unit": "B"
+        },
+        {
+          "name": "post_warmup_body_bytes",
+          "type": "integer",
+          "nullable": false,
+          "unit": "B"
+        },
+        {
+          "name": "total_received_bytes",
+          "type": "integer",
+          "nullable": false,
+          "unit": "B"
+        },
+        {
+          "name": "elapsed_s",
+          "type": "number",
+          "nullable": false,
+          "unit": "s"
+        },
+        {
+          "name": "http_status",
+          "type": "integer",
+          "nullable": true,
+          "unit": null
+        },
+        {
+          "name": "overall_goodput_mbps",
+          "type": "number",
+          "nullable": true,
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "post_warmup_goodput_mbps",
+          "type": "number",
+          "nullable": true,
+          "unit": "Mbit/s"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "nullable": true,
+          "unit": null
+        }
+      ]
+    }
+  ],
+  "results": {
+    "start_monotonic": 5392454.730504856,
+    "first_problem": null,
+    "clients": {
+      "short": {
+        "status": "success",
+        "stop_reason": null,
+        "results": {
+          "success_count": 200,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "failure_reasons": {},
+          "late_start_count": 0,
+          "cancelled_count": 0,
+          "never_started_count": 0,
+          "p95_success_ms": 67.79771507717668,
+          "p95_timeout_penalized_ms": 67.79771507717668,
+          "request_timeout_ms": 3000.0
+        }
+      },
+      "bulk": {
+        "status": "success",
+        "stop_reason": null,
+        "results": {
+          "body_bytes": 68612500,
+          "post_warmup_body_bytes": 62362500,
+          "total_received_bytes": 74843750,
+          "elapsed_s": 120.00420864764601,
+          "http_status": 200,
+          "overall_goodput_mbps": 4.99,
+          "post_warmup_goodput_mbps": 4.989,
+          "reason": null,
+          "request_id": "bulk-169383512a244b718e2376dc7ad7d3fb",
+          "warnings": [],
+          "server_log_check": "matched",
+          "connection_error": null,
+          "cancellation_reason": null,
+          "warmup_s": 10.0,
+          "measurement_seconds": 110.0,
+          "start_monotonic": 5392454.730504856
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" role="img" aria-labelledby="title description">
+<title id="title">Router leaf drops, whole workload (packets)</title>
+<desc id="description">Heavy and light load; FIFO, CoDel and RED; ECN off/on. Bars show accepted-run medians; whiskers show min-max. Missing data are not zero. Asterisks identify incomplete cells.</desc>
+<rect width="1080" height="640" fill="#fcfaf5"/>
+<g font-family="Georgia, serif" fill="#242e34">
+<text x="40" y="42" font-size="25">Router leaf drops, whole workload (packets)</text>
+<text x="40" y="70" font-size="14">COMPLETE</text>
+<text x="40" y="98" font-size="13">Median bars; min-max whiskers; accepted runs only. * Incomplete cell. Both panels share one linear scale.</text>
+<rect x="730" y="54" width="16" height="16" fill="#24768c"/>
+<text x="754" y="68" font-size="14">noecn</text>
+<rect x="890" y="54" width="16" height="16" fill="#c76031"/>
+<text x="914" y="68" font-size="14">ecn</text>
+<text x="85" y="142" font-size="20">Heavy load</text>
+<path d="M85 440.00 H495" stroke="#d7ddd9" fill="none"/>
+<text x="75" y="444.00" text-anchor="end" font-size="12">0</text>
+<path d="M85 386.00 H495" stroke="#d7ddd9" fill="none"/>
+<text x="75" y="390.00" text-anchor="end" font-size="12">332</text>
+<path d="M85 332.00 H495" stroke="#d7ddd9" fill="none"/>
+<text x="75" y="336.00" text-anchor="end" font-size="12">664</text>
+<path d="M85 278.00 H495" stroke="#d7ddd9" fill="none"/>
+<text x="75" y="282.00" text-anchor="end" font-size="12">996</text>
+<path d="M85 224.00 H495" stroke="#d7ddd9" fill="none"/>
+<text x="75" y="228.00" text-anchor="end" font-size="12">1.33e+03</text>
+<path d="M85 170.00 H495" stroke="#d7ddd9" fill="none"/>
+<text x="75" y="174.00" text-anchor="end" font-size="12">1.66e+03</text>
+<path d="M85 170 V440 H495" fill="none" stroke="#46565e"/>
+<g class="cell" data-load="heavy" data-policy="pfifo" data-mode="noecn" data-accepted="3" data-missing="false">
+<title>pfifo/noecn: n=3/3</title>
+<rect class="median" x="108" y="354.48" width="40" height="85.52" fill="#24768c" fill-opacity="1"/>
+<path class="range" d="M128 354.96 V341.63 M122 354.96 h12 M122 341.63 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="128" y="332.63" text-anchor="middle" font-size="12">526</text>
+<text x="128" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<g class="cell" data-load="heavy" data-policy="pfifo" data-mode="ecn" data-accepted="3" data-missing="false">
+<title>pfifo/ecn: n=3/3</title>
+<rect class="median" x="162" y="365.05" width="40" height="74.95" fill="#c76031" fill-opacity="1"/>
+<path class="range" d="M182 380.65 V360.49 M176 380.65 h12 M176 360.49 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="182" y="351.49" text-anchor="middle" font-size="12">461</text>
+<text x="182" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<text x="155" y="494" text-anchor="middle" font-size="16">FIFO</text>
+<g class="cell" data-load="heavy" data-policy="codel" data-mode="noecn" data-accepted="3" data-missing="false">
+<title>codel/noecn: n=3/3</title>
+<rect class="median" x="243" y="208.31" width="40" height="231.69" fill="#24768c" fill-opacity="1"/>
+<path class="range" d="M263 210.26 V205.22 M257 210.26 h12 M257 205.22 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="263" y="196.22" text-anchor="middle" font-size="12">1.42e+03</text>
+<text x="263" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<g class="cell" data-load="heavy" data-policy="codel" data-mode="ecn" data-accepted="3" data-missing="false">
+<title>codel/ecn: n=3/3</title>
+<rect class="median" x="297" y="435.94" width="40" height="4.06" fill="#c76031" fill-opacity="1"/>
+<path class="range" d="M317 436.26 V434.63 M311 436.26 h12 M311 434.63 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="317" y="425.63" text-anchor="middle" font-size="12">25</text>
+<text x="317" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<text x="290" y="494" text-anchor="middle" font-size="16">CoDel</text>
+<g class="cell" data-load="heavy" data-policy="red" data-mode="noecn" data-accepted="3" data-missing="false">
+<title>red/noecn: n=3/3</title>
+<rect class="median" x="378" y="230.42" width="40" height="209.58" fill="#24768c" fill-opacity="1"/>
+<path class="range" d="M398 233.02 V227.98 M392 233.02 h12 M392 227.98 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="398" y="218.98" text-anchor="middle" font-size="12">1.29e+03</text>
+<text x="398" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<g class="cell" data-load="heavy" data-policy="red" data-mode="ecn" data-accepted="3" data-missing="false">
+<title>red/ecn: n=3/3</title>
+<rect class="median" x="432" y="431.71" width="40" height="8.29" fill="#c76031" fill-opacity="1"/>
+<path class="range" d="M452 435.28 V430.89 M446 435.28 h12 M446 430.89 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="452" y="421.89" text-anchor="middle" font-size="12">51</text>
+<text x="452" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<text x="425" y="494" text-anchor="middle" font-size="16">RED</text>
+<text x="610" y="142" font-size="20">Light load</text>
+<path d="M610 440.00 H1020" stroke="#d7ddd9" fill="none"/>
+<text x="600" y="444.00" text-anchor="end" font-size="12">0</text>
+<path d="M610 386.00 H1020" stroke="#d7ddd9" fill="none"/>
+<text x="600" y="390.00" text-anchor="end" font-size="12">332</text>
+<path d="M610 332.00 H1020" stroke="#d7ddd9" fill="none"/>
+<text x="600" y="336.00" text-anchor="end" font-size="12">664</text>
+<path d="M610 278.00 H1020" stroke="#d7ddd9" fill="none"/>
+<text x="600" y="282.00" text-anchor="end" font-size="12">996</text>
+<path d="M610 224.00 H1020" stroke="#d7ddd9" fill="none"/>
+<text x="600" y="228.00" text-anchor="end" font-size="12">1.33e+03</text>
+<path d="M610 170.00 H1020" stroke="#d7ddd9" fill="none"/>
+<text x="600" y="174.00" text-anchor="end" font-size="12">1.66e+03</text>
+<path d="M610 170 V440 H1020" fill="none" stroke="#46565e"/>
+<g class="cell" data-load="light" data-policy="pfifo" data-mode="noecn" data-accepted="3" data-missing="false">
+<title>pfifo/noecn: n=3/3</title>
+<rect class="median" x="633" y="440.00" width="40" height="0.00" fill="#24768c" fill-opacity="1"/>
+<path class="range" d="M653 440.00 V440.00 M647 440.00 h12 M647 440.00 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="653" y="431.00" text-anchor="middle" font-size="12">0</text>
+<text x="653" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<g class="cell" data-load="light" data-policy="pfifo" data-mode="ecn" data-accepted="3" data-missing="false">
+<title>pfifo/ecn: n=3/3</title>
+<rect class="median" x="687" y="440.00" width="40" height="0.00" fill="#c76031" fill-opacity="1"/>
+<path class="range" d="M707 440.00 V440.00 M701 440.00 h12 M701 440.00 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="707" y="431.00" text-anchor="middle" font-size="12">0</text>
+<text x="707" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<text x="680" y="494" text-anchor="middle" font-size="16">FIFO</text>
+<g class="cell" data-load="light" data-policy="codel" data-mode="noecn" data-accepted="3" data-missing="false">
+<title>codel/noecn: n=3/3</title>
+<rect class="median" x="768" y="436.75" width="40" height="3.25" fill="#24768c" fill-opacity="1"/>
+<path class="range" d="M788 436.91 V435.61 M782 436.91 h12 M782 435.61 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="788" y="426.61" text-anchor="middle" font-size="12">20</text>
+<text x="788" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<g class="cell" data-load="light" data-policy="codel" data-mode="ecn" data-accepted="3" data-missing="false">
+<title>codel/ecn: n=3/3</title>
+<rect class="median" x="822" y="440.00" width="40" height="0.00" fill="#c76031" fill-opacity="1"/>
+<path class="range" d="M842 440.00 V439.84 M836 440.00 h12 M836 439.84 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="842" y="430.84" text-anchor="middle" font-size="12">0</text>
+<text x="842" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<text x="815" y="494" text-anchor="middle" font-size="16">CoDel</text>
+<g class="cell" data-load="light" data-policy="red" data-mode="noecn" data-accepted="3" data-missing="false">
+<title>red/noecn: n=3/3</title>
+<rect class="median" x="903" y="427.97" width="40" height="12.03" fill="#24768c" fill-opacity="1"/>
+<path class="range" d="M923 428.62 V427.48 M917 428.62 h12 M917 427.48 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="923" y="418.48" text-anchor="middle" font-size="12">74</text>
+<text x="923" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<g class="cell" data-load="light" data-policy="red" data-mode="ecn" data-accepted="3" data-missing="false">
+<title>red/ecn: n=3/3</title>
+<rect class="median" x="957" y="439.35" width="40" height="0.65" fill="#c76031" fill-opacity="1"/>
+<path class="range" d="M977 439.51 V439.02 M971 439.51 h12 M971 439.02 h12" fill="none" stroke="#24343e" stroke-width="1.5"/>
+<text x="977" y="430.02" text-anchor="middle" font-size="12">4</text>
+<text x="977" y="464" text-anchor="middle" font-size="11">n=3/3</text></g>
+<text x="950" y="494" text-anchor="middle" font-size="16">RED</text>
+<text x="40" y="545" font-size="13">FIFO does not mark, even in endpoint ECN mode. Compare ECN off/on within each policy before comparing policies.</text>
+<text x="40" y="570" font-size="13">RED byte thresholds: min=15000; max=45000; limit=150000; probability=0.1.</text>
+<text x="40" y="600" font-size="12">Source: netbench.ecn summary; rejected and pending attempts never contribute numeric values.</text>
+</g></svg>

@@ -39,8 +39,9 @@ matrix has 36 attempts (three queues, two modes, two loads, three repetitions).
 Unlike the Phase 1 runner, this module configures a pristine project lab with
 explicit `--apply`, starts its own server, restores endpoint-only `tcp_ecn` and
 its queue, and retains router marks/drops, endpoint `nstat` and TCP captures.
-Offline evaluation rejects missing evidence or cleanup errors. No routed Phase 2
-results are claimed yet; follow the runbook for privileges and dependencies.
+Offline evaluation rejects missing evidence or cleanup errors. Follow the runbook
+for privileges and dependencies. The results of the 36-attempt campaign are in
+[Phase 2 ECN results](docs/ECN_RESULTS.md).
 
 ```bash
 python3 -m netbench.ecn plan --output results/phase2/plan.json

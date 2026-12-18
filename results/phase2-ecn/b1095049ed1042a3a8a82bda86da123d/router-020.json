@@ -1,0 +1,8 @@
+{
+  "started": 5390461.885986993,
+  "finished": 5390461.901566243,
+  "qdisc": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 14667828 bytes 13007 pkt (dropped 0, overlimits 4220 requeues 0) \n backlog 50070b 8p requeues 0\nqdisc pfifo 10: parent 1:1 limit 100p\n Sent 14667828 bytes 13007 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 50070b 8p requeues 0\n",
+  "configuration": "[{\"kind\":\"htb\",\"handle\":\"1:\",\"root\":true,\"refcnt\":2,\"options\":{\"r2q\":10,\"default\":\"0x1\",\"direct_packets_stat\":0,\"ver\":\"3.17\",\"direct_qlen\":1000},\"bytes\":14667828,\"packets\":13007,\"drops\":0,\"overlimits\":4220,\"requeues\":0,\"backlog\":53393,\"qlen\":9},{\"kind\":\"pfifo\",\"handle\":\"10:\",\"parent\":\"1:1\",\"options\":{\"limit\":100},\"bytes\":14667828,\"packets\":13007,\"drops\":0,\"overlimits\":0,\"requeues\":0,\"backlog\":53393,\"qlen\":9}]\n",
+  "classes": "class htb 1:1 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 14671151 bytes 13010 pkt (dropped 0, overlimits 4221 requeues 0) \n backlog 53393b 9p requeues 0\n lended: 4277 borrowed: 0 giants: 0\n tokens: -41473 ctokens: -41473\n\n",
+  "link": "3: to-unowned@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc htb state UP mode DEFAULT group default qlen 1000\n    link/ether 9a:f9:f0:e1:52:69 brd ff:ff:ff:ff:ff:ff link-netns acn-unowned\n    RX:  bytes packets errors dropped  missed   mcast           \n      40539899  595730      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n    2660578694  638220      0       0       0       0 \n"
+}
