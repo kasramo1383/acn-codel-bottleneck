@@ -35,6 +35,9 @@ For the first drop-tail baseline, apply the [network profile](TOPOLOGY.md#d1-net
 
 ## Changes Relative to the Initial Proposal (`v0.1`)
 
+Phase 2 adds a separate [ECN task plan, runner and decision register](PHASE_2.md).
+It does not change the decided D1-D5 settings or reinterpret Phase 1 results.
+
 Compared with the pre-meeting sketch in [PROJECT_PROPOSAL.md](PROJECT_PROPOSAL.md):
 
 - **Multi-link routed topologies with owned vs. unowned routers:** Scope expanded from a single fixed-capacity bottleneck link to multi-link routed topologies distinguishing routers we control (owned) from external/unmodified routers (unowned).

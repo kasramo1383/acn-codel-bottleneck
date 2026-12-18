@@ -31,6 +31,23 @@ including rejections; `replace` links a fresh attempt to its rejected predecesso
 slots and incomplete cells are explicit. Fault and packet-drop trials stay out
 of the main table. See the guide for complete commands and artifact paths.
 
+## Phase 2 ECN campaign
+
+Use the independent [ECN runner and runbook](docs/PHASE_2.md) for owned-router
+`pfifo`, CoDel and RED comparisons with explicit `ecn`/`noecn` modes. The default
+matrix has 36 attempts (three queues, two modes, two loads, three repetitions).
+Unlike the Phase 1 runner, this module configures a pristine project lab with
+explicit `--apply`, starts its own server, restores endpoint-only `tcp_ecn` and
+its queue, and retains router marks/drops, endpoint `nstat` and TCP captures.
+Offline evaluation rejects missing evidence or cleanup errors. No routed Phase 2
+results are claimed yet; follow the runbook for privileges and dependencies.
+
+```bash
+python3 -m netbench.ecn plan --output results/phase2/plan.json
+python3 -m netbench.ecn --help
+python3 -m unittest discover -s tests/ecn -v
+```
+
 ## Project at a glance
 
 **Area:** Packet Networks & End-to-End Protocols  
@@ -84,6 +101,7 @@ Record changes to scope or ownership in the Phase 1 agreement. Use its [decision
 ## Project files
 
 - [Phase 1 task breakdown](docs/PHASE_1.md)
+- [Phase 2 ECN tasks and decision register](docs/PHASE_2.md) (implemented; routed lab verification pending)
 - [Proposal](docs/PROJECT_PROPOSAL.md)
 - [Traffic server](docs/TRAFFIC.md)
 - [Workload: D2 sizes, schedule, loads and faults](docs/WORKLOAD.md)

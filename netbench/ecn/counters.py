@@ -1,0 +1,101 @@
+"""Strict leaf-only tc parsing and absolute per-namespace nstat deltas."""
+
+import json
+import math
+import re
+
+from netbench.experiments.snapshot import _duration_us, _quantity
+
+ECN_COUNTERS = ("IpExtInECT0Pkts", "IpExtInECT1Pkts", "IpExtInCEPkts")
+
+
+def nstat(text):
+    result = {}
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        fields = line.split()
+        if len(fields) not in (2, 3) or not fields[1].isdigit() or fields[0] in result:
+            raise ValueError("malformed or duplicate nstat counter")
+        if len(fields) == 3 and not math.isfinite(float(fields[2])):
+            raise ValueError("nonfinite nstat rate")
+        result[fields[0]] = int(fields[1])
+    if not result:
+        raise ValueError("empty nstat dump")
+    return result
+
+
+def nstat_delta(before, after):
+    missing = set(ECN_COUNTERS) - (before.keys() & after.keys())
+    if missing:
+        raise ValueError("missing ECN counters: " + ",".join(sorted(missing)))
+    if before.keys() != after.keys():
+        raise ValueError("nstat counter set changed")
+    result = {key: after[key] - value for key, value in before.items()}
+    if any(value < 0 for value in result.values()):
+        raise ValueError("nstat counter reset/decrease")
+    return result
+
+
+def _field(options, name):
+    values = re.findall(rf"\b{re.escape(name)}\s+(\S+)", options)
+    if len(values) != 1:
+        raise ValueError("missing/duplicate tc option: " + name)
+    return values[0]
+
+
+def router(qdisc, classes, link, attempt, red, configuration):
+    entries = re.findall(r"^qdisc (\S+) (\S+) ([^\n]*)\n(.*?)(?=^qdisc |\Z)",
+                         qdisc, re.M | re.S)
+    if len(entries) != 2:
+        raise ValueError("expected exactly an HTB root and one leaf")
+    roots = [entry for entry in entries if entry[0:2] == ("htb", "1:") and "root" in entry[2].split()]
+    leaves = [entry for entry in entries if entry[1] == "10:" and "parent 1:1" in entry[2]]
+    if len(roots) != 1 or len(leaves) != 1 or _field(roots[0][2], "default") not in ("1", "0x1"):
+        raise ValueError("wrong HTB hierarchy/default")
+    kind, handle, options, stats = leaves[0]
+    if kind != attempt["policy"]:
+        raise ValueError("wrong queue policy")
+    expected_ecn = kind != "pfifo" and attempt["mode"] == "ecn"
+    if ("ecn" in options.split()) != expected_ecn or any(flag in options.split() for flag in ("harddrop", "nodrop", "adaptive", "adaptative", "ce_threshold", "ce_threshold_selector")):
+        raise ValueError("wrong router ECN flags")
+    if expected_ecn and "noecn" in options.split():
+        raise ValueError("conflicting ECN flags")
+    if kind in ("pfifo", "codel"):
+        if _field(options, "limit") not in ("100", "100p"):
+            raise ValueError("queue limit differs from 100 packets")
+    else:
+        structured = json.loads(configuration)
+        candidates = [entry for entry in structured if entry.get("kind") == "red"
+                      and entry.get("handle") == "10:" and entry.get("parent") == "1:1"]
+        if len(candidates) != 1:
+            raise ValueError("missing structured RED configuration")
+        for name in ("limit", "min", "max"):
+            if candidates[0]["options"][name] != getattr(red, name):
+                raise ValueError("RED byte threshold mismatch: " + name)
+    if kind == "codel":
+        for name, value in (("target", 5000), ("interval", 100000)):
+            if _duration_us(_field(options, name)) != value:
+                raise ValueError("CoDel timing mismatch")
+    class_lines = re.findall(r"^class htb 1:1 ([^\n]+)", classes, re.M)
+    if len(class_lines) != 1 or len(re.findall(r"^class ", classes, re.M)) != 1:
+        raise ValueError("expected a unique shaped class")
+    for name in ("rate", "ceil"):
+        if _quantity(_field(class_lines[0], name)) != 10000000:
+            raise ValueError("HTB rate/ceil differs from 10 Mbit/s")
+    burst = _quantity(_field(class_lines[0], "burst").split("/")[0])
+    sent = re.search(r"Sent (\d+) bytes (\d+) pkt \(dropped (\d+),", stats)
+    backlog = re.search(r"backlog (\S+) (\d+)p", stats)
+    tx = re.search(r"TX:\s+bytes[^\n]*\n\s*(\d+)", link)
+    if not sent or not backlog or not tx:
+        raise ValueError("missing leaf/link counters")
+    marks = 0
+    if kind != "pfifo":
+        values = re.findall(r"\b" + ("ecn_mark" if kind == "codel" else "marked") + r"\s+(\d+)", stats)
+        if len(values) != 1:
+            raise ValueError("missing/duplicate leaf mark counter")
+        marks = int(values[0])
+    return dict(leaf_bytes=int(sent[1]), packets=int(sent[2]), drops=int(sent[3]),
+                marks=marks, backlog_bytes=_quantity(backlog[1]),
+                backlog_packets=int(backlog[2]), tx_bytes=int(tx[1]), burst_bytes=burst,
+                identity=(kind, handle, options, class_lines[0]))
