@@ -43,24 +43,31 @@ def nstat_raw(value=0, ce=0):
             f"IpExtInCEPkts {ce} 0.0\nTcpExtTCPDeliveredCE {ce} 0.0\n")
 
 
-def packet(serverward, flags, ecn=0, data=False, client_port=40000):
+def packet(serverward, flags, ecn=0, data=False, client_port=40000, sequence=1):
     source, destination = ("10.77.3.2", "10.77.1.1") if serverward else ("10.77.1.1", "10.77.3.2")
     source_port, destination_port = (client_port, 8080) if serverward else (8080, client_port)
-    tcp = struct.pack("!HHIIBBHHH", source_port, destination_port, 1, 1, 5 << 4, flags, 1000, 0, 0)
+    tcp = struct.pack("!HHIIBBHHH", source_port, destination_port, sequence, 1, 5 << 4, flags, 1000, 0, 0)
     body = b"payload" if data else b""
     ip = struct.pack("!BBHHHBBH4s4s", 0x45, ecn, 40 + len(body), 0, 0, 64, 6, 0,
                      socket.inet_aton(source), socket.inet_aton(destination))
     return bytes(12) + b"\x08\x00" + ip + tcp + body
 
 
-def capture(path, enabled=True, marked=True, endian="<", flows=1):
+def capture(path, enabled=True, marked=True, endian="<", flows=1, fallback_flows=()):
     packets = [packet(True, 0xc2 if enabled else 2), packet(False, 0x52 if enabled else 0x12),
                packet(False, 0x18, 2 if enabled else 0, data=True)]
     if enabled and marked:
         packets.extend([packet(False, 0x18, 3, data=True), packet(True, 0x50), packet(False, 0x90, 2, data=True)])
     for index in range(1, flows):
-        packets.extend([packet(True, 0xc2 if enabled else 2, client_port=40000 + index),
-                        packet(False, 0x52 if enabled else 0x12, client_port=40000 + index)])
+        packets.append(packet(True, 0xc2 if enabled else 2, client_port=40000 + index))
+        if index in fallback_flows:
+            packets.append(packet(True, 2, client_port=40000 + index))
+        packets.append(packet(False, 0x12 if not enabled or index in fallback_flows else 0x52,
+                              client_port=40000 + index))
+    write_capture(path, packets, endian)
+
+
+def write_capture(path, packets, endian="<"):
     with path.open("wb") as handle:
         handle.write(struct.pack(endian + "IHHIIII", 0xa1b2c3d4, 2, 4, 0, 0, 128, 1))
         for item in packets:

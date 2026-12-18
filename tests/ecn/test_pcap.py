@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 from netbench.ecn.pcap import inspect_capture
-from tests.ecn.fixtures import capture
+from tests.ecn.fixtures import capture, packet, write_capture
 
 
 class CaptureTests(unittest.TestCase):
@@ -43,3 +43,50 @@ class CaptureTests(unittest.TestCase):
             self.path.write_bytes(value)
             with self.subTest(size=len(value)), self.assertRaises(ValueError):
                 inspect_capture(self.path)
+
+    def test_syn_retransmission_can_clear_ecn_flags_without_becoming_negotiated(self):
+        for endian in ("<", ">"):
+            write_capture(self.path, [packet(True, 0xc2), packet(True, 0xc2),
+                                     packet(True, 2), packet(True, 2), packet(False, 0x12)], endian)
+            result = inspect_capture(self.path)
+            self.assertEqual(result["complete_handshakes"], 1)
+            self.assertEqual(result["fallback"], 1)
+            self.assertEqual(result["negotiated"], 0)
+            self.assertEqual(result["disabled"], 0)
+
+    def test_synack_retransmission_can_also_downgrade(self):
+        write_capture(self.path, [packet(True, 0xc2), packet(False, 0x52), packet(False, 0x12)])
+        result = inspect_capture(self.path)
+        self.assertEqual(result["fallback"], 1)
+        self.assertEqual(result["negotiated"], 0)
+
+    def test_incomplete_fallback_and_unoffered_ecn_are_not_negotiation(self):
+        write_capture(self.path, [packet(True, 0xc2), packet(True, 2)])
+        result = inspect_capture(self.path)
+        self.assertEqual(result["complete_handshakes"], 0)
+        self.assertEqual(result["fallback"], 0)
+        write_capture(self.path, [packet(True, 2), packet(False, 0x12)])
+        result = inspect_capture(self.path)
+        self.assertEqual(result["disabled"], 1)
+        self.assertEqual(result["fallback"], 0)
+
+    def test_unexpected_upgrades_and_unsupported_flags_still_reject(self):
+        for packets in ([packet(True, 2), packet(True, 0xc2)],
+                        [packet(True, 0xc2), packet(True, 0x42)],
+                        [packet(True, 0xc2), packet(False, 0xd2)]):
+            write_capture(self.path, packets)
+            with self.assertRaises(ValueError):
+                inspect_capture(self.path)
+
+    def test_flag_change_with_a_different_sequence_is_not_a_retransmit_fallback(self):
+        write_capture(self.path, [packet(True, 0xc2), packet(True, 2, sequence=2), packet(False, 0x12)])
+        with self.assertRaisesRegex(ValueError, "sequence"):
+            inspect_capture(self.path)
+
+    def test_unrequested_synack_ecn_downgrade_is_not_a_disabled_control(self):
+        write_capture(self.path, [packet(True, 2), packet(False, 0x52), packet(False, 0x12)])
+        result = inspect_capture(self.path)
+        self.assertEqual(result["complete_handshakes"], 1)
+        self.assertEqual(result["negotiated"], 0)
+        self.assertEqual(result["fallback"], 0)
+        self.assertEqual(result["disabled"], 0)

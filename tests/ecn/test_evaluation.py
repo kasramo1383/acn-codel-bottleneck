@@ -5,7 +5,7 @@ import unittest
 
 from netbench.ecn.evaluation import evaluate_attempt, evaluate_plan, summarize, write_table
 from netbench.ecn.profile import RedProfile, make_plan, replace_attempt
-from tests.ecn.fixtures import capture, completed, nstat_raw
+from tests.ecn.fixtures import capture, completed, nstat_raw, packet, write_capture
 from tests.experiments.fixtures import change_json
 
 
@@ -133,3 +133,35 @@ class EvaluationTests(unittest.TestCase):
         directory = completed(self.root, self.plan, attempt)
         (directory / "nstat-after.json").unlink()
         self.assertEqual(self.evaluate(attempt)["acceptance_status"], "rejected")
+
+    def test_mixed_negotiated_and_fallback_connections_preserve_marking_evidence(self):
+        attempt = self.plan["attempts"][3]
+        directory = completed(self.root, self.plan, attempt)
+        capture(directory / "capture.pcap", flows=201, fallback_flows=(1, 2))
+        row = self.evaluate(attempt)
+        self.assertEqual(row["acceptance_status"], "accepted", row)
+        self.assertEqual(row["capture"]["negotiated"], 199)
+        self.assertEqual(row["capture"]["fallback"], 2)
+        self.assertTrue(row["marking_exercised"])
+
+    def test_all_fallback_does_not_pass_as_an_ecn_experiment(self):
+        attempt = self.plan["attempts"][3]
+        directory = completed(self.root, self.plan, attempt)
+        packets = []
+        for index in range(201):
+            packets.extend([packet(True, 0xc2, client_port=40000 + index),
+                            packet(True, 2, client_port=40000 + index),
+                            packet(False, 0x12, client_port=40000 + index)])
+        write_capture(directory / "capture.pcap", packets)
+        row = self.evaluate(attempt)
+        self.assertEqual(row["acceptance_status"], "rejected")
+        self.assertIn("all completed handshakes fell back", " ".join(row["reasons"]))
+
+    def test_real_red_pseudoclass_is_accepted_in_every_snapshot(self):
+        attempt = self.plan["attempts"][5]
+        directory = completed(self.root, self.plan, attempt)
+        for path in directory.glob("router-*.json"):
+            change_json(path, lambda value: value.update(classes=value["classes"] + "class red 10:1 parent 1:1\n"))
+        row = self.evaluate(attempt)
+        self.assertEqual(row["acceptance_status"], "accepted", row)
+        self.assertEqual(row["leaf_mark_delta"], 121)

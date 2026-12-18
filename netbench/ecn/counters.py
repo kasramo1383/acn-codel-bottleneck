@@ -77,9 +77,17 @@ def router(qdisc, classes, link, attempt, red, configuration):
         for name, value in (("target", 5000), ("interval", 100000)):
             if _duration_us(_field(options, name)) != value:
                 raise ValueError("CoDel timing mismatch")
-    class_lines = re.findall(r"^class htb 1:1 ([^\n]+)", classes, re.M)
-    if len(class_lines) != 1 or len(re.findall(r"^class ", classes, re.M)) != 1:
-        raise ValueError("expected a unique shaped class")
+    class_headers = re.findall(r"^class (\S+) (\S+)([^\n]*)$", classes, re.M)
+    class_lines = [options.strip() for class_kind, class_id, options in class_headers
+                   if (class_kind, class_id) == ("htb", "1:1")]
+    allowed = {("htb", "1:1")}
+    if kind == "red":
+        allowed.add(("red", "10:1"))
+    if (len(class_lines) != 1 or any((class_kind, class_id) not in allowed
+                                    for class_kind, class_id, _ in class_headers)
+            or len(class_headers) != len({(class_kind, class_id)
+                                         for class_kind, class_id, _ in class_headers})):
+        raise ValueError("expected a unique shaped class and only the selected leaf's internal class")
     for name in ("rate", "ceil"):
         if _quantity(_field(class_lines[0], name)) != 10000000:
             raise ValueError("HTB rate/ceil differs from 10 Mbit/s")

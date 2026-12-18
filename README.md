@@ -48,6 +48,13 @@ python3 -m netbench.ecn --help
 python3 -m unittest discover -s tests/ecn -v
 ```
 
+After `summarize`, generate six SVG comparisons (accepted medians and min-max,
+with incomplete cells labelled) without extra dependencies:
+
+```bash
+python3 -m netbench.ecn plot --summary results/phase2/summary.json --output results/phase2/plots
+```
+
 ## Project at a glance
 
 **Area:** Packet Networks & End-to-End Protocols  

@@ -165,8 +165,10 @@ def evaluate_attempt(attempt, root, red):
         if trace["complete_handshakes"] < row["success_count"] + 1:
             raise ValueError("missing completed workload handshakes in capture")
         if attempt["mode"] == "ecn":
-            if trace["negotiated"] != trace["complete_handshakes"]:
-                raise ValueError("classic ECN was not negotiated on all completed handshakes")
+            if trace["negotiated"] + trace["fallback"] != trace["complete_handshakes"]:
+                raise ValueError("completed handshakes lack classic ECN negotiation or observed fallback")
+            if not trace["negotiated"]:
+                raise ValueError("all completed handshakes fell back; ECN was not exercised")
             if trace["ect"] + trace["ce"] == 0:
                 raise ValueError("no ECN-capable data")
         elif (trace["disabled"] != trace["complete_handshakes"]

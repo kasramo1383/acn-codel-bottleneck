@@ -1,4 +1,4 @@
-"""Phase 2 ECN plan/run/evaluate/replace CLI (Linux lab commands are opt-in)."""
+"""Phase 2 ECN campaign and SVG CLI (Linux lab commands are opt-in)."""
 
 from argparse import ArgumentParser
 import json
@@ -8,6 +8,7 @@ import sys
 from netbench.experiments.execution import write_json
 from .evaluation import evaluate_plan, summarize, write_table
 from .execution import run_attempt
+from .plots import write_plots
 from .profile import RedProfile, make_plan, replace_attempt, validate_plan
 
 
@@ -31,6 +32,9 @@ def main(argv=None):
             command.add_argument("--output", type=Path, required=True)
         if name == "run":
             command.add_argument("--apply", action="store_true", help="authorize reversible changes to the pristine project lab")
+    plot_parser = commands.add_parser("plot", help="draw accepted-cell median/min-max SVGs from summary JSON")
+    plot_parser.add_argument("--summary", type=Path, required=True)
+    plot_parser.add_argument("--output", type=Path, required=True, help="directory for six SVG files")
     args = parser.parse_args(argv)
     try:
         if args.command == "plan":
@@ -41,6 +45,12 @@ def main(argv=None):
                 json.dump(plan, handle, indent=2, allow_nan=False)
                 handle.write("\n")
             print(json.dumps(plan, indent=2))
+            return 0
+        if args.command == "plot":
+            report = json.loads(args.summary.read_text())
+            paths = write_plots(args.output, report)
+            print(json.dumps(dict(complete=report["complete"], output=str(args.output),
+                                  plots=[str(path) for path in paths])))
             return 0
         plan = json.loads(args.plan.read_text())
         validate_plan(plan)

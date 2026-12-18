@@ -122,11 +122,18 @@ process commands/logs and `processes.json` PID registry, `server.csv`, existing 
 router snapshots, `nstat` dumps, and `capture.pcap`. No overwrite or silent retry.
 Failed attempts keep their artifacts and a nonzero run result.
 
+Parser compatibility follows the collaborator's server-smoke feedback: CoDel ECN
+marking was reported working; RED's internal class and TCP SYN ECN fallback are
+covered by regression fixtures. This is not a claim of a completed lab campaign.
+
 Router snapshots are taken before workload launch, at t=10, 20, 60, 100, 110 s
 relative to the shared monotonic origin, and after completion. Preserve full
 `tc -s -d qdisc`, `tc -j -s -d qdisc`, `tc -s class` and `ip -s link` output.
 Validate the unique HTB/class/leaf, rate/ceil, configured mode, caps/thresholds,
-CoDel timing, unchanged configuration and monotonic counters. Use numeric JSON
+CoDel timing, unchanged configuration and monotonic counters. `tc class show`
+may also list RED's internal `class red 10:1`; allow this only for the selected
+RED leaf, while still requiring exactly one HTB class `1:1`. Do not add its
+counters to the leaf or accept unrelated/duplicate classes. Use numeric JSON
 for RED byte thresholds: human-readable `tc` sizes can be rounded. Preserve exact
 requested RED commands too: parameters used to derive EWMA/idle decay may not
 be recoverable as original inputs from kernel read-back.
@@ -160,10 +167,17 @@ headers with snaplen 128, and must report zero kernel capture drops. The built-i
 classic-pcap reader checks handshakes, server-to-client ECT/CE data, client ECE,
 and server CWR without requiring tshark/scapy. Require captured completed
 handshakes for at least all successful short requests plus the bulk transfer;
-failed connections may have incomplete handshakes. All completed handshakes must
-negotiate classic ECN in enabled mode or have ECN disabled in noecn mode. Enabled
-runs must contain ECN-capable data. Unsupported capture/link/negotiation formats
-fail closed instead of being interpreted as no ECN.
+failed connections may have incomplete handshakes. In enabled mode, completed
+handshakes must either negotiate classic ECN or show an observed downgrade after
+an ECN-capable SYN/SYN-ACK retransmission. Linux clearing ECN flags on a retry is
+recorded separately as `capture.fallback`, not counted as `capture.negotiated`
+or an initially disabled connection. Mixed negotiated/fallback runs are allowed;
+all-fallback runs still fail because ECN was never exercised. An unexplained
+non-ECN handshake or an upgrade of flags on a retransmission still fails.
+Noecn mode requires disabled handshakes, without fallback. Enabled runs must
+contain ECN-capable data and all heavy marking/feedback checks below still apply.
+Unsupported capture/link/negotiation formats fail closed instead of being
+interpreted as no ECN.
 
 Heavy CoDel/RED ecn runs must exercise marking end-to-end: positive leaf marks,
 client CE delta, captured CE, ECE and CWR. Light ecn runs may have zero marks;
@@ -257,6 +271,40 @@ to overwrite; run directories are exclusive. Exit codes: `0` successful command
 (or complete evaluated campaign), `1` execution/configuration/cleanup failure,
 `2` incomplete evaluated campaign, `130` handled interruption of a run.
 A run exit of zero means execution/cleanup completed, not offline acceptance.
+
+## SVG plots
+
+After `summarize`, generate six dependency-free SVG comparisons:
+
+```bash
+python3 -m netbench.ecn plot --summary results/phase2/summary.json \
+  --output results/phase2/plots
+```
+
+This reads the existing summary only; no privileges, namespaces, network access,
+matplotlib or other packages are needed. For completed attempts rejected only
+by offline capture parsing, re-run `evaluate`/`summarize` on archived artifacts
+after updating the parsers, without repeating the workload. An attempt aborted
+during router collection remains incomplete: retain its rejection, create a
+linked replacement and run it again. Do not edit acceptance status by hand or
+mix summaries from different plans.
+
+Files: `p95_success_ms.svg`, `p95_timeout_penalized_ms.svg`,
+`post_warmup_goodput_mbps.svg`, `failure_rate.svg`, `leaf_drop_delta.svg`, and
+`leaf_mark_delta.svg`. Each chart compares FIFO/CoDel/RED with noecn/ecn bars in
+heavy/light panels sharing a linear scale. Bars show accepted-run medians,
+whiskers show min-max, and each cell displays its accepted/planned run count.
+Drops/marks cover the whole workload, not just D4's goodput window. ECN labels
+refer to the configured mode; per-attempt `capture` fields retain actual
+negotiation/fallback counts.
+
+Pending/rejected attempts do not contribute numeric values. Missing metrics show
+`n/a`, not zero; zero is a genuine zero-height bar with a numeric label.
+Incomplete campaigns are visibly marked `PROVISIONAL`, with asterisks on
+incomplete cells, so partial smoke data are not presented as final comparisons.
+Plotting a valid provisional report succeeds with exit code `0`; the summary's
+`complete` flag is preserved in the command's JSON output. Existing SVGs are
+never overwritten: use a new output directory for an updated summary.
 
 ## Tests and verification limits
 

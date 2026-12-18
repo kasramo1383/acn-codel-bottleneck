@@ -69,3 +69,24 @@ class CounterTests(unittest.TestCase):
             nstat_delta(nstat("other 0 0"), nstat("other 0 0"))
         with self.assertRaises(ValueError):
             nstat_delta(nstat(nstat_raw()), nstat(nstat_raw() + "new 0 0\n"))
+
+    def test_red_internal_class_does_not_count_as_an_extra_shaper(self):
+        for attempt in make_plan(1)["attempts"][4:6]:
+            record = router_record(attempt, 20)
+            expected = self.parse(record, attempt)
+            record["classes"] += ("class red 10:1 parent 1:1\n"
+                                  " Sent 999999 bytes 999 pkt (dropped 999, overlimits 0 requeues 0)\n")
+            self.assertEqual(self.parse(record, attempt), expected)
+
+    def test_extra_shaped_or_unrelated_leaf_classes_still_reject(self):
+        for index, extra in ((4, "class htb 1:2 parent 1: rate 10Mbit ceil 10Mbit"),
+                             (4, "class red 20:1 parent 1:1"),
+                             (4, "class codel 10:1 parent 1:1"),
+                             (4, "class red 10:1\nclass red 10:1"),
+                             (0, "class red 10:1 parent 1:1"),
+                             (4, "class htb 1:10 root rate 10Mbit ceil 10Mbit burst 1600b")):
+            attempt = make_plan(1)["attempts"][index]
+            record = router_record(attempt, 20)
+            record["classes"] += extra + "\n"
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                self.parse(record, attempt)

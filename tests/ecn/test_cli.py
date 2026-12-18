@@ -100,3 +100,22 @@ class CliTests(unittest.TestCase):
                 result = self.call("run", "--plan", self.plan_path, "--root", self.root,
                                    "--run-id", attempt["run_id"], "--apply")
             self.assertEqual(result[0], 0 if capture_status == 0 else 1)
+
+    def test_plot_summary_needs_no_privileges_and_marks_incomplete_data(self):
+        summary = self.root / "summary.json"
+        self.assertEqual(self.call("summarize", "--plan", self.plan_path, "--root", self.root / "runs",
+                                   "--output", summary)[0], 2)
+        with patch("netbench.ecn.lab.subprocess.run", side_effect=AssertionError("no network")):
+            result = self.call("plot", "--summary", summary, "--output", self.root / "plots")
+        self.assertEqual(result[0], 0, result)
+        printed = json.loads(result[1])
+        self.assertFalse(printed["complete"])
+        self.assertEqual(len(printed["plots"]), 6)
+        self.assertEqual(len(list((self.root / "plots").glob("*.svg"))), 6)
+        self.assertEqual(self.call("plot", "--summary", summary, "--output", self.root / "plots")[0], 1)
+
+    def test_plot_refuses_invalid_or_missing_summary(self):
+        self.assertEqual(self.call("plot", "--summary", self.root / "missing.json", "--output", self.root / "plots")[0], 1)
+        invalid = self.root / "invalid.json"
+        invalid.write_text('{"schema_version":"unknown"}')
+        self.assertEqual(self.call("plot", "--summary", invalid, "--output", self.root / "plots")[0], 1)

@@ -64,16 +64,28 @@ def inspect_capture(path, port=8080):
             if tcp_length < 20 or len(tcp) < tcp_length or total < ihl + tcp_length:
                 raise ValueError("invalid/truncated TCP header")
             key = (source_port if serverward else destination_port, port)
-            flow = flows.setdefault(key, dict(syn=None, synack=None))
+            flow = flows.setdefault(key, dict(syn=None, synack=None, offered=False, downgraded=False))
             flags = tcp[13]
             result["packets"] += 1
             if flags & 2:
                 field = "syn" if serverward and not flags & 16 else "synack" if not serverward and flags & 16 else None
                 if field:
                     ecn_flags = flags & 0xc0
+                    sequence = struct.unpack("!I", tcp[4:8])[0]
+                    sequence_key = field + "_sequence"
+                    if flow[field] is not None and flow[sequence_key] != sequence:
+                        raise ValueError("inconsistent retransmitted handshake sequence")
+                    expected = 0xc0 if field == "syn" else 0x40
+                    if ecn_flags not in (0, expected):
+                        raise ValueError("unsupported ECN handshake flags")
                     if flow[field] is not None and flow[field] != ecn_flags:
-                        raise ValueError("inconsistent retransmitted ECN handshake")
+                        if flow[field] == expected and ecn_flags == 0:
+                            flow["downgraded"] = True
+                        else:
+                            raise ValueError("inconsistent retransmitted ECN handshake")
+                    flow["offered"] |= field == "syn" and ecn_flags == 0xc0
                     flow[field] = ecn_flags
+                    flow[sequence_key] = sequence
                 continue
             if not serverward and total > ihl + tcp_length:
                 result["ect"] += (ip[1] & 3) in (1, 2)
@@ -84,10 +96,13 @@ def inspect_capture(path, port=8080):
                 result["cwr"] += 1
     if not flows or not result["packets"]:
         raise ValueError("capture has no workload TCP flows")
-    result.update(flows=len(flows), complete_handshakes=0, negotiated=0, disabled=0)
+    result.update(flows=len(flows), complete_handshakes=0, negotiated=0, disabled=0, fallback=0)
     for flow in flows.values():
         if flow["syn"] is not None and flow["synack"] is not None:
             result["complete_handshakes"] += 1
             result["negotiated"] += flow["syn"] == 0xc0 and flow["synack"] == 0x40
-            result["disabled"] += flow["syn"] == 0 and flow["synack"] == 0
+            fallback = flow["offered"] and flow["downgraded"] and flow["synack"] == 0
+            result["fallback"] += fallback
+            result["disabled"] += (flow["syn"] == 0 and flow["synack"] == 0
+                                   and not flow["offered"] and not flow["downgraded"])
     return result
