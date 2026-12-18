@@ -41,7 +41,8 @@ relief against a matched drop-tail baseline, reusing D3/D4 client validation.
 accepted-run SVG charts without counting superseded attempts twice.
 See the [CAKE runbook](docs/CAKE.md) for the paper rationale, pending D1/D5 owner
 approvals, printable `tc` commands, evidence rules, and tests. Phase 1 settings
-and its 18-attempt matrix are unchanged. No CAKE lab verification is claimed.
+and its 18-attempt matrix are unchanged.
+The campaign results are in [CAKE results](docs/CAKE_RESULTS.md).
 
 ## Project at a glance
 

@@ -1,0 +1,43 @@
+{
+  "run_id": "cake-c1b82de11ec049eb97e72864197650f8",
+  "scenario": "unowned",
+  "load": "heavy",
+  "policy": "cake",
+  "cake_mbps": 9.5,
+  "repetition": 1,
+  "pair_id": "unowned-heavy-1",
+  "replaces": null,
+  "phase2_approvals": {
+    "D1_Kasra": "Phase 1 topology verified",
+    "D5_Amirreza": "Phase 1 bottleneck verified"
+  },
+  "origin": 5381034.493319473,
+  "pair_returncode": 0,
+  "client_dir": "clients/20261218T183654.548948Z-cake-c1b82de11ec049eb97e72864197650f8-fe1ca0a57733",
+  "command": [
+    "ip",
+    "netns",
+    "exec",
+    "acn-client",
+    "/usr/bin/python3",
+    "-m",
+    "netbench",
+    "pair",
+    "--start-at",
+    "5381034.493319473",
+    "--server-url",
+    "http://10.77.1.1:8080",
+    "--load",
+    "heavy",
+    "--request-id",
+    "bulk-cake-c1b82de11ec049eb97e72864197650f8",
+    "--server-log",
+    "server/cake-c1b82de11ec049eb97e72864197650f8.csv",
+    "--label",
+    "cake-c1b82de11ec049eb97e72864197650f8",
+    "--results-dir",
+    "runs/cake-c1b82de11ec049eb97e72864197650f8/clients"
+  ],
+  "observer_errors": [],
+  "interrupted": false
+}
