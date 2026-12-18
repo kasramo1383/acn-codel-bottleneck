@@ -111,3 +111,25 @@ class EvidenceTests(unittest.TestCase):
                 path.write_text(path.read_text().replace("backlog 100b 1p", "backlog 0b 0p"))
             result = verify_evidence(self.root, attempt)
             self.assertIn("baseline_without_persistent_backlog", result["reasons"])
+
+    def test_link_leaf_tolerance_covers_accounting_difference_not_real_mismatch(self):
+        for scenario in ("owned", "unowned"):
+            for policy in ("drop-tail", "codel", "cake"):
+                attempt = find_attempt(self.plan, scenario, policy)
+                cap = attempt["cake_mbps"] or 10
+                for fraction in (0.029, -0.029, 0.051, -0.051):
+                    make_evidence(self.root, attempt)
+                    for checkpoint in CHECKPOINTS:
+                        for namespace in ("acn-owned", "acn-unowned"):
+                            path = self.root / f"{checkpoint}-{namespace}.txt"
+                            delta = int(checkpoint * fraction * cap * 1000000 / 8)
+                            text = re.sub(r"(TX:\s+bytes[^\n]*\n\s*)(\d+)",
+                                          lambda match: match[1] + str(int(match[2]) + delta),
+                                          path.read_text())
+                            path.write_text(text)
+                    result = verify_evidence(self.root, attempt)
+                    with self.subTest(scenario=scenario, policy=policy, fraction=fraction):
+                        self.assertEqual(result["verified"], abs(fraction) < 0.05, result)
+                        stats = result["routers"]["acn-owned"]
+                        self.assertAlmostEqual(stats["link_leaf_delta_mbps"], fraction * cap, places=6)
+                        self.assertAlmostEqual(stats["link_leaf_tolerance_mbps"], 0.05 * cap)

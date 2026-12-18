@@ -113,6 +113,8 @@ class CampaignTests(unittest.TestCase):
         report = json.loads((self.root / "report/cake-results.json").read_text())
         self.assertEqual(len(report["attempts"]), 30)
         self.assertTrue(all(row["acceptance_status"] == "pending" for row in report["attempts"]))
+        self.assertEqual(len(report["plots"]), 14)
+        self.assertTrue(all((self.root / "report" / name).is_file() for name in report["plots"]))
 
     def test_matching_environment_and_origin_are_required(self):
         make_completed(self.root, find_attempt(self.plan, policy="drop-tail"))

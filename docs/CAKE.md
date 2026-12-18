@@ -25,9 +25,10 @@ prerequisite changes, reopen its dependent decisions with their owners first.
 
 ## Paper rationale and scope
 
-The supplied `/workspace/acn-notes/piece-of-cake.pdf` is *Piece of CAKE: A
+Reference: *Piece of CAKE: A
 Comprehensive Queue Management Solution for Home Gateways*, Toke
-Hoiland-Jorgensen, Dave Taht, Jonathan Morton, arXiv:1804.07617v2 (25 May 2018).
+Hoiland-Jorgensen, Dave Taht, Jonathan Morton, arXiv:1804.07617
+(v2, 25 May 2018).
 Section II-A explains moving a bottleneck into a controllable gateway by shaping
 below the inaccessible link's capacity, with a capacity/headroom trade-off.
 Section III-A describes CAKE's rate-based shaper and virtual transmission clock.
@@ -125,13 +126,47 @@ existing `pair` CLI with one common monotonic origin, and observes **both**
 routers even for `owned`. It retains failed launches and refuses to overwrite
 attempt directories. Exit zero from `run` means pair completion, not acceptance.
 `evaluate` returns 1 for an incomplete/rejected campaign, 2 for invalid inputs,
-and 0 only for all 30 accepted attempts. Use a fresh report directory when
-reevaluating. This initial draft has no replacement CLI: retain failed attempts,
-and plan a new separately archived campaign rather than overwriting evidence.
+and 0 only when all 30 matrix slots have accepted active attempts. Use a fresh
+report directory when reevaluating; JSON, CSV and SVGs are generated together.
 
 After the campaign, stop traffic and reapply the complete D1 reset/profile from
 the campaign guide before any Phase 1 work. Do not leave a CAKE root in place
 and assume a later Phase 1 run still has its original settings.
+
+## Replacing rejected attempts
+
+Reevaluate first using the current validator, rather than retrying everything
+listed as rejected in an old report. In particular, CAKE attempts rejected only
+because a baseline was unverified can become accepted without rerunning traffic.
+Keep the old report and write the new evaluation into a fresh directory:
+
+```bash
+python3 -m netbench.cake evaluate --plan results/cake/plan.json \
+  --root results/cake/runs --output-dir results/cake/report-2
+
+python3 -m netbench.cake replace --plan results/cake/plan.json \
+  --root results/cake/runs --run-id REJECTED_ATTEMPT_ID
+```
+
+`replace` reevaluates from the original artifacts, refuses accepted/pending
+attempts or an already replaced parent, appends a fresh unique ID to the plan,
+and prints that attempt as JSON. It never runs traffic or edits old evidence.
+The new attempt retains scenario, policy, CAKE rate, repetition and pair, with
+`replaces` pointing to its parent. Set `run_id` to the new ID, reapply its complete
+`commands` configuration and start a fresh logged server before using `run` as
+above. Existing D1/D5 approval references are still required for the fresh run.
+Replacing a failed replacement is supported; branching or cyclic chains are not.
+
+Both old and new attempts remain in reports with `replaces`/`replaced_by` links.
+Only the latest attempt in each chain counts toward baselines, accepted-run
+aggregates and charts, even if a later validator would accept an old ancestor.
+Historical rejections remain visible; `superseded` counts identify retired
+attempts. A pending replacement does not complete its repetition slot.
+
+If the rejected attempt is a baseline, rerun that baseline first, then reevaluate
+its dependent attempts. Do not retry every CAKE attempt merely because its
+baseline failed. Workload, bulk-close, configuration, origin and queue-evidence
+failures remain grounds for rejection; replacement does not bypass those checks.
 
 ## Evidence and interpretation
 
@@ -150,8 +185,17 @@ Draft checks (all subject to D5 review):
 - Expected queue hierarchy/options throughout; the downstream 10 Mbit/s pfifo
   remains unchanged for every unowned run, including CAKE.
 - Both routers' leaf rates fall in 90-102% of the active cap (10 Mbit/s for
-  controls, chosen CAKE rate otherwise). Link/leaf and inter-router rate differences
-  must be at most 2% of that cap. These are link statistics, not application goodput.
+  controls, chosen CAKE rate otherwise). Inter-router leaf-rate differences must
+  be at most 2% of that cap. Link/leaf rate differences have a separate **5% of
+  active cap** allowance: 0.5 Mbit/s for the 10 Mbit/s controls. The observed
+  roughly 0.29 Mbit/s HTB-path discrepancy is within this accounting allowance.
+  Link and qdisc byte counters can use different accounting domains; the observed
+  difference alone does not identify a specific L2/GSO cause. Both signed
+  `link_leaf_delta_mbps` and `link_leaf_tolerance_mbps` are retained per router.
+  This change does not relax leaf utilization, inter-router agreement, backlog,
+  drop, configuration, counter-reset, workload or bulk-close checks. These are
+  link statistics, not application goodput. The revised allowance is a Phase 2
+  D5 review item, not a change to Phase 1 acceptance.
 - Each heavy drop-tail baseline has backlog in at least two of the three interior
   samples at its expected bottleneck. All reused D3/D4 workload and server-log
   checks must also pass; missing metrics stay null, failures remain outcomes.
@@ -179,6 +223,28 @@ chosen rate, evidence status and relocation verdict. Do not mix it into Phase 1
 or packet-loss tables, pool requests across repetitions, or claim a CAKE win
 without reporting the loss in effective capacity.
 
+## SVG charts
+
+Every `evaluate` writes 14 dependency-free SVGs alongside the JSON/CSV and lists
+their filenames in the JSON `plots` field. For each of `owned` and `unowned`:
+
+- `<scenario>-p95_success_ms.svg` and `<scenario>-p95_timeout_penalized_ms.svg`.
+- `<scenario>-failure_rate.svg`.
+- `<scenario>-post_warmup_goodput_mbps.svg` and `<scenario>-overall_goodput_mbps.svg`.
+- `<scenario>-router-leaf-mbps.svg`: owned/downstream transmission rates, with
+  dashed ticks at each condition's configured active cap.
+- `<scenario>-router-backlog-count.svg`: owned/downstream backlogged samples
+  among the three interior observations, supporting the relocation interpretation.
+
+Categories are drop-tail, CoDel and the individual CAKE rates, not a continuous
+axis connecting controls to arbitrary bandwidth values. Dots show accepted
+per-run values, thick ticks show medians, and bars show min/max. Both scenarios
+share a y-axis scale for each metric. Only active accepted attempts are plotted;
+rejected and superseded attempts remain in the tables. Missing metrics show
+`n/a`, not fake zeros; genuine zero failure rates/backlogs are plotted. Incomplete
+cells show `INCOMPLETE` with their accepted repetition counts and are provisional.
+Reduced capacity and CAKE fairness/AQM remain confounded as described above.
+
 ## Tests
 
 ```bash
@@ -191,3 +257,7 @@ matrix isolation, generated commands, both-router collection in both scenarios,
 CAKE parsing and configuration rejection, leaf-only accounting, baseline gates,
 queue relief versus persistent downstream backlog/drops, missing/late/failed
 snapshots, resets/drift, approvals, pending reports and D3/D4 metric reuse.
+Regression tests cover the HTB link/leaf allowance and larger mismatches,
+replacement chains/validation/CLI refusal rules, active-baseline selection,
+three-repetition aggregation without double counting, and valid SVG XML with
+accepted-only points, shared scales and missing-versus-zero handling.

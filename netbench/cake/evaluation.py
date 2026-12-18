@@ -11,13 +11,16 @@ from .plan import validate_plan
 
 def evaluate_plan(plan, root):
     validate_plan(plan)
+    children = {attempt["replaces"]: attempt["run_id"] for attempt in plan["attempts"]
+                if attempt.get("replaces") is not None}
     rows = []
     for attempt in plan["attempts"]:
         def verify(directory, scenario, policy, *, require_saturation):
             return verify_evidence(directory, attempt)
 
         row = evaluate_attempt(attempt, root, bottleneck_verifier=verify)
-        row.update(cake_mbps=attempt["cake_mbps"], relocation_verified=False)
+        row.update(cake_mbps=attempt["cake_mbps"], relocation_verified=False,
+                   replaced_by=children.get(attempt["run_id"]))
         evidence = row.get("_evidence", {})
         row["router_evidence"] = evidence.get("routers", {})
         row["evidence_verified"] = evidence.get("verified", False)
@@ -28,6 +31,8 @@ def evaluate_plan(plan, root):
                     raise ValueError("attempt metadata must be an object")
                 if metadata.get("cake_mbps") != attempt["cake_mbps"]:
                     reject(row, "attempt_rate_mismatch")
+                if metadata.get("replaces") != attempt.get("replaces"):
+                    reject(row, "attempt_replacement_mismatch")
                 approvals = metadata.get("phase2_approvals", {})
                 if (not isinstance(approvals, dict)
                         or not all(isinstance(approvals.get(key), str) and approvals[key].strip()
@@ -37,9 +42,11 @@ def evaluate_plan(plan, root):
                 reject(row, "incomplete_phase2_metadata:" + str(error))
         rows.append(row)
     baselines = {(row["scenario"], row["repetition"]): row for row in rows
-                 if row["policy"] == "drop-tail" and row["acceptance_status"] == "accepted"}
+                 if row["policy"] == "drop-tail" and row["acceptance_status"] == "accepted"
+                 and row["replaced_by"] is None}
     for row in rows:
-        if row["acceptance_status"] != "accepted" or row["policy"] == "drop-tail":
+        if (row["acceptance_status"] != "accepted" or row["policy"] == "drop-tail"
+                or row["replaced_by"] is not None):
             continue
         baseline = baselines.get((row["scenario"], row["repetition"]))
         if baseline is None:
@@ -61,12 +68,15 @@ def summarize(plan, rows):
                              *[("cake", rate) for rate in plan["rates_mbps"]]]:
             attempts = [row for row in rows if (row["scenario"], row["policy"], row["cake_mbps"])
                         == (scenario, policy, rate)]
-            accepted = [row for row in attempts if row["acceptance_status"] == "accepted"]
+            active = [row for row in attempts if row["replaced_by"] is None]
+            accepted = [row for row in active if row["acceptance_status"] == "accepted"]
             cell = dict(scenario=scenario, policy=policy, cake_mbps=rate,
                         accepted=len(accepted), rejected=sum(row["acceptance_status"] == "rejected"
                                                             for row in attempts),
-                        pending=sum(row["acceptance_status"] == "pending" for row in attempts),
-                        complete=len(accepted) == plan["repetitions"], metrics={})
+                        pending=sum(row["acceptance_status"] == "pending" for row in active),
+                        superseded=len(attempts) - len(active),
+                        complete={row["repetition"] for row in accepted}
+                        == set(range(1, plan["repetitions"] + 1)), metrics={})
             for metric in METRICS:
                 values = [row[metric] for row in accepted if row[metric] is not None]
                 cell["metrics"][metric] = dict(values=values, median=median(values) if values else None,

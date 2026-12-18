@@ -6,6 +6,7 @@ from uuid import uuid4
 RATES = (8, 9, 9.5)
 REPETITIONS = 3
 TARGETS = (("acn-owned", "to-unowned"), ("acn-unowned", "to-client"))
+CELL_KEYS = ("scenario", "load", "policy", "cake_mbps", "repetition", "pair_id")
 
 
 def _valid_rate(rate):
@@ -85,13 +86,44 @@ def validate_plan(plan):
         configuration_commands(attempt)
         if (attempt["load"] != "heavy" or type(attempt["repetition"]) is not int
                 or attempt["repetition"] not in range(1, REPETITIONS + 1)
-                or attempt.get("replaces") is not None
                 or attempt["pair_id"] != f"{attempt['scenario']}-heavy-{attempt['repetition']}"
                 or (attempt["policy"] == "cake" and attempt["cake_mbps"] not in plan["rates_mbps"])):
             raise ValueError("condition outside the draft matrix")
         cell = tuple(attempt[key] for key in ("scenario", "policy", "cake_mbps", "repetition"))
-        if cell in cells:
-            raise ValueError("duplicate matrix cell")
-        cells.add(cell)
+        if attempt.get("replaces") is None:
+            if cell in cells:
+                raise ValueError("duplicate original matrix cell")
+            cells.add(cell)
     if len(cells) != 2 * REPETITIONS * (2 + len(plan["rates_mbps"])):
         raise ValueError("incomplete draft matrix")
+    by_id = {attempt["run_id"]: attempt for attempt in plan["attempts"]}
+    children = set()
+    for attempt in plan["attempts"]:
+        parent = attempt.get("replaces")
+        if parent is None:
+            continue
+        if parent not in by_id or parent in children:
+            raise ValueError("missing or multiply replaced attempt")
+        children.add(parent)
+        if any(attempt[key] != by_id[parent][key] for key in CELL_KEYS):
+            raise ValueError("replacement must retain the same condition and pair")
+        seen = {attempt["run_id"]}
+        while parent is not None:
+            if parent in seen:
+                raise ValueError("replacement cycle")
+            if parent not in by_id:
+                raise ValueError("missing replacement ancestor")
+            seen.add(parent)
+            parent = by_id[parent].get("replaces")
+
+def replacement(plan, run_id):
+    """Append a fresh attempt in the same slot without removing prior evidence."""
+    validate_plan(plan)
+    previous = next((attempt for attempt in plan["attempts"] if attempt["run_id"] == run_id), None)
+    if previous is None:
+        raise ValueError("unknown attempt ID")
+    if any(attempt.get("replaces") == run_id for attempt in plan["attempts"]):
+        raise ValueError("attempt already has a replacement")
+    attempt = dict(previous, run_id="cake-" + uuid4().hex, replaces=run_id)
+    plan["attempts"].append(attempt)
+    return attempt

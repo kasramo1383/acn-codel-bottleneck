@@ -10,7 +10,8 @@ from netbench.experiments.evaluation import COLUMNS
 from netbench.experiments.execution import run_attempt, write_json
 from netbench.experiments.report import write_table
 from .evaluation import evaluate_plan, summarize
-from .plan import RATES, TARGETS, build_plan, configuration_commands, validate_plan
+from .plan import RATES, TARGETS, build_plan, configuration_commands, replacement, validate_plan
+from .plots import write_plots
 
 
 def main(argv=None):
@@ -19,12 +20,12 @@ def main(argv=None):
     create = commands.add_parser("plan", help="write a draft, separate Phase 2 matrix")
     create.add_argument("--rates-mbps", type=float, nargs="+", default=RATES)
     create.add_argument("--output", type=Path, required=True)
-    for name in ("commands", "run", "evaluate"):
+    for name in ("commands", "run", "evaluate", "replace"):
         command = commands.add_parser(name)
         command.add_argument("--plan", type=Path, required=True)
         if name != "commands":
             command.add_argument("--root", type=Path, required=True)
-        if name in ("commands", "run"):
+        if name in ("commands", "run", "replace"):
             command.add_argument("--run-id", required=True)
         if name == "evaluate":
             command.add_argument("--output-dir", type=Path, required=True)
@@ -50,6 +51,7 @@ def main(argv=None):
             rows = evaluate_plan(plan, args.root)
             report = summarize(plan, rows)
             args.output_dir.mkdir(parents=True, exist_ok=False)
+            report["plots"] = write_plots(args.output_dir, report)
             write_json(args.output_dir / "cake-results.json", report)
             columns = (*COLUMNS, "cake_mbps", "evidence_verified", "relocation_verified", "router_evidence")
             write_table(args.output_dir / "cake-results.csv", rows, columns)
@@ -58,6 +60,15 @@ def main(argv=None):
         attempt = next((row for row in plan["attempts"] if row["run_id"] == args.run_id), None)
         if attempt is None:
             raise ValueError("unknown attempt ID")
+        if args.command == "replace":
+            rows = evaluate_plan(plan, args.root)
+            row = next(row for row in rows if row["run_id"] == args.run_id)
+            if row["acceptance_status"] != "rejected":
+                raise ValueError("only currently rejected attempts may be replaced; reevaluate first")
+            new_attempt = replacement(plan, args.run_id)
+            write_json(args.plan, plan)
+            print(json.dumps(new_attempt, indent=2))
+            return 0
         if args.command == "commands":
             print("#!/usr/bin/env bash\nset -euo pipefail\n# DRAFT: review with D1/Kasra and D5/Amirreza before applying.")
             print("\n".join(configuration_commands(attempt)))

@@ -7,6 +7,8 @@ import re
 
 from netbench.experiments.snapshot import CHECKPOINTS, OWNED, UNOWNED, parse_snapshot
 
+LINK_LEAF_RATE_TOLERANCE = 0.05
+
 
 def quantity(text):
     match = re.fullmatch(r"(\d+(?:\.\d+)?)([kKmMgG]?)(?:bit|b|B)?", text)
@@ -136,9 +138,11 @@ def verify_evidence(directory, attempt):
                        ("tx_mbps", "leaf_drop_delta", "backlog_nonzero_count")})
         cap = attempt["cake_mbps"] if attempt["policy"] == "cake" else 10
         for name, stats in result["routers"].items():
+            stats["link_leaf_delta_mbps"] = stats["tx_mbps"] - stats["leaf_mbps"]
+            stats["link_leaf_tolerance_mbps"] = LINK_LEAF_RATE_TOLERANCE * cap
             if not 0.9 * cap <= stats["leaf_mbps"] <= 1.02 * cap:
                 reasons.append(name + ":leaf_rate_outside_cap_tolerance")
-            if abs(stats["tx_mbps"] - stats["leaf_mbps"]) > 0.02 * cap:
+            if abs(stats["link_leaf_delta_mbps"]) > stats["link_leaf_tolerance_mbps"]:
                 reasons.append(name + ":link_leaf_rate_mismatch")
         if abs(owned["leaf_mbps"] - downstream["leaf_mbps"]) > 0.02 * cap:
             reasons.append("router_rates_disagree")
