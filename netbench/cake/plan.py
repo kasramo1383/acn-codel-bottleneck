@@ -1,0 +1,97 @@
+"""Draft matrix and printable router commands, never privileged execution."""
+
+import math
+from uuid import uuid4
+
+RATES = (8, 9, 9.5)
+REPETITIONS = 3
+TARGETS = (("acn-owned", "to-unowned"), ("acn-unowned", "to-client"))
+
+
+def _valid_rate(rate):
+    return (not isinstance(rate, bool) and isinstance(rate, (int, float))
+            and math.isfinite(rate) and 0 < rate < 10)
+
+
+def validate_rates(rates):
+    if len(rates) < 2 or not all(_valid_rate(rate) for rate in rates) or len(set(rates)) != len(rates):
+        raise ValueError("choose at least two distinct finite rates strictly below 10 Mbit/s")
+
+
+def configuration_commands(attempt):
+    """Reset both dedicated lab egresses, then apply one complete configuration."""
+    scenario, policy = attempt["scenario"], attempt["policy"]
+    rate = attempt.get("cake_mbps")
+    if scenario not in ("owned", "unowned") or policy not in ("drop-tail", "codel", "cake"):
+        raise ValueError("unknown CAKE experiment condition")
+    if policy == "cake":
+        if not _valid_rate(rate):
+            raise ValueError("CAKE rate must be finite and strictly below 10 Mbit/s")
+    elif rate is not None:
+        raise ValueError("controls must not have a CAKE rate")
+    commands = [f"ip netns exec {namespace} tc qdisc replace dev {interface} "
+                "root handle 99: pfifo limit 100" for namespace, interface in TARGETS]
+    if scenario == "unowned" or policy != "cake":
+        namespace, interface = TARGETS[scenario == "unowned"]
+        prefix = f"ip netns exec {namespace} tc "
+        leaf = "codel limit 100 noecn" if scenario == "owned" and policy == "codel" else "pfifo limit 100"
+        commands.extend([
+            prefix + f"qdisc replace dev {interface} root handle 1: htb default 1",
+            prefix + f"class replace dev {interface} parent 1: classid 1:1 "
+            "htb rate 10mbit ceil 10mbit",
+            prefix + f"qdisc replace dev {interface} parent 1:1 handle 10: {leaf}",
+        ])
+    prefix = "ip netns exec acn-owned tc qdisc replace dev to-unowned root handle 10: "
+    if policy == "cake":
+        commands.append(prefix + f"cake bandwidth {rate:g}mbit besteffort flows nonat "
+                        "nowash no-ack-filter split-gso rtt 100ms raw")
+    elif scenario == "unowned":
+        leaf = "codel limit 100 noecn" if policy == "codel" else "pfifo limit 100"
+        commands.append(prefix + leaf)
+    return commands
+
+
+def build_plan(rates=RATES):
+    rates = tuple(rates)
+    validate_rates(rates)
+    attempts = []
+    conditions = [("drop-tail", None), ("codel", None), *[("cake", rate) for rate in rates]]
+    for scenario in ("unowned", "owned"):
+        for repetition in range(1, REPETITIONS + 1):
+            order = conditions if repetition % 2 else list(reversed(conditions))
+            for policy, rate in order:
+                attempts.append(dict(run_id="cake-" + uuid4().hex, scenario=scenario,
+                                     load="heavy", policy=policy, cake_mbps=rate,
+                                     repetition=repetition, pair_id=f"{scenario}-heavy-{repetition}",
+                                     replaces=None))
+    return dict(format="netbench.cake.plan", version="1.0", status="draft",
+                approvals_needed={"D1": "Kasra", "D5": "Amirreza"},
+                rates_mbps=list(rates), repetitions=REPETITIONS, attempts=attempts)
+
+
+def validate_plan(plan):
+    if (plan.get("format") != "netbench.cake.plan" or plan.get("version") != "1.0"
+            or plan.get("status") != "draft" or plan.get("repetitions") != REPETITIONS):
+        raise ValueError("expected a draft Phase 2 CAKE plan")
+    validate_rates(plan["rates_mbps"])
+    ids, cells = set(), set()
+    for attempt in plan["attempts"]:
+        run_id = attempt["run_id"]
+        if (not isinstance(run_id, str) or not run_id or run_id in ids
+                or any(char not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"
+                       for char in run_id)):
+            raise ValueError("unsafe or duplicate attempt ID")
+        ids.add(run_id)
+        configuration_commands(attempt)
+        if (attempt["load"] != "heavy" or type(attempt["repetition"]) is not int
+                or attempt["repetition"] not in range(1, REPETITIONS + 1)
+                or attempt.get("replaces") is not None
+                or attempt["pair_id"] != f"{attempt['scenario']}-heavy-{attempt['repetition']}"
+                or (attempt["policy"] == "cake" and attempt["cake_mbps"] not in plan["rates_mbps"])):
+            raise ValueError("condition outside the draft matrix")
+        cell = tuple(attempt[key] for key in ("scenario", "policy", "cake_mbps", "repetition"))
+        if cell in cells:
+            raise ValueError("duplicate matrix cell")
+        cells.add(cell)
+    if len(cells) != 2 * REPETITIONS * (2 + len(plan["rates_mbps"])):
+        raise ValueError("incomplete draft matrix")

@@ -31,6 +31,16 @@ including rejections; `replace` links a fresh attempt to its rejected predecesso
 slots and incomplete cells are explicit. Fault and packet-drop trials stay out
 of the main table. See the guide for complete commands and artifact paths.
 
+## Phase 2 CAKE draft
+
+`python3 -m netbench.cake` adds a **separate** heavy-load CAKE shaping campaign:
+drop-tail/CoDel controls and proposed 8, 9, 9.5 Mbit/s CAKE rates, on both owned
+and unowned scenarios. It records both routers and checks for downstream queue
+relief against a matched drop-tail baseline, reusing D3/D4 client validation.
+See the [CAKE runbook](docs/CAKE.md) for the paper rationale, pending D1/D5 owner
+approvals, printable `tc` commands, evidence rules, and tests. Phase 1 settings
+and its 18-attempt matrix are unchanged. No CAKE lab verification is claimed.
+
 ## Project at a glance
 
 **Area:** Packet Networks & End-to-End Protocols  

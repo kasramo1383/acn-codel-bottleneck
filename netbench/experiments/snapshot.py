@@ -15,11 +15,12 @@ SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "router-counters.sh"
 
 
 def collect(directory, origin, scenario, *, clock=time.monotonic,
-            sleep=time.sleep, run=subprocess.run, cancel=None):
+            sleep=time.sleep, run=subprocess.run, cancel=None, targets=None):
     """Keep raw stdout/stderr and timing/exit status even on command failure."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    targets = (OWNED, UNOWNED) if scenario == "unowned" else (OWNED,)
+    if targets is None:
+        targets = (OWNED, UNOWNED) if scenario == "unowned" else (OWNED,)
     records = []
     for checkpoint in CHECKPOINTS:
         delay = max(0, origin + checkpoint - clock())
