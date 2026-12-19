@@ -1,0 +1,347 @@
+{
+  "format": "netbench.cake.plan",
+  "version": "1.0",
+  "status": "draft",
+  "approvals_needed": {
+    "D1": "Kasra",
+    "D5": "Amirreza"
+  },
+  "rates_mbps": [
+    8,
+    9,
+    9.5
+  ],
+  "repetitions": 3,
+  "attempts": [
+    {
+      "run_id": "cake-33982e2191bf47cd8a43008233a10e81",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 1,
+      "pair_id": "unowned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-0b4245078fc4410a8e5cd656c11e3d06",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "codel",
+      "cake_mbps": null,
+      "repetition": 1,
+      "pair_id": "unowned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-627dbe0d5fd242d381d36ec2f5aac56d",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 8,
+      "repetition": 1,
+      "pair_id": "unowned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-e7450651aa1743508ceb9b7753cf0829",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9,
+      "repetition": 1,
+      "pair_id": "unowned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-c1b82de11ec049eb97e72864197650f8",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9.5,
+      "repetition": 1,
+      "pair_id": "unowned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-f24643aa9e7d49eeb7bae7d7ff225b10",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9.5,
+      "repetition": 2,
+      "pair_id": "unowned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-fa85c1020ed94da69f6df0ba3313cd51",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9,
+      "repetition": 2,
+      "pair_id": "unowned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-7a3f50c28c474f35841e91b2c1a4bd6a",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 8,
+      "repetition": 2,
+      "pair_id": "unowned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-d00c5235bdad4343b3a6cbe7b4c20533",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "codel",
+      "cake_mbps": null,
+      "repetition": 2,
+      "pair_id": "unowned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-91ad70ce15d84b0cb67ca2af282d187a",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 2,
+      "pair_id": "unowned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-00e966975b6c4a26867e6c2463336782",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 3,
+      "pair_id": "unowned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-358e19e241c24f6393b662e76f2a0d7f",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "codel",
+      "cake_mbps": null,
+      "repetition": 3,
+      "pair_id": "unowned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-0a8e8d34b78348a8a7a13ab080aadb03",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 8,
+      "repetition": 3,
+      "pair_id": "unowned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-0fc33285c5264be28d028b56d49275e7",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9,
+      "repetition": 3,
+      "pair_id": "unowned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-01c2b77a83bf4e1083ff6c53691d8962",
+      "scenario": "unowned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9.5,
+      "repetition": 3,
+      "pair_id": "unowned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-c16da6cc0a1942738ea00cdfc209bcdc",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-418596d632fe45178e106266716a4d6a",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "cake_mbps": null,
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-ee4dce8c05a64b3a90913a72e88b1921",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 8,
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-2a2063828e21464ba9adba3d7e50ad06",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9,
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-081a64464ed74aa4b6888f51f4a4bccd",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9.5,
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-638066e0719a49b5a2d5ba5f39556104",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9.5,
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-9528ed17c5ca423ebe462a12821eb0dc",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9,
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-cbdc040ee0ec4645a2407fdfeb323347",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 8,
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-990962b03f6d4e639a61f2b271169056",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "cake_mbps": null,
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-1e83f3610b5d4171a577c5f40fefc250",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-946022e472544a0cb82f1ca03bed2906",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-3b4ab45f465e45958b122b601590f3ff",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "cake_mbps": null,
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-3ec0a2a6b8c449188db9d04d31527701",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 8,
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-7bd3d016edfe4d6395a2439150007e25",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9,
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-ae53937ef2d542369c3643bc79213414",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "cake",
+      "cake_mbps": 9.5,
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "cake-ad74cec6a05a465ea83c00c78864d161",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": "cake-c16da6cc0a1942738ea00cdfc209bcdc"
+    },
+    {
+      "run_id": "cake-fd3d508383e643c9905cb0fa8b98e195",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": "cake-946022e472544a0cb82f1ca03bed2906"
+    },
+    {
+      "run_id": "cake-aae431c3f79248cb8aebf3c5a8ca4796",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "drop-tail",
+      "cake_mbps": null,
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": "cake-ad74cec6a05a465ea83c00c78864d161"
+    }
+  ]
+}

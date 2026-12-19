@@ -56,6 +56,19 @@ with incomplete cells labelled) without extra dependencies:
 python3 -m netbench.ecn plot --summary results/phase2/summary.json --output results/phase2/plots
 ```
 
+## Phase 2 CAKE draft
+
+`python3 -m netbench.cake` adds a **separate** heavy-load CAKE shaping campaign:
+drop-tail/CoDel controls and proposed 8, 9, 9.5 Mbit/s CAKE rates, on both owned
+and unowned scenarios. It records both routers and checks for downstream queue
+relief against a matched drop-tail baseline, reusing D3/D4 client validation.
+`replace` links rejected attempts to fresh IDs; `evaluate` writes JSON/CSV and
+accepted-run SVG charts without counting superseded attempts twice.
+See the [CAKE runbook](docs/CAKE.md) for the paper rationale, pending D1/D5 owner
+approvals, printable `tc` commands, evidence rules, and tests. Phase 1 settings
+and its 18-attempt matrix are unchanged.
+The campaign results are in [CAKE results](docs/CAKE_RESULTS.md).
+
 ## Project at a glance
 
 **Area:** Packet Networks & End-to-End Protocols  

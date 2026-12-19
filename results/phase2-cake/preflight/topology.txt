@@ -1,0 +1,24 @@
+acn-server
+lo               UNKNOWN        127.0.0.1/8 
+to-owned@if2     UP             10.77.1.1/30 
+10.77.1.0/30 dev to-owned proto kernel scope link src 10.77.1.1 
+10.77.3.0/30 via 10.77.1.2 dev to-owned 
+acn-owned
+lo               UNKNOWN        127.0.0.1/8 
+to-server@if2    UP             10.77.1.2/30 
+to-unowned@if2   UP             10.77.2.1/30 
+10.77.1.0/30 dev to-server proto kernel scope link src 10.77.1.2 
+10.77.2.0/30 dev to-unowned proto kernel scope link src 10.77.2.1 
+10.77.3.0/30 via 10.77.2.2 dev to-unowned 
+acn-unowned
+lo               UNKNOWN        127.0.0.1/8 
+to-owned@if3     UP             10.77.2.2/30 
+to-client@if2    UP             10.77.3.1/30 
+10.77.1.0/30 via 10.77.2.1 dev to-owned 
+10.77.2.0/30 dev to-owned proto kernel scope link src 10.77.2.2 
+10.77.3.0/30 dev to-client proto kernel scope link src 10.77.3.1 
+acn-client
+lo               UNKNOWN        127.0.0.1/8 
+to-unowned@if3   UP             10.77.3.2/30 
+10.77.1.0/30 via 10.77.3.1 dev to-unowned 
+10.77.3.0/30 dev to-unowned proto kernel scope link src 10.77.3.2 
