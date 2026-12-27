@@ -31,7 +31,8 @@ qdisc {kind} 10: parent 1:1 {options}
  backlog {backlog}b {int(backlog > 0)}p requeues 0
 {stats}"""
     configuration = json.dumps([dict(kind=kind, handle="10:", parent="1:1",
-                                     options=dict(limit=red.limit, min=red.min, max=red.max))])
+                                     options=dict(limit=red.limit, min=red.min, max=red.max,
+                                                  probability=red.probability, ecn=enabled))])
     return dict(started=origin + checkpoint, finished=origin + checkpoint + 0.02,
                 qdisc=qdisc, configuration=configuration,
                 classes="class htb 1:1 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b\n",

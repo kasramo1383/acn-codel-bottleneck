@@ -10,6 +10,7 @@ MODES = ("noecn", "ecn")
 ENDPOINTS = ("acn-server", "acn-client")
 ROUTER = "acn-owned"
 INTERFACE = "to-unowned"
+HTB_BURST_BYTES = 1600
 CHECKPOINTS = (10, 20, 60, 100, 110)
 
 
@@ -56,7 +57,8 @@ def shaping_commands(attempt, red):
         prefix + ["qdisc", "add", "dev", INTERFACE, "root", "handle", "1:",
                   "htb", "default", "1"],
         prefix + ["class", "add", "dev", INTERFACE, "parent", "1:", "classid", "1:1",
-                  "htb", "rate", "10mbit", "ceil", "10mbit", "burst", "1600", "cburst", "1600"],
+                  "htb", "rate", "10mbit", "ceil", "10mbit",
+                  "burst", str(HTB_BURST_BYTES), "cburst", str(HTB_BURST_BYTES)],
         prefix + ["qdisc", "add", "dev", INTERFACE, "parent", "1:1", "handle", "10:",
                   *leaf_options(attempt["policy"], attempt["mode"], red)],
     ]

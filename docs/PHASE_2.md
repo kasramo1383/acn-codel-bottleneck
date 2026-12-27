@@ -129,12 +129,13 @@ covered by regression fixtures. This is not a claim of a completed lab campaign.
 Router snapshots are taken before workload launch, at t=10, 20, 60, 100, 110 s
 relative to the shared monotonic origin, and after completion. Preserve full
 `tc -s -d qdisc`, `tc -j -s -d qdisc`, `tc -s class` and `ip -s link` output.
-Validate the unique HTB/class/leaf, rate/ceil, configured mode, caps/thresholds,
+Validate the unique HTB/class/leaf, rate/ceil, 1600-byte burst and cburst, configured mode, caps/thresholds,
 CoDel timing, unchanged configuration and monotonic counters. `tc class show`
 may also list RED's internal `class red 10:1`; allow this only for the selected
 RED leaf, while still requiring exactly one HTB class `1:1`. Do not add its
 counters to the leaf or accept unrelated/duplicate classes. Use numeric JSON
-for RED byte thresholds: human-readable `tc` sizes can be rounded. Preserve exact
+for RED byte thresholds and probability. The probability check allows the
+32-bit fixed-point value and its six-significant-digit `tc` display. Preserve exact
 requested RED commands too: parameters used to derive EWMA/idle decay may not
 be recoverable as original inputs from kernel read-back.
 

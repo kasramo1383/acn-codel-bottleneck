@@ -39,11 +39,39 @@ class CounterTests(unittest.TestCase):
                               ("qdisc", "ecn_mark", "unavailable"),
                               ("qdisc", "parent 1:1", "parent 2:1"),
                               ("classes", "rate 10Mbit", "rate 100Mbit"),
+                              ("classes", " burst 1600b", " burst 3200b"),
+                              ("classes", " cburst 1600b", " cburst 3200b"),
+                              ("classes", " cburst 1600b", ""),
                               ("link", "TX:", "RX:")):
             record = router_record(attempt, 20)
             record[key] = record[key].replace(old, new)
             with self.subTest(old=old), self.assertRaises(ValueError):
                 self.parse(record, attempt)
+
+    def test_red_rejects_missing_or_inconsistent_readback(self):
+        attempt = make_plan(1)["attempts"][5]
+        record = router_record(attempt, 20)
+        original = record["configuration"]
+        for field, value in (("probability", None), ("probability", 0.25),
+                             ("probability", "0.1"), ("probability", True),
+                             ("ecn", False), ("adaptive", True)):
+            config = json.loads(original)
+            if value is None:
+                del config[0]["options"][field]
+            else:
+                config[0]["options"][field] = value
+            record["configuration"] = json.dumps(config)
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, field):
+                self.parse(record, attempt)
+
+    def test_red_accepts_tc_precision_for_custom_probability(self):
+        attempt = make_plan(1)["attempts"][4]
+        red = RedProfile(probability=0.123456789)
+        record = router_record(attempt, 20, red)
+        config = json.loads(record["configuration"])
+        config[0]["options"]["probability"] = 0.123457
+        router(record["qdisc"], record["classes"], record["link"], attempt,
+               red, json.dumps(config))
 
     def test_unknown_mark_counter_is_not_zero(self):
         attempt = make_plan(1)["attempts"][5]
