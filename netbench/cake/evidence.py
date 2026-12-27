@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from netbench.experiments.snapshot import CHECKPOINTS, OWNED, UNOWNED, parse_snapshot
+from .plan import rate_bits
 
 LINK_LEAF_RATE_TOLERANCE = 0.05
 
@@ -29,7 +30,23 @@ def parse_router(text, target, attempt):
             raise ValueError("expected a unique CAKE root without another qdisc")
         kind, handle, options, stats = qdiscs[0]
         bandwidth = re.findall(r"\bbandwidth (\S+)", options)
-        if len(bandwidth) != 1 or quantity(bandwidth[0]) != attempt["cake_mbps"] * 1000000:
+        expected = rate_bits(attempt["cake_mbps"])
+        valid_display = {expected}
+        # tc may truncate the text rate to whole Kbit/s. New snapshots also
+        # record the exact bytes/s in JSON. Older snapshots require an exact match.
+        _, marker, raw = text.partition("--- tc -j qdisc ---")
+        if marker:
+            config = json.loads(raw.partition("snapshot_end_utc=")[0])
+            if (not isinstance(config, list) or len(config) != 1 or not isinstance(config[0], dict)
+                    or config[0].get("kind") != kind or config[0].get("handle") != handle
+                    or config[0].get("root") is not True):
+                raise ValueError("CAKE root mismatch in JSON")
+            actual = config[0]["options"]["bandwidth"]
+            if type(actual) is not int or actual * 8 != expected:
+                raise ValueError("CAKE bandwidth mismatch in JSON")
+            if expected >= 1_000_000:
+                valid_display.add(expected // 1000 * 1000)
+        if len(bandwidth) != 1 or quantity(bandwidth[0]) not in valid_display:
             raise ValueError("CAKE bandwidth mismatch")
         for token in ("besteffort", "flows", "nonat", "nowash", "no-ack-filter", "split-gso"):
             if token not in options.split():

@@ -40,6 +40,18 @@ class EvidenceTests(unittest.TestCase):
             with self.subTest(new=new), self.assertRaises(ValueError):
                 parse_router(text.replace(old, new), OWNED, attempt)
 
+    def test_precise_bandwidth_requires_matching_json_when_tc_truncates(self):
+        attempt = find_attempt(build_plan([8, 9.999992]), rate=9.999992)
+        text = re.sub(r"bandwidth \S+", "bandwidth 9999Kbit", router_output(10, OWNED, attempt))
+        with self.assertRaisesRegex(ValueError, "bandwidth"):
+            parse_router(text, OWNED, attempt)
+        config = [dict(kind="cake", handle="10:", root=True, options=dict(bandwidth=1249999))]
+        header = text + "\n--- tc -j qdisc ---\n"
+        parse_router(header + json.dumps(config) + "\nsnapshot_end_utc=...", OWNED, attempt)
+        config[0]["options"]["bandwidth"] = 1250000
+        with self.assertRaisesRegex(ValueError, "bandwidth"):
+            parse_router(header + json.dumps(config), OWNED, attempt)
+
     def test_cake_needs_activity_not_a_standing_queue(self):
         attempt = find_attempt(self.plan)
         make_evidence(self.root, attempt)

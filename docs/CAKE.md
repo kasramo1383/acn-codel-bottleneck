@@ -60,6 +60,11 @@ reverses in repetition 2; IDs are unique. Baselines are required in each
 scenario/repetition, independent of execution order. Evaluating a CAKE run before
 its baseline exists rejects it provisionally; reevaluate after completing both.
 
+Custom rates must be strictly between 0 and 10 Mbit/s in steps of 0.000008 Mbit/s
+(one byte/s). The planner rejects fractional bytes/s. CAKE snapshots include
+the exact bandwidth from `tc -j qdisc` because text output can truncate to whole
+Kbit/s. Earlier text-only snapshots require an exact bandwidth match.
+
 CAKE options are explicit: `besteffort flows nonat nowash no-ack-filter
 split-gso rtt 100ms raw`. This avoids enabling DiffServ, NAT-dependent host
 isolation, ACK filtering or autorate. `raw` uses zero additional link-layer

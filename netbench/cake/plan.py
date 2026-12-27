@@ -1,6 +1,6 @@
 """Draft matrix and printable router commands, never privileged execution."""
 
-import math
+from decimal import Decimal
 from uuid import uuid4
 
 RATES = (8, 9, 9.5)
@@ -9,13 +9,18 @@ TARGETS = (("acn-owned", "to-unowned"), ("acn-unowned", "to-client"))
 CELL_KEYS = ("scenario", "load", "policy", "cake_mbps", "repetition", "pair_id")
 
 
-def _valid_rate(rate):
-    return (not isinstance(rate, bool) and isinstance(rate, (int, float))
-            and math.isfinite(rate) and 0 < rate < 10)
+def rate_bits(rate):
+    """Convert planned Mbit/s exactly. tc stores CAKE bandwidth in whole bytes/s."""
+    if type(rate) not in (int, float) or not 0 < rate < 10:
+        raise ValueError("CAKE rate must be finite and strictly below 10 Mbit/s")
+    bits = Decimal(str(rate)) * 1_000_000
+    if bits % 8:
+        raise ValueError("CAKE rate must represent a whole number of bytes/s (steps of 0.000008 Mbit/s)")
+    return int(bits)
 
 
 def validate_rates(rates):
-    if len(rates) < 2 or not all(_valid_rate(rate) for rate in rates) or len(set(rates)) != len(rates):
+    if len(rates) < 2 or len({rate_bits(rate) for rate in rates}) != len(rates):
         raise ValueError("choose at least two distinct finite rates strictly below 10 Mbit/s")
 
 
@@ -26,8 +31,7 @@ def configuration_commands(attempt):
     if scenario not in ("owned", "unowned") or policy not in ("drop-tail", "codel", "cake"):
         raise ValueError("unknown CAKE experiment condition")
     if policy == "cake":
-        if not _valid_rate(rate):
-            raise ValueError("CAKE rate must be finite and strictly below 10 Mbit/s")
+        bits = rate_bits(rate)
     elif rate is not None:
         raise ValueError("controls must not have a CAKE rate")
     commands = [f"ip netns exec {namespace} tc qdisc replace dev {interface} "
@@ -44,7 +48,9 @@ def configuration_commands(attempt):
         ])
     prefix = "ip netns exec acn-owned tc qdisc replace dev to-unowned root handle 10: "
     if policy == "cake":
-        commands.append(prefix + f"cake bandwidth {rate:g}mbit besteffort flows nonat "
+        # Keep readable Mbit units when tc's floating-point conversion is exact.
+        bandwidth = f"{rate:.7g}mbit" if rate * 1_000_000 == bits else f"{bits}bit"
+        commands.append(prefix + f"cake bandwidth {bandwidth} besteffort flows nonat "
                         "nowash no-ack-filter split-gso rtt 100ms raw")
     elif scenario == "unowned":
         leaf = "codel limit 100 noecn" if policy == "codel" else "pfifo limit 100"

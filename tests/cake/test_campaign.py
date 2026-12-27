@@ -65,6 +65,15 @@ class CampaignTests(unittest.TestCase):
             elif attempt["scenario"] == "owned":
                 self.assertIn("parent 1:1", commands[-1])
 
+    def test_rate_precision_at_the_bottleneck_boundary(self):
+        for rate in (9.999999, 0.000001, 9.5000001):
+            with self.subTest(rate=rate), self.assertRaisesRegex(ValueError, "bytes/s"):
+                build_plan([8, rate])
+        plan = build_plan([9.999984, 9.999992])
+        for rate in plan["rates_mbps"]:
+            command = configuration_commands(find_attempt(plan, rate=rate))[-1]
+            self.assertIn(f"bandwidth {rate}mbit ", command)
+
     def test_matched_baseline_gate_metrics_and_owned_comparison(self):
         for scenario in ("owned", "unowned"):
             for policy in ("drop-tail", "codel", "cake"):

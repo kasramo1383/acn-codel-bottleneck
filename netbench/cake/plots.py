@@ -52,7 +52,7 @@ def _plot(scenario, metric, title, unit, cells, rows, maximum):
         ])
     for index, cell in enumerate(cells):
         center = left + (index + 0.5) * step
-        label = f"CAKE {cell['cake_mbps']:g}" if cell["policy"] == "cake" else cell["policy"]
+        label = f"CAKE {cell['cake_mbps']:.7g}" if cell["policy"] == "cake" else cell["policy"]
         matched = [row for row in rows if (row["policy"], row["cake_mbps"])
                    == (cell["policy"], cell["cake_mbps"])]
         if metric == "router-leaf-mbps":
