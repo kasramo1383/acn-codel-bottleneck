@@ -1,0 +1,5 @@
+PING 10.77.1.1 (10.77.1.1) 56(84) bytes of data.
+
+--- 10.77.1.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 1839ms
+rtt min/avg/max/mdev = 41.601/46.050/50.046/2.538 ms

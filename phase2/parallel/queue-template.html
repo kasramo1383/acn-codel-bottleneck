@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two clients, three queues | Phase 2 measurements</title>
+<style>
+:root {
+  --ink:#142e38; --muted:#4b6269; --line:#d6e0df; --paper:#fff;
+  --a:#1756af; --b:#ac421f; --teal:#02665c; --soft:#ecf5f2;
+}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums}
+main,header,footer {width:min(1050px,91%); margin:auto}
+header {padding-top:2rem}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(2rem,4.6vw,3.55rem); letter-spacing:-.05em; line-height:1.04; margin:.6rem 0 .75rem}
+h2 {font-size:clamp(1.35rem,3vw,1.95rem); letter-spacing:-.033em; line-height:1.21; margin-bottom:.45rem}
+h3 {font-size:1.2rem; margin:.4rem 0}
+a {color:var(--teal); text-underline-offset:3px}
+p {color:var(--muted); max-width:85ch}
+small,.small {font-size:.87rem; color:var(--muted)}
+.topline {display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+.label {text-transform:uppercase; font-weight:750; font-size:.78rem; color:var(--teal); letter-spacing:.11em}
+nav {display:flex; gap:1.5rem; border-bottom:1px solid var(--line); margin:1.5rem 0 1.3rem}
+button,select,input {font:inherit; accent-color:var(--teal)}
+button,select {background:white; border:1px solid #aebfbe; padding:.45rem .8rem; color:var(--ink); border-radius:6px; cursor:pointer; font-weight:600; min-height:42px}
+button:hover,select:hover {background:var(--soft)}
+:focus-visible {outline:3px solid #078878; outline-offset:3px}
+nav button {padding:.6rem 0 .8rem; border:0; border-radius:0; border-bottom:3px solid transparent; color:var(--muted)}
+nav button[aria-pressed=true] {border-color:var(--teal); color:var(--teal)}
+[hidden] {display:none!important}
+.controls {display:flex; gap:.9rem 2rem; flex-wrap:wrap; align-items:flex-end; padding:1.05rem 1.3rem; background:#f0f5f4; border-radius:10px; margin:1rem 0 1.6rem}
+.controls label,.legend {font-size:.81rem; font-weight:650; color:var(--muted); display:block}
+.controls select,.switch {display:flex; margin-top:.3rem; font-size:1rem}
+.switch button {border-radius:0; border-left-width:0; min-width:49px; padding:.4rem .8rem}
+.switch button:first-child {border-left-width:1px; border-radius:6px 0 0 6px}
+.switch button:last-child {border-radius:0 6px 6px 0}
+.switch button[aria-pressed=true],.solid {background:var(--teal); color:white; border-color:var(--teal)}
+.solid:hover {background:#034e48}
+.A {color:var(--a)}
+.B {color:var(--b)}
+.sub {margin:1rem 0}
+.plot {margin:1.3rem 0 1rem}
+.split,.file {display:grid; grid-template-columns:125px 1fr 1.05fr; align-items:center; gap:1.2rem; padding:.9rem 0; border-top:1px solid var(--line)}
+.split {grid-template-columns:125px minmax(0,1fr) 175px}
+.split:last-child,.file:last-child {border-bottom:1px solid var(--line)}
+.stat {font-size:.85rem; text-align:right; color:var(--muted)}
+.stat strong {display:block; font-size:1.1rem; color:var(--ink)}
+.share {display:flex; height:23px; position:relative; border-radius:4px; background:var(--b); overflow:hidden; margin:.35rem 0}
+.share::after {position:absolute; left:50%; top:0; bottom:0; content:""; border-left:2px dashed white; opacity:.92}
+.fill {background:var(--a); height:100%}
+.filebar,.track {height:13px; background:#e9eeee; border-radius:3px; margin:.4rem 0; overflow:hidden}
+.bfill {background:var(--b)}
+.plotlabel {display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; font-weight:650}
+.plotlabel small {font-weight:500; color:inherit}
+.callout {padding:1rem 1.25rem; margin:1.4rem 0; background:var(--soft); border-left:4px solid var(--teal); line-height:1.65}
+.callout strong {display:block; margin-bottom:.15rem}
+article {margin:2.1rem 0}
+.scroll {overflow:auto}
+table {border-collapse:collapse; min-width:100%; text-align:right; font-size:.94rem; white-space:nowrap; margin:.6rem 0}
+th,td {padding:.65rem .75rem; border-bottom:1px solid var(--line)}
+th {color:var(--muted); font-weight:600; font-size:.86rem}
+tr :first-child {text-align:left; padding-left:.1rem; color:var(--ink); font-weight:650}
+tbody tr:hover {background:#f5f9f8}
+.playback {display:grid; grid-template-columns:auto auto 1fr auto; gap:1rem; align-items:center; margin:1.2rem 0}
+.playback button {min-width:5.7rem}
+input[type=range] {width:100%; cursor:pointer; margin:0}
+output {font-size:1.15rem; min-width:4.7rem; font-weight:700; text-align:right}
+.racegrid {display:grid; grid-template-columns:1fr 1fr; gap:2.5rem}
+.racegrid article {margin:1rem 0; border-top:2px solid var(--ink); padding-top:.7rem; min-width:0}
+.lane {margin:1.2rem 0}
+.track {height:24px; margin-top:.5rem}
+.mono {font: .8rem ui-monospace,monospace; color:var(--muted); word-break:break-word}
+details {margin-top:1.3rem; border-top:1px solid var(--line); padding-top:.9rem}
+summary {font-weight:650; cursor:pointer}
+details p {margin:.8rem 0}
+footer {padding:1rem 0 3rem}
+@media (max-width:740px) {
+  header{padding-top:1.1rem}
+  .topline{gap:.15rem}
+  nav{justify-content:space-between; gap:.7rem; font-size:.95rem; margin-top:1rem}
+  .split,.file{grid-template-columns:1fr; gap:.4rem; padding:.9rem 0}
+  .stat{text-align:left; font-size:.84rem}
+  .stat strong{font-size:.9rem; display:inline; margin-right:.4rem}
+  .plotlabel{font-size:.92rem}
+  .plotlabel small{font-size:.77rem}
+  .controls{gap:.8rem 1.3rem; padding:.8rem}
+  .switch button{min-width:42px}
+  .playback{gap:.5rem; grid-template-columns:auto auto 1fr}
+  .playback input{grid-column:1/-1; grid-row:2; height:32px}
+  .racegrid{grid-template-columns:1fr; gap:0}
+  .lane{margin:.65rem 0}
+  .track{height:16px}
+}
+@media print {
+  header,main,footer {width:100%}
+  nav,.playback,button[aria-pressed=false] {display:none}
+  .plot,table,.racegrid {break-inside:avoid}
+  * {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><span class="label">Advanced computer networks &nbsp; / &nbsp; Phase 2</span><small id="count"></small></div>
+  <div class="callout" id="preview" hidden></div>
+  <h1>Two clients, three queues</h1>
+  <p><b class="A">A</b> can open more connections. <b class="B">B</b> always uses one TCP connection. They share a 10 Mbit/s link.</p>
+  <nav aria-label="Measurement view" id="views">
+    <button aria-pressed="true" data-view="sharing">Bandwidth split</button>
+    <button aria-pressed="false" data-view="files">File times</button>
+    <button aria-pressed="false" data-view="replay">Replay</button>
+  </nav>
+</header>
+<main>
+<noscript>Open this file in a browser with JavaScript enabled, or use the accompanying PDF.</noscript>
+<section id="compare">
+  <div class="controls">
+    <label id="protoLabel">A's downloads
+      <select id="proto">
+        <option value="quic">HTTP/3 over QUIC</option>
+        <option value="tcp">HTTP/1.1 over TCP</option>
+        <option value="control">QUIC, one stream</option>
+      </select>
+    </label>
+    <div id="number">
+      <span class="legend">A's connections</span>
+      <div class="switch" role="group" aria-label="A's connections">
+        <button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="false">4</button><button aria-pressed="true">8</button>
+      </div>
+    </div>
+    <label>Show
+      <select id="sample"></select>
+    </label>
+  </div>
+  <div aria-live="polite">
+    <h2 id="question"></h2>
+    <p id="description"></p>
+    <div id="plot" class="plot"></div>
+  </div>
+  <p class="small" id="explain"></p>
+  <div class="callout" id="reference"></div>
+  <article>
+    <h3 id="effectTitle"></h3>
+    <p class="small" id="effectNote"></p>
+    <div class="scroll" id="effects"></div>
+  </article>
+  <article>
+    <h3>What changed when we switched queues?</h3>
+    <p class="small">Each row subtracts the first policy from the second with the same workload in the same block. In the median view we summarize those paired changes.</p>
+    <div class="scroll" id="policies"></div>
+  </article>
+  <article>
+    <h3>Inside the router</h3>
+    <div class="scroll" id="router"></div>
+    <p class="small" id="windowNote"></p>
+    <p class="small sub">The router counts all transmitted bytes, including headers and retransmissions. Link use divides that rate by 10 Mbit/s. A short sample can read slightly above 100%. Drain time estimates how long the queued bytes would take to send at 10 Mbit/s. Each run uses its median sampled backlog.</p>
+  </article>
+  <details>
+    <summary>Inspect all repeats for this layout</summary>
+    <div class="scroll" id="observations"></div>
+    <p class="small">Latest GET measures the last request launch relative to the common start. Sample gap is the longest time between two router readings. Useful rates and file times come from the client logs independently of the router sampler.</p>
+  </details>
+</section>
+<section id="replay" hidden>
+  <div class="controls">
+    <label>Queue policy<select id="queue"></select></label>
+    <label>Compare one with<select id="against"><option value="2">2 connections</option><option value="4">4 connections</option><option selected value="8">8 connections</option></select></label>
+    <label>Trial<select id="block"></select></label>
+    <label>Playback<select id="speed"><option value="1">1×</option><option value="2">2×</option><option selected value="4">4×</option></select></label>
+  </div>
+  <h2>When does each file finish?</h2>
+  <p>Two separate runs from one block start together on this clock. A downloads eight 4 MiB parts over QUIC. B downloads 2 MiB over TCP. Each bar shows the fraction of that client's own file.</p>
+  <div class="playback">
+    <button id="play" class="solid">Play</button>
+    <button id="restart">Restart</button>
+    <input type="range" min="0" value="0" step="0.001" id="clock" aria-label="Elapsed seconds">
+    <output id="elapsed" for="clock"></output>
+  </div>
+  <div class="racegrid" id="lanes"></div>
+  <button id="jump">Jump to B's first finish</button>
+  <button id="end">Finish both runs</button>
+  <div class="callout" id="gap"></div>
+  <p class="small">The replay uses cumulative body bytes from 100 ms receive intervals. A bar advances after each completed interval and reaches the end at the recorded last byte. These are individual runs. The File times view summarizes all repeats.</p>
+</section>
+</main>
+<footer>
+  <details>
+    <summary>How the experiment works</summary>
+    <p>Only two clients sent requests. The lab reset a 100-packet queue on a 10 Mbit/s Linux link before each trial. The idle round trip averaged 47.6 ms. Both clients used CUBIC and finished their handshakes before the common start. They ran as separate processes on the same client IP address.</p>
+    <p>Drop-tail queues packets in arrival order and drops incoming packets when full. CoDel watches for sustained queuing delay in one shared queue. FQ-CoDel distributes packets across queues by flow and applies CoDel within them. Each separate QUIC connection here used a distinct UDP port. Streams on one connection shared a port and a congestion controller.</p>
+    <p>A block contains nine continuous layouts and four file layouts. For each layout we ran the three queues consecutively in random order. The order of layouts also varied. Each median summarizes the same setting across blocks. A paired change is calculated in each block first, then summarized. The result can differ from subtracting two medians.</p>
+    <p id="quality"></p>
+    <p>Read more in <a href="https://dl.ifip.org/db/conf/networking/networking2018/8B3-1570422313.pdf#page=9">Manzoor et al. (2018), Figure 7</a>, <a href="https://www.rfc-editor.org/rfc/rfc9000.html#section-2">RFC 9000 on streams</a>, <a href="https://www.rfc-editor.org/rfc/rfc8289.html#section-3">RFC 8289 on CoDel</a> and <a href="https://www.rfc-editor.org/rfc/rfc8290.html#section-4">RFC 8290 on flow queuing</a>. All charts and replay data work offline.</p>
+  </details>
+</footer>
+<script type="application/json" id="data">DATA_INSERT</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const {rows, attempts} = JSON.parse(el('data').textContent);
+const names = {pfifo:'Drop-tail', codel:'CoDel', fq_codel:'FQ-CoDel'};
+const queues = Object.keys(names);
+const blocks = [...new Set(rows.map(r => r.block))].sort((a,b) => a-b);
+const f = (v, d=2) => v.toFixed(d);
+const delta = (v, d=2) => (v > 0 && +f(v,d) ? '+' : '') + f(v,d);
+const span = (values, d=2) => f(Math.min(...values),d) + ' to ' + f(Math.max(...values),d);
+const med = values => {
+  const sorted = values.slice().sort((a,b) => a-b);
+  const mid = Math.floor(sorted.length/2);
+  return sorted.length%2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
+};
+const observation = (kind, layout, policy, block) =>
+  rows.find(r => r.kind===kind && r.layout===layout && r.policy===policy && r.block===block);
+const qlayout = n => 'quic' + n + 'x' + (8/n);
+const many = (n, item) => n + ' ' + item + (n===1 ? '' : 's');
+const table = (id, headers, body) => {
+  const cells = (row, tag) => '<tr>' + row.map(s => '<'+tag+'>'+s+'</'+tag+'>').join('') + '</tr>';
+  el(id).innerHTML = '<table><thead>'+cells(headers,'th')+'</thead><tbody>'+
+    body.map(row => cells(row,'td')).join('')+'</tbody></table>';
+};
+const options = blocks.map(b => '<option value="'+b+'">Block '+b+'</option>').join('');
+el('sample').innerHTML = '<option value="0">Median of '+blocks.length+'</option>' + options;
+el('block').innerHTML = options;
+el('queue').innerHTML = queues.map(q => '<option value="'+q+'">'+names[q]+'</option>').join('');
+el('queue').value = 'fq_codel';
+el('count').textContent = rows.length + ' verified runs · ' + many(blocks.length,'run') + ' per setting';
+if (blocks.length<5) {
+  el('preview').hidden=false;
+  el('preview').textContent='Interim results from '+blocks.length+' of 5 complete blocks. The comparison excludes unfinished blocks. Values may change as the experiment continues.';
+}
+el('quality').textContent = 'The analysis accepted ' + rows.length + ' of ' + attempts +
+  ' attempts in the displayed blocks. It checked the queue and counters, both processes, launch times, connections, receiver bytes and server logs. The three short pilot runs are excluded.';
+let view = 'sharing', connections = 8;
+function compare() {
+  const steady = view==='sharing';
+  const proto = steady ? el('proto').value : 'quic';
+  const tcp = proto==='tcp', control = proto==='control';
+  const n = control ? 1 : connections;
+  const kind = steady ? 'steady' : 'race';
+  const layout = control ? 'quic1x1' : tcp ? 'tcp'+n+'x1' : qlayout(n);
+  const which = +el('sample').value;
+  const sample = which ? [which] : blocks;
+  const series = (q, key, l=layout) => sample.map(b => observation(kind,l,q,b)[key]);
+  const m = (q,key) => med(series(q,key));
+  const chg = (before,after) => after.map((v,i) => v-before[i]);
+  const blockNote = which ? 'Block '+which+'. ' : 'Medians across '+blocks.length+' blocks. ';
+  el('protoLabel').hidden = !steady;
+  el('number').hidden = control;
+  const label = control ? 'one QUIC connection carrying one stream' : tcp ?
+    many(n, 'TCP connection')+' with one request'+(n>1?' each':'') :
+    many(n, 'QUIC connection')+' carrying '+many(8/n,'stream')+(n>1?' each':'');
+  el('question').textContent = steady ? 'How much bandwidth does each client get?' :
+    'How long does each client wait?';
+  el('description').textContent = steady ?
+    'A uses '+label+'. B keeps one TCP download running. The white mark shows a 50/50 split.' :
+    'A downloads 32 MiB in eight parts using '+label+'. B downloads 2 MiB over TCP.';
+  if (steady) {
+    el('plot').innerHTML = queues.map(q => {
+      const share = m(q,'A_share_pct');
+      const user = (u,s) => '<span class="'+u+'">'+u+' '+f(s,1)+'% <small> · '+
+        f(m(q,u+'_mbps'))+' Mbit/s</small></span>';
+      return '<div class="split"><strong>'+names[q]+'</strong><div><div class="plotlabel">'+
+        user('A',share)+user('B',100-share)+'</div><div class="share"><div class="fill" style="width:'+
+        share+'%"></div></div></div><div class="stat"><strong>'+f(m(q,'user_jain'),3)+
+        ' user fairness</strong>'+f(m(q,'connection_jain'),3)+' per connection</div></div>';
+    }).join('');
+    el('explain').textContent = blockNote+'We count useful file bytes from seconds 10 to 60 in each 70-second run. Shares and rates are summarized separately. Jain’s fairness index reaches 1 when the measured rates are equal.';
+    const frac = f(100*n/(n+1),1);
+    el('reference').innerHTML = '<strong>What would equal service per connection look like?</strong>'+
+      'A owns '+n+' of the '+(n+1)+' connections. If every connection delivered the same rate, A would get '+
+      frac+'% of the useful bytes. Equal service per client would give each 50%.';
+  } else {
+    const max = Math.ceil(Math.max(...rows.filter(r=>r.kind==='race').map(r=>Math.max(r.A_s,r.B_s)))/5)*5;
+    const bar = (q,u) => {
+      const v = m(q,u+'_s');
+      return '<div><div class="plotlabel '+u+'"><span>'+u+' · '+(u==='A'?32:2)+
+        ' MiB</span><strong>'+f(v)+' s</strong></div><div class="filebar"><div class="fill '+
+        (u==='B'?'bfill':'')+'" style="width:'+100*v/max+'%"></div></div></div>';
+    };
+    el('plot').innerHTML = queues.map(q => '<div class="file"><strong>'+names[q]+'</strong>'+
+      bar(q,'A')+bar(q,'B')+'</div>').join('');
+    el('explain').textContent = blockNote+'Both charts run from 0 to '+max+' seconds. Shorter bars mean faster completion. Timing starts at the shared request release and ends at each client’s last byte.';
+    el('reference').innerHTML = '<strong>What happens after B finishes?</strong>'+
+      'Once either client finishes, the other can use the remaining capacity. Both users together still need to receive 34 MiB. On this link, even ideal delivery of those body bytes alone takes '+f(34*2**20*8/1e7)+' seconds.';
+  }
+  const base = tcp ? 'tcp1x1' : 'quic1x8';
+  const other = control ? 'quic1x8' : n===1 ? (tcp?'tcp8x1':'quic8x1') : layout;
+  const ref = control ? 'quic1x1' : base;
+  const diffs = (q,key) => chg(series(q,key,ref),series(q,key,other));
+  const bkey = steady ? 'B_mbps' : 'B_s';
+  el('effectTitle').textContent = control ? 'Moving from one to eight streams on a single connection' :
+    'Moving from one to '+many(n===1 ? 8 : n, 'connection')+' for A';
+  el('effectNote').textContent = (which ? 'Changes in this block. ' :
+    'Median of the changes within each block. The range covers all blocks. ')+
+    (steady ? 'Negative rates mean a client received fewer useful bits per second.' :
+      'Positive times mean a longer wait. The sum adds the two completion times for each trial.');
+  const effectKeys = steady ? ['A_mbps','B_mbps','A_share_pct'] : ['A_s','B_s','sum_completion_s'];
+  const headers = steady ? ['Queue','A, Mbit/s','B, Mbit/s','A share, points'] : ['Queue','A, s','B, s','Sum, s'];
+  if (!which) headers.push(steady ? 'B change range, Mbit/s' : 'B change range, s');
+  table('effects',headers,queues.map(q => {
+    const line = [names[q], ...effectKeys.map(k => delta(med(diffs(q,k))))];
+    if (!which) line.push(span(diffs(q,bkey)));
+    return line;
+  }));
+  const keys = steady ? ['A_mbps','B_mbps','user_jain','drain_ms'] : ['A_s','B_s','sum_completion_s','drain_ms'];
+  table('policies', steady ? ['Switch','A, Mbit/s','B, Mbit/s','User fairness','Drain, ms'] :
+    ['Switch','A, s','B, s','Sum, s','Drain, ms'],
+    [[0,1],[0,2],[1,2]].map(([i,j])=>{
+      const a=queues[i], b=queues[j];
+      return [names[a]+' → '+names[b],...keys.map(k =>
+        delta(med(chg(series(a,k),series(b,k))), k==='user_jain'?3:2))];
+    }));
+  const rate = steady ? 'total_mbps' : 'job_mbps';
+  el('windowNote').textContent = 'Queue counts use the first and last samples inside '+(steady ?
+    'seconds 10 to 60. Useful rate counts the file bytes both clients received in that 50-second window.' :
+    'the interval from release until both clients finish. Useful rate divides 34 MiB in bits by the longer completion time.');
+  table('router',['Queue','Useful Mbit/s','Sent Mbit/s','Link use','Packets dropped','Drain, ms','Drops/s','Sampled s'],
+    queues.map(q=>[names[q],f(m(q,rate)),f(m(q,'tx_mbps')),f(m(q,'utilization_pct'),1)+'%',
+      m(q,'leaf_drops'),f(m(q,'drain_ms'),1),f(m(q,'drops_per_s')),f(m(q,'router_window_s'))]));
+  const fields = steady ? ['A_mbps','B_mbps','total_mbps','A_share_pct','user_jain','connection_jain'] :
+    ['A_s','B_s','sum_completion_s','job_mbps'];
+  table('observations', ['Run',...(steady ?
+    ['A, Mbit/s','B, Mbit/s','Total Mbit/s','A share, %','J users','J connections'] :
+    ['A, s','B, s','Sum, s','Useful Mbit/s']),'Drops','Link use','Latest GET, ms','Sample gap, s'],
+    rows.filter(r=>r.layout===layout && r.kind===kind).map(r =>
+      [r.run_id,...fields.map(k=>f(r[k],3)),r.leaf_drops,
+        f(r.utilization_pct,1)+'%',f(r.max_start_ms),f(r.max_sample_gap_s,3)]));
+}
+let frame, clockStart, lastTime, races;
+function stop() {
+  if (frame!==undefined) cancelAnimationFrame(frame);
+  frame=undefined;
+  el('play').textContent='Play';
+}
+function display(t) {
+  const time=Math.min(t,+el('clock').max);
+  el('clock').value=time;
+  el('elapsed').textContent=f(time)+' s';
+  races.forEach((r,i)=>{
+    for (const u of ['A','B']) {
+      const bytes=r[u], finish=r[u+'_s'];
+      const now=time>=finish ? bytes.at(-1) : bytes[Math.min(Math.floor(10*time),bytes.length-2)];
+      const key=u+i;
+      const percent=100*now/bytes.at(-1);
+      el('bar'+key).style.width=percent+'%';
+      el('status'+key).textContent=time>=finish ? 'Done at '+f(finish)+' s' :
+        f(now/2**20)+' / '+(u==='A'?32:2)+' MiB · '+Math.min(99,Math.round(percent))+'%';
+    }
+  });
+  if (time>=+el('clock').max) stop();
+}
+function tick(timestamp) {
+  const t=clockStart+Math.max(0,timestamp-lastTime)/1000*Number(el('speed').value);
+  display(t);
+  if (frame!==undefined) frame=requestAnimationFrame(tick);
+}
+function replay() {
+  stop();
+  const q=el('queue').value, b=+el('block').value, n=+el('against').value;
+  races=[1,n].map(k=>observation('race',qlayout(k),q,b));
+  el('clock').max=Math.ceil(1000*Math.max(...races.flatMap(r=>[r.A_s,r.B_s])))/1000;
+  const lane=(u,i)=>'<div class="lane"><div class="plotlabel '+u+'"><span>Client '+u+
+    '</span><span id="status'+u+i+'"></span></div><div class="track"><div class="fill '+
+    (u==='B'?'bfill':'')+'" id="bar'+u+i+'"></div></div></div>';
+  el('lanes').innerHTML=races.map((r,i)=>'<article><h3>'+many(i?n:1,'QUIC connection')+
+    '</h3><span class="small">'+many(i?8/n:8,'stream')+' per connection</span>'+
+    lane('A',i)+lane('B',i)+'<div class="mono">'+r.run_id+'</div></article>').join('');
+  const describe=u=>{
+    const d=races[1][u+'_s']-races[0][u+'_s'];
+    return 'Client '+u+' finished '+f(Math.abs(d))+' s '+(d>=0?'later':'earlier')+'. ';
+  };
+  el('gap').innerHTML='<strong>'+names[q]+' · Block '+b+' · Moving from one to '+n+' connections</strong>'+
+    describe('A')+describe('B');
+  display(0);
+}
+el('views').addEventListener('click',e=>{
+  if (!e.target.dataset.view) return;
+  stop();
+  view=e.target.dataset.view;
+  for (const btn of el('views').querySelectorAll('button'))
+    btn.setAttribute('aria-pressed', btn.dataset.view===view);
+  el('compare').hidden=view==='replay';
+  el('replay').hidden=view!=='replay';
+  if (view==='replay') replay(); else compare();
+});
+el('number').addEventListener('click',e=>{
+  if (e.target.tagName!=='BUTTON') return;
+  connections=+e.target.textContent;
+  for (const btn of el('number').querySelectorAll('button'))
+    btn.setAttribute('aria-pressed', btn===e.target);
+  compare();
+});
+for (const id of ['sample','proto']) el(id).addEventListener('change',compare);
+for (const id of ['queue','block','against']) el(id).addEventListener('change',replay);
+el('speed').addEventListener('change',stop);
+el('clock').addEventListener('input',()=>{stop(); display(+el('clock').value)});
+el('restart').addEventListener('click',()=>{stop(); display(0)});
+el('jump').addEventListener('click',()=>{stop(); display(Math.min(...races.map(r=>r.B_s)))});
+el('end').addEventListener('click',()=>{stop(); display(+el('clock').max)});
+el('play').addEventListener('click',()=>{
+  if (frame!==undefined) return stop();
+  if (+el('clock').value>=+el('clock').max) display(0);
+  clockStart=+el('clock').value;
+  lastTime=performance.now();
+  el('play').textContent='Pause';
+  frame=requestAnimationFrame(tick);
+});
+compare();
+</script>
+</body>
+</html>

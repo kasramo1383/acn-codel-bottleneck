@@ -1,0 +1,84 @@
+# connection
+PING 10.77.1.1 (10.77.1.1) from 10.77.3.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=70.6 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=48.3 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=41.7 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=47.1 ms
+64 bytes from 10.77.1.1: icmp_seq=5 ttl=62 time=47.4 ms
+64 bytes from 10.77.1.1: icmp_seq=6 ttl=62 time=48.7 ms
+64 bytes from 10.77.1.1: icmp_seq=7 ttl=62 time=42.1 ms
+64 bytes from 10.77.1.1: icmp_seq=8 ttl=62 time=50.1 ms
+
+--- 10.77.1.1 ping statistics ---
+8 packets transmitted, 8 received, 0% packet loss, time 1428ms
+rtt min/avg/max/mdev = 41.665/49.485/70.587/8.470 ms
+# connection
+PING 10.77.1.1 (10.77.1.1) from 10.77.4.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=47.9 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=50.0 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=48.9 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=50.0 ms
+64 bytes from 10.77.1.1: icmp_seq=5 ttl=62 time=45.4 ms
+64 bytes from 10.77.1.1: icmp_seq=6 ttl=62 time=45.9 ms
+64 bytes from 10.77.1.1: icmp_seq=7 ttl=62 time=43.7 ms
+64 bytes from 10.77.1.1: icmp_seq=8 ttl=62 time=40.8 ms
+
+--- 10.77.1.1 ping statistics ---
+8 packets transmitted, 8 received, 0% packet loss, time 1420ms
+rtt min/avg/max/mdev = 40.783/46.570/50.030/3.049 ms
+# person
+PING 10.77.1.1 (10.77.1.1) from 10.77.3.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=68.0 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=41.6 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=50.1 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=46.2 ms
+64 bytes from 10.77.1.1: icmp_seq=5 ttl=62 time=49.6 ms
+64 bytes from 10.77.1.1: icmp_seq=6 ttl=62 time=50.1 ms
+64 bytes from 10.77.1.1: icmp_seq=7 ttl=62 time=44.9 ms
+64 bytes from 10.77.1.1: icmp_seq=8 ttl=62 time=47.0 ms
+
+--- 10.77.1.1 ping statistics ---
+8 packets transmitted, 8 received, 0% packet loss, time 1436ms
+rtt min/avg/max/mdev = 41.647/49.692/67.981/7.434 ms
+# person
+PING 10.77.1.1 (10.77.1.1) from 10.77.4.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=47.4 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=45.3 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=50.2 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=44.3 ms
+64 bytes from 10.77.1.1: icmp_seq=5 ttl=62 time=43.4 ms
+64 bytes from 10.77.1.1: icmp_seq=6 ttl=62 time=43.5 ms
+64 bytes from 10.77.1.1: icmp_seq=7 ttl=62 time=50.0 ms
+64 bytes from 10.77.1.1: icmp_seq=8 ttl=62 time=42.8 ms
+
+--- 10.77.1.1 ping statistics ---
+8 packets transmitted, 8 received, 0% packet loss, time 1434ms
+rtt min/avg/max/mdev = 42.811/45.846/50.211/2.782 ms
+# background
+PING 10.77.1.1 (10.77.1.1) from 10.77.3.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=68.1 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=50.1 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=48.8 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=46.2 ms
+64 bytes from 10.77.1.1: icmp_seq=5 ttl=62 time=47.8 ms
+64 bytes from 10.77.1.1: icmp_seq=6 ttl=62 time=46.0 ms
+64 bytes from 10.77.1.1: icmp_seq=7 ttl=62 time=49.6 ms
+64 bytes from 10.77.1.1: icmp_seq=8 ttl=62 time=48.7 ms
+
+--- 10.77.1.1 ping statistics ---
+8 packets transmitted, 8 received, 0% packet loss, time 1427ms
+rtt min/avg/max/mdev = 46.034/50.667/68.134/6.739 ms
+# background
+PING 10.77.1.1 (10.77.1.1) from 10.77.4.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=46.6 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=49.9 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=49.2 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=48.1 ms
+64 bytes from 10.77.1.1: icmp_seq=5 ttl=62 time=49.0 ms
+64 bytes from 10.77.1.1: icmp_seq=6 ttl=62 time=48.1 ms
+64 bytes from 10.77.1.1: icmp_seq=7 ttl=62 time=45.7 ms
+64 bytes from 10.77.1.1: icmp_seq=8 ttl=62 time=48.2 ms
+
+--- 10.77.1.1 ping statistics ---
+8 packets transmitted, 8 received, 0% packet loss, time 1434ms
+rtt min/avg/max/mdev = 45.665/48.082/49.924/1.304 ms

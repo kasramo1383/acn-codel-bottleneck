@@ -1,0 +1,77 @@
+{
+ "run_id": "r3-codel-tcp+quic-eae40d",
+ "qdisc": "codel",
+ "bulk": "tcp+quic",
+ "rep": 3,
+ "duration_s": 70.0,
+ "short": {
+  "count": 100,
+  "start": 10.0,
+  "interval": 0.5,
+  "size": 65536,
+  "timeout": 10.0
+ },
+ "started_utc": "2026-12-20T12:35:02Z",
+ "server_cpu_s": {
+  "tcp": 0.36,
+  "quic": 13.46
+ },
+ "counters_delta": {
+  "acn-server": {
+   "Ip.InReceives": 37096,
+   "Ip.InDelivers": 37096,
+   "Ip.OutRequests": 54027,
+   "Ip.OutTransmits": 54027,
+   "Tcp.PassiveOpens": 51,
+   "Tcp.InSegs": 16345,
+   "Tcp.OutSegs": 29707,
+   "Tcp.RetransSegs": 136,
+   "Udp.InDatagrams": 20751,
+   "Udp.OutDatagrams": 37365,
+   "TcpExt.TW": 51,
+   "TcpExt.TCPHPHits": 45,
+   "TcpExt.TCPPureAcks": 3624,
+   "TcpExt.TCPHPAcks": 12415,
+   "TcpExt.TCPSackRecovery": 117,
+   "TcpExt.TCPSACKReorder": 3,
+   "TcpExt.TCPLostRetransmit": 1,
+   "TcpExt.TCPFastRetrans": 136,
+   "TcpExt.TCPSackShifted": 857,
+   "TcpExt.TCPSackMerged": 1570,
+   "TcpExt.TCPSackShiftFallback": 208,
+   "TcpExt.TCPRcvCoalesce": 45,
+   "TcpExt.TCPOrigDataSent": 29509,
+   "TcpExt.TCPHystartDelayDetect": 36,
+   "TcpExt.TCPHystartDelayCwnd": 1191,
+   "TcpExt.TCPDelivered": 29509
+  },
+  "acn-client": {
+   "Ip.InReceives": 66860,
+   "Ip.InDelivers": 66860,
+   "Ip.OutRequests": 37096,
+   "Ip.OutTransmits": 37096,
+   "Tcp.ActiveOpens": 51,
+   "Tcp.InSegs": 29707,
+   "Tcp.OutSegs": 16345,
+   "Udp.InDatagrams": 37153,
+   "Udp.OutDatagrams": 20751,
+   "TcpExt.TW": 7,
+   "TcpExt.DelayedACKs": 25,
+   "TcpExt.TCPHPHits": 147,
+   "TcpExt.TCPPureAcks": 102,
+   "TcpExt.TCPHPAcks": 100,
+   "TcpExt.TCPRcvCoalesce": 3588,
+   "TcpExt.TCPOFOQueue": 2778,
+   "TcpExt.TCPOrigDataSent": 255,
+   "TcpExt.TCPDelivered": 306,
+   "TcpExt.TCPAckCompressed": 309
+  }
+ },
+ "client_rc": [
+  0,
+  0,
+  0
+ ],
+ "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 86297383 bytes 66860 pkt (dropped 348, overlimits 63300 requeues 0) \n backlog 0b 0p requeues 0\nqdisc codel 10: parent 1:10 limit 100p target 5ms interval 100ms \n Sent 86297383 bytes 66860 pkt (dropped 348, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  count 2 lastcount 1 ldelay 0us drop_next 0us\n  maxpacket 1514 ecn_mark 0 drop_overlimit 0\n",
+ "finished_utc": "2026-12-20T12:36:16Z"
+}

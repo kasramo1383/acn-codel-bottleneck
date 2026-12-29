@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="474" viewBox="-18 -18 546 237" role="img" aria-labelledby="fig-11-b-rate-title fig-11-b-rate-desc" stroke-linejoin="round"><title id="fig-11-b-rate-title">B’s useful download rate as A adds connections</title><desc id="fig-11-b-rate-desc">With A on either HTTP/3 or HTTP/1.1, the rate received by B falls at every increase of the connection count in every block.</desc><rect x="-18" y="-18" width="546" height="237" fill="white"/>
+<rect x="0" y="0" width="510" height="201" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">B’s useful download rate as A adds connections</text>
+<circle cx="5" cy="30.5" r="4" fill="#154FBB"/>
+<text x="16" y="34" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A uses HTTP/3</text>
+<circle cx="144" cy="30.5" r="4.2" fill="#654094"/>
+<circle cx="144" cy="30.5" r="2.268" fill="#FFFFFF"/>
+<text x="155" y="34" fill="#654094" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A uses HTTP/1.1</text>
+<text x="510" y="34" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.8" font-weight="600">B’s goodput (Mbit/s)</text>
+<polyline points="33,165 504,165" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="22" y="168" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="500">0</text>
+<polyline points="33,136.5 504,136.5" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="22" y="139.5" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="500">1</text>
+<polyline points="33,108 504,108" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="22" y="111" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="500">2</text>
+<polyline points="33,79.5 504,79.5" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="22" y="82.5" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="500">3</text>
+<polyline points="33,51 504,51" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="22" y="54" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="500">4</text>
+<text x="76" y="181" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.8" font-weight="700">1</text>
+<text x="202" y="181" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.8" font-weight="700">2</text>
+<text x="328" y="181" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.8" font-weight="700">4</text>
+<text x="454" y="181" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.8" font-weight="700">8</text>
+<polyline points="72.7,63.094 198.7,91.933 324.7,119.426 450.7,140.345" fill="none" stroke="#154FBB" stroke-width="1.9"/>
+<circle cx="72.7" cy="63.094" r="3.5" fill="#154FBB"/>
+<circle cx="198.7" cy="91.933" r="3.5" fill="#154FBB"/>
+<circle cx="324.7" cy="119.426" r="3.5" fill="#154FBB"/>
+<circle cx="450.7" cy="140.345" r="3.5" fill="#154FBB"/>
+<polyline points="79.3,60.405 205.3,91.858 331.3,118.007 457.3,138.403" fill="none" stroke="#654094" stroke-width="1.9" stroke-dasharray="5 3"/>
+<circle cx="79.3" cy="60.405" r="4.2" fill="#654094"/>
+<circle cx="79.3" cy="60.405" r="2.268" fill="#FFFFFF"/>
+<circle cx="205.3" cy="91.858" r="4.2" fill="#654094"/>
+<circle cx="205.3" cy="91.858" r="2.268" fill="#FFFFFF"/>
+<circle cx="331.3" cy="118.007" r="4.2" fill="#654094"/>
+<circle cx="331.3" cy="118.007" r="2.268" fill="#FFFFFF"/>
+<circle cx="457.3" cy="138.403" r="4.2" fill="#654094"/>
+<circle cx="457.3" cy="138.403" r="2.268" fill="#FFFFFF"/>
+<text x="268" y="197" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="500">Number of connections opened by A</text>
+</svg>

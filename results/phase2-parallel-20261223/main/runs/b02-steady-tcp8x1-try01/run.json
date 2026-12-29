@@ -1,0 +1,164 @@
+{
+  "slot": "b02-steady-tcp8x1",
+  "kind": "steady",
+  "layout": "tcp8x1",
+  "protocol": "tcp",
+  "connections": 8,
+  "streams": 1,
+  "block": 2,
+  "duration": 70,
+  "short": {
+    "count": 100,
+    "start": 10.0,
+    "interval": 0.5,
+    "size": 65536,
+    "timeout": 10.0,
+    "transports": "quic,tcp"
+  },
+  "started": "2026-12-23T12:20:07.381645+00:00",
+  "run_id": "b02-steady-tcp8x1-try01",
+  "profile": {
+    "qdisc": [
+      {
+        "kind": "htb",
+        "handle": "1:",
+        "root": true,
+        "refcnt": 5,
+        "options": {
+          "r2q": 10,
+          "default": "0x10",
+          "direct_packets_stat": 0,
+          "direct_qlen": 1000
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      },
+      {
+        "kind": "fq_codel",
+        "handle": "10:",
+        "parent": "1:10",
+        "options": {
+          "limit": 100,
+          "flows": 1024,
+          "quantum": 1514,
+          "target": 4999,
+          "interval": 99999,
+          "memory_limit": 33554432,
+          "drop_batch": 64
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0,
+        "maxpacket": 0,
+        "drop_overlimit": 0,
+        "new_flow_count": 0,
+        "ecn_mark": 0,
+        "new_flows_len": 0,
+        "old_flows_len": 0
+      }
+    ],
+    "classes": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n",
+    "delay": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc netem 8002: dev to-owned root refcnt 5 limit 10000 delay 20ms\nqdisc netem 8001: dev to-client root refcnt 5 limit 10000 delay 20ms\n",
+    "route": {
+      "dst": "10.77.1.1",
+      "gateway": "10.77.3.1",
+      "dev": "to-unowned",
+      "prefsrc": "10.77.3.2",
+      "flags": [],
+      "uid": 0,
+      "cache": []
+    },
+    "endpoints": {
+      "acn-server": [
+        "cubic",
+        "0",
+        "1"
+      ],
+      "acn-client": [
+        "cubic",
+        "0",
+        "1"
+      ]
+    }
+  },
+  "origin": 763.596028237,
+  "exits": {
+    "A": 0,
+    "B": 0,
+    "C": 0
+  },
+  "cpu_server_s": {
+    "tcp": 0.66,
+    "quic": 2.29
+  },
+  "servers_running": true,
+  "server_exits": [
+    0,
+    0
+  ],
+  "kernel": {
+    "acn-server": {
+      "Ip.InReceives": 43891,
+      "Ip.InDelivers": 43891,
+      "Ip.OutRequests": 46515,
+      "Ip.OutTransmits": 46515,
+      "Tcp.PassiveOpens": 59,
+      "Tcp.InSegs": 41275,
+      "Tcp.OutSegs": 61935,
+      "Tcp.RetransSegs": 2235,
+      "Udp.InDatagrams": 2616,
+      "Udp.OutDatagrams": 3264,
+      "TcpExt.TW": 51,
+      "TcpExt.TCPHPHits": 45,
+      "TcpExt.TCPPureAcks": 17794,
+      "TcpExt.TCPHPAcks": 23127,
+      "TcpExt.TCPSackRecovery": 1788,
+      "TcpExt.TCPLostRetransmit": 69,
+      "TcpExt.TCPFastRetrans": 2227,
+      "TcpExt.TCPSlowStartRetrans": 1,
+      "TcpExt.TCPTimeouts": 7,
+      "TcpExt.TCPSackRecoveryFail": 7,
+      "TcpExt.TCPSackShifted": 3257,
+      "TcpExt.TCPSackMerged": 6823,
+      "TcpExt.TCPSackShiftFallback": 2986,
+      "TcpExt.TCPRcvCoalesce": 49,
+      "TcpExt.TCPOrigDataSent": 61721,
+      "TcpExt.TCPHystartDelayDetect": 1,
+      "TcpExt.TCPHystartDelayCwnd": 28,
+      "TcpExt.TCPDelivered": 61721,
+      "TcpExt.TcpTimeoutRehash": 7
+    },
+    "acn-client": {
+      "Ip.InReceives": 64828,
+      "Ip.InDelivers": 64828,
+      "Ip.OutRequests": 43891,
+      "Ip.OutTransmits": 43891,
+      "Tcp.ActiveOpens": 59,
+      "Tcp.InSegs": 61935,
+      "Tcp.OutSegs": 41275,
+      "Udp.InDatagrams": 2893,
+      "Udp.OutDatagrams": 2616,
+      "TcpExt.TW": 40,
+      "TcpExt.DelayedACKs": 10,
+      "TcpExt.TCPHPHits": 114,
+      "TcpExt.TCPPureAcks": 110,
+      "TcpExt.TCPHPAcks": 118,
+      "TcpExt.TCPRcvCoalesce": 12214,
+      "TcpExt.TCPOFOQueue": 12137,
+      "TcpExt.TCPOrigDataSent": 295,
+      "TcpExt.TCPDelivered": 354,
+      "TcpExt.TCPAckCompressed": 19
+    }
+  },
+  "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 96689132 bytes 64828 pkt (dropped 2606, overlimits 64413 requeues 0) \n backlog 0b 0p requeues 0\nqdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \n Sent 96689132 bytes 64828 pkt (dropped 2606, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 1514 drop_overlimit 62 new_flow_count 7737 ecn_mark 0\n  new_flows_len 0 old_flows_len 1\n",
+  "finished": "2026-12-23T12:21:28.807016+00:00"
+}

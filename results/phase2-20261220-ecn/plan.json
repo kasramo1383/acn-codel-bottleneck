@@ -1,0 +1,118 @@
+{
+ "seed": 2029,
+ "ablation": true,
+ "runs": [
+  {
+   "run_id": "a1-fq_codel-base-e69ce0",
+   "rep": 1,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic",
+   "variant": ""
+  },
+  {
+   "run_id": "a1-codel-base-a9e896",
+   "rep": 1,
+   "qdisc": "codel",
+   "bulk": "tcp+quic",
+   "variant": ""
+  },
+  {
+   "run_id": "a1-codel-ecn-181ec6",
+   "rep": 1,
+   "qdisc": "codel",
+   "bulk": "tcp+quic",
+   "variant": "ecn"
+  },
+  {
+   "run_id": "a1-fq_codel-ecn-d4cbb5",
+   "rep": 1,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic",
+   "variant": "ecn"
+  },
+  {
+   "run_id": "a2-codel-base-f223e5",
+   "rep": 2,
+   "qdisc": "codel",
+   "bulk": "tcp+quic",
+   "variant": ""
+  },
+  {
+   "run_id": "a2-fq_codel-ecn-380db7",
+   "rep": 2,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic",
+   "variant": "ecn"
+  },
+  {
+   "run_id": "a2-fq_codel-base-9af5cf",
+   "rep": 2,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic",
+   "variant": ""
+  },
+  {
+   "run_id": "a2-codel-ecn-a75be2",
+   "rep": 2,
+   "qdisc": "codel",
+   "bulk": "tcp+quic",
+   "variant": "ecn"
+  },
+  {
+   "run_id": "a3-codel-base-6e0080",
+   "rep": 3,
+   "qdisc": "codel",
+   "bulk": "tcp+quic",
+   "variant": ""
+  },
+  {
+   "run_id": "a3-fq_codel-base-e49b26",
+   "rep": 3,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic",
+   "variant": ""
+  },
+  {
+   "run_id": "a3-fq_codel-ecn-09f181",
+   "rep": 3,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic",
+   "variant": "ecn"
+  },
+  {
+   "run_id": "a3-codel-ecn-ebc20a",
+   "rep": 3,
+   "qdisc": "codel",
+   "bulk": "tcp+quic",
+   "variant": "ecn"
+  },
+  {
+   "run_id": "a4-codel-base-8557fa",
+   "rep": 4,
+   "qdisc": "codel",
+   "bulk": "tcp+quic",
+   "variant": ""
+  },
+  {
+   "run_id": "a4-fq_codel-base-a5a32d",
+   "rep": 4,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic",
+   "variant": ""
+  },
+  {
+   "run_id": "a4-codel-ecn-a7da3b",
+   "rep": 4,
+   "qdisc": "codel",
+   "bulk": "tcp+quic",
+   "variant": "ecn"
+  },
+  {
+   "run_id": "a4-fq_codel-ecn-ccbd03",
+   "rep": 4,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic",
+   "variant": "ecn"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="512" viewBox="-18 -18 546 256" role="img" aria-labelledby="fig-01-finish-times-title fig-01-finish-times-desc" stroke-linejoin="round"><title id="fig-01-finish-times-title">Time to receive the last byte in the two-file race</title><desc id="fig-01-finish-times-desc">For A, completion falls from 32.50 to 30.99 seconds. B takes 3.62 seconds with A on one connection and 16.30 with A on eight. Five matched blocks.</desc><rect x="-18" y="-18" width="546" height="256" fill="white"/>
+<rect x="0" y="0" width="510" height="220" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">Time to receive the last byte in the two-file race</text>
+<text x="510" y="13" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.2" font-weight="600">SECONDS   /   LOWER IS BETTER</text>
+<polyline points="113,37 113,195" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<text x="113" y="211" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">0</text>
+<polyline points="165.25,37 165.25,195" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<text x="165.25" y="211" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">5</text>
+<polyline points="217.5,37 217.5,195" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<text x="217.5" y="211" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">10</text>
+<polyline points="269.75,37 269.75,195" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<text x="269.75" y="211" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">15</text>
+<polyline points="322,37 322,195" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<text x="322" y="211" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">20</text>
+<polyline points="374.25,37 374.25,195" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<text x="374.25" y="211" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">25</text>
+<polyline points="426.5,37 426.5,195" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<text x="426.5" y="211" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">30</text>
+<polyline points="478.75,37 478.75,195" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<text x="478.75" y="211" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">35</text>
+<rect x="0" y="33" width="114" height="13" fill="#FFFFFF"/>
+<text x="0" y="43" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11" font-weight="700">B   /   2 MiB over TCP</text>
+<text x="0" y="64" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="500">A uses 1 connection</text>
+<rect x="113" y="52" width="37.841" height="16" fill="#DD8557"/>
+<rect x="152.841" y="52" width="39.56" height="16" fill="#FFFFFF"/>
+<text x="156.841" y="64" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11" font-weight="700">3.62 s</text>
+<text x="0" y="88" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="500">A uses 8 connections</text>
+<rect x="113" y="76" width="170.324" height="16" fill="#A94018"/>
+<rect x="285.324" y="76" width="46.666" height="16" fill="#FFFFFF"/>
+<text x="289.324" y="88" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11" font-weight="700">16.30 s</text>
+<rect x="0" y="119" width="129.422" height="13" fill="#FFFFFF"/>
+<text x="0" y="129" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11" font-weight="700">A   /   32 MiB over QUIC</text>
+<text x="0" y="150" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="500">A uses 1 connection</text>
+<rect x="113" y="138" width="339.588" height="16" fill="#6792D6"/>
+<rect x="454.588" y="138" width="46.666" height="16" fill="#FFFFFF"/>
+<text x="458.588" y="150" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11" font-weight="700">32.50 s</text>
+<text x="0" y="174" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="500">A uses 8 connections</text>
+<rect x="113" y="162" width="323.851" height="16" fill="#154FBB"/>
+<rect x="438.851" y="162" width="46.666" height="16" fill="#FFFFFF"/>
+<text x="442.851" y="174" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11" font-weight="700">30.99 s</text>
+</svg>

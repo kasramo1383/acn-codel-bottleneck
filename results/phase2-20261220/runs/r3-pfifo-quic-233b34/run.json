@@ -1,0 +1,74 @@
+{
+ "run_id": "r3-pfifo-quic-233b34",
+ "qdisc": "pfifo",
+ "bulk": "quic",
+ "rep": 3,
+ "duration_s": 70.0,
+ "short": {
+  "count": 100,
+  "start": 10.0,
+  "interval": 0.5,
+  "size": 65536,
+  "timeout": 10.0
+ },
+ "started_utc": "2026-12-20T12:28:55Z",
+ "server_cpu_s": {
+  "tcp": 0.23,
+  "quic": 16.26
+ },
+ "counters_delta": {
+  "acn-server": {
+   "Ip.InReceives": 33770,
+   "Ip.InDelivers": 33770,
+   "Ip.OutRequests": 69767,
+   "Ip.OutTransmits": 69767,
+   "Tcp.PassiveOpens": 50,
+   "Tcp.InSegs": 1842,
+   "Tcp.OutSegs": 2745,
+   "Tcp.RetransSegs": 28,
+   "Udp.InDatagrams": 31928,
+   "Udp.OutDatagrams": 68132,
+   "TcpExt.TW": 50,
+   "TcpExt.TCPHPHits": 45,
+   "TcpExt.TCPPureAcks": 897,
+   "TcpExt.TCPHPAcks": 645,
+   "TcpExt.TCPSackRecovery": 7,
+   "TcpExt.TCPFastRetrans": 28,
+   "TcpExt.TCPSackShifted": 8,
+   "TcpExt.TCPSackMerged": 12,
+   "TcpExt.TCPSackShiftFallback": 24,
+   "TcpExt.TCPRcvCoalesce": 45,
+   "TcpExt.TCPOrigDataSent": 2550,
+   "TcpExt.TCPHystartDelayDetect": 48,
+   "TcpExt.TCPHystartDelayCwnd": 1840,
+   "TcpExt.TCPDelivered": 2550
+  },
+  "acn-client": {
+   "Ip.InReceives": 70801,
+   "Ip.InDelivers": 70801,
+   "Ip.OutRequests": 33770,
+   "Ip.OutTransmits": 33770,
+   "Tcp.ActiveOpens": 50,
+   "Tcp.InSegs": 2745,
+   "Tcp.OutSegs": 1842,
+   "Udp.InDatagrams": 68056,
+   "Udp.OutDatagrams": 31928,
+   "TcpExt.TW": 2,
+   "TcpExt.DelayedACKs": 16,
+   "TcpExt.TCPHPHits": 75,
+   "TcpExt.TCPPureAcks": 100,
+   "TcpExt.TCPHPAcks": 100,
+   "TcpExt.TCPRcvCoalesce": 117,
+   "TcpExt.TCPOFOQueue": 44,
+   "TcpExt.TCPOrigDataSent": 250,
+   "TcpExt.TCPDelivered": 300,
+   "TcpExt.TCPAckCompressed": 1
+  }
+ },
+ "client_rc": [
+  0,
+  0
+ ],
+ "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 87607421 bytes 70801 pkt (dropped 104, overlimits 68154 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 100p\n Sent 87607421 bytes 70801 pkt (dropped 104, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+ "finished_utc": "2026-12-20T12:30:09Z"
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="376" viewBox="-18 -18 546 188" role="img" aria-labelledby="fig-02-testbed-title fig-02-testbed-desc" stroke-linejoin="round"><title id="fig-02-testbed-title">The path from the server to the three clients</title><desc id="fig-02-testbed-desc">A server sends TCP and QUIC through a 10 Mbit/s router and a delay router. Three logical clients run at the receiving end.</desc><rect x="-18" y="-18" width="546" height="188" fill="white"/>
+<rect x="0" y="0" width="510" height="152" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">The path from the server to the three clients</text>
+<rect x="0" y="36" width="96" height="68" fill="#EFF5F8"/>
+<rect x="0" y="36" width="96" height="2" fill="#102F40"/>
+<text x="48" y="56" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11.3" font-weight="700">Server</text>
+<text x="48" y="73" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">HTTP/1.1 + H3</text>
+<text x="48" y="91" fill="#465F6D" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="9.4" font-weight="500">acn-server</text>
+<rect x="130" y="36" width="106" height="68" fill="#E9F1FF"/>
+<rect x="130" y="36" width="106" height="2" fill="#154FBB"/>
+<text x="183" y="56" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11.3" font-weight="700">Bottleneck</text>
+<text x="183" y="73" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">10 Mbit/s</text>
+<text x="183" y="91" fill="#465F6D" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="9.4" font-weight="500">acn-owned</text>
+<polyline points="100,70 121.2,70" fill="none" stroke="#465F6D" stroke-width="1.3"/>
+<polyline points="126,70 120,67 120,73 126,70" fill="#465F6D" stroke="#465F6D" stroke-width="0"/>
+<rect x="263" y="36" width="108" height="68" fill="#EFF5F8"/>
+<rect x="263" y="36" width="108" height="2" fill="#102F40"/>
+<text x="317" y="56" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11.3" font-weight="700">Delay router</text>
+<text x="317" y="73" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">20 ms each way</text>
+<text x="317" y="91" fill="#465F6D" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="9.4" font-weight="500">acn-unowned</text>
+<polyline points="240,70 254.2,70" fill="none" stroke="#465F6D" stroke-width="1.3"/>
+<polyline points="259,70 253,67 253,73 259,70" fill="#465F6D" stroke="#465F6D" stroke-width="0"/>
+<rect x="406" y="36" width="104" height="68" fill="#E4F5F0"/>
+<rect x="406" y="36" width="104" height="2" fill="#006F60"/>
+<text x="458" y="56" fill="#006F60" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11.3" font-weight="700">Client host</text>
+<text x="458" y="73" fill="#102F40" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">One IP address</text>
+<text x="458" y="91" fill="#465F6D" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="9.4" font-weight="500">acn-client</text>
+<polyline points="375,70 397.2,70" fill="none" stroke="#465F6D" stroke-width="1.3"/>
+<polyline points="402,70 396,67 396,73 402,70" fill="#465F6D" stroke="#465F6D" stroke-width="0"/>
+<polyline points="48,105 48,127" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<polyline points="458,105 458,127" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<polyline points="458,126 52.8,126" fill="none" stroke="#465F6D" stroke-width="1"/>
+<polyline points="48,126 54,129 54,123 48,126" fill="#465F6D" stroke="#465F6D" stroke-width="0"/>
+<rect x="97" y="116" width="320" height="19" fill="#FFFFFF"/>
+<text x="257" y="129" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="500">Requests and acknowledgments travel back to the server</text>
+</svg>

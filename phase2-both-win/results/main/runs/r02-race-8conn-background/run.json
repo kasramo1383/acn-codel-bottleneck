@@ -1,0 +1,69 @@
+{
+ "id": "r02-race-8conn-background",
+ "round": 2,
+ "kind": "race",
+ "connections": 8,
+ "rule": "background",
+ "started": "2026-12-24T09:31:39.496553+00:00",
+ "classes": "class htb 1:10 parent 1:1 leaf 10: prio 0 rate 9500Kbit ceil 10Mbit burst 1600b cburst 1600b \nclass htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \nclass htb 1:20 parent 1:1 leaf 20: prio 1 rate 500Kbit ceil 10Mbit burst 1600b cburst 1600b \n",
+ "qdisc": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\nqdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \nqdisc fq_codel 20: parent 1:20 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \n",
+ "filters": "filter parent 1: protocol ip pref 1 u32 chain 0 \nfilter parent 1: protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 \nfilter parent 1: protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 *flowid 1:20 not_in_hw \n  match 00040000/00fc0000 at 0\n",
+ "origin": 208.815600754,
+ "classes_at_1s": "class htb 1:10 parent 1:1 leaf 10: prio 0 rate 9500Kbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 1326557 bytes 880 pkt (dropped 0, overlimits 258 requeues 0) \n backlog 7570b 5p requeues 0\n lended: 880 borrowed: 0 giants: 0\n tokens: -19902 ctokens: 1075\n\nclass htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 1496305 bytes 1044 pkt (dropped 0, overlimits 71 requeues 0) \n backlog 0b 0p requeues 0\n lended: 79 borrowed: 0 giants: 0\n tokens: -59187 ctokens: -59187\n\nclass htb 1:20 parent 1:1 leaf 20: prio 1 rate 500Kbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 169748 bytes 164 pkt (dropped 0, overlimits 50 requeues 0) \n backlog 23458b 22p requeues 0\n lended: 85 borrowed: 79 giants: 0\n tokens: -224703 ctokens: 8750\n\nclass fq_codel 10:320 parent 10: \n (dropped 0, overlimits 0 requeues 0) \n backlog 7570b 5p requeues 0\n  deficit -293 count 3 lastcount 1 ldelay 7.08ms\nclass fq_codel 20:2d parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 3767b 4p requeues 0\n  deficit 658 count 24 lastcount 1 ldelay 210ms dropping drop_next -65.4ms\nclass fq_codel 20:8c parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 1439 count 16 lastcount 1 ldelay 6.71ms\nclass fq_codel 20:db parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 6800b 7p requeues 0\n  deficit 429 count 25 lastcount 1 ldelay 225ms dropping drop_next -93.9ms\nclass fq_codel 20:16f parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 3028b 2p requeues 0\n  deficit 1514 count 25 lastcount 1 ldelay 17.9ms\nclass fq_codel 20:198 parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 7684b 6p requeues 0\n  deficit 1439 count 26 lastcount 1 ldelay 7.05ms\nclass fq_codel 20:252 parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 1523b 2p requeues 0\n  deficit -812 count 12 lastcount 9 ldelay 68ms dropping drop_next -49.6ms\nclass fq_codel 20:2a1 parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 656b 1p requeues 0\n  deficit 614 count 10 lastcount 1 ldelay 14.1ms\n",
+ "exits": {
+  "A": 0,
+  "B": 0
+ },
+ "servers_running": true,
+ "server_exits": [
+  0,
+  0
+ ],
+ "kernel": {
+  "acn-server": {
+   "Ip.InReceives": 26436,
+   "Ip.InDelivers": 26436,
+   "Ip.OutRequests": 38426,
+   "Ip.OutTransmits": 38426,
+   "Tcp.PassiveOpens": 1,
+   "Tcp.InSegs": 950,
+   "Tcp.OutSegs": 1459,
+   "Tcp.RetransSegs": 4,
+   "Udp.InDatagrams": 25486,
+   "Udp.OutDatagrams": 37502,
+   "TcpExt.TW": 1,
+   "TcpExt.TCPPureAcks": 332,
+   "TcpExt.TCPHPAcks": 612,
+   "TcpExt.TCPSackRecovery": 3,
+   "TcpExt.TCPFastRetrans": 4,
+   "TcpExt.TCPSackShifted": 23,
+   "TcpExt.TCPSackMerged": 140,
+   "TcpExt.TCPSackShiftFallback": 5,
+   "TcpExt.TCPOrigDataSent": 1456,
+   "TcpExt.TCPHystartTrainDetect": 1,
+   "TcpExt.TCPHystartTrainCwnd": 58,
+   "TcpExt.TCPDelivered": 1456
+  },
+  "acn-client": {
+   "Ip.InReceives": 37727,
+   "Ip.InDelivers": 37727,
+   "Ip.OutRequests": 26436,
+   "Ip.OutTransmits": 26436,
+   "Tcp.ActiveOpens": 1,
+   "Tcp.InSegs": 1459,
+   "Tcp.OutSegs": 950,
+   "Udp.InDatagrams": 36268,
+   "Udp.OutDatagrams": 25486,
+   "TcpExt.DelayedACKs": 1,
+   "TcpExt.TCPHPHits": 3,
+   "TcpExt.TCPPureAcks": 2,
+   "TcpExt.TCPHPAcks": 3,
+   "TcpExt.TCPRcvCoalesce": 252,
+   "TcpExt.TCPOFOQueue": 167,
+   "TcpExt.TCPOrigDataSent": 5,
+   "TcpExt.TCPDelivered": 6
+  }
+ },
+ "classes_final": "class htb 1:10 parent 1:1 leaf 10: prio 0 rate 9500Kbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 2197763 bytes 1459 pkt (dropped 0, overlimits 574 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1459 borrowed: 0 giants: 0\n tokens: 20184 ctokens: 19175\n\nclass htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 38573962 bytes 37727 pkt (dropped 0, overlimits 33500 requeues 0) \n backlog 0b 0p requeues 0\n lended: 34208 borrowed: 0 giants: 0\n tokens: 19050 ctokens: 19050\n\nclass htb 1:20 parent 1:1 leaf 20: prio 1 rate 500Kbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 36376199 bytes 36268 pkt (dropped 0, overlimits 35287 requeues 0) \n backlog 0b 0p requeues 0\n lended: 2060 borrowed: 34208 giants: 0\n tokens: 21718 ctokens: 19050\n\nclass fq_codel 10:320 parent 10: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 565 count 2 lastcount 2 ldelay 0us\nclass fq_codel 20:16f parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 1195 count 1 lastcount 1 ldelay 1us\n",
+ "finished": "2026-12-24T09:32:14.896331+00:00"
+}

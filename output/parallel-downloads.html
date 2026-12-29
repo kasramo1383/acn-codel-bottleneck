@@ -1,0 +1,112 @@
+<div id="acn-bandwidth-race" class="tabular-nums">
+  <h3>Two downloads on a 10 Mbit/s link</h3>
+  <div class="text-small text-muted">Ideal model · simultaneous starts · full utilization · no overhead</div>
+  <div class="viz-controls">
+    <label class="form-label">A · 32 MiB over HTTP/3
+      <select class="form-select" id="acn-layout">
+        <option value="1">1 connection × 8 streams</option>
+        <option value="2">2 connections × 4 streams</option>
+        <option value="4">4 connections × 2 streams</option>
+        <option value="8" selected>8 connections × 1 stream</option>
+      </select>
+    </label>
+    <label class="form-label">B · one TCP connection
+      <select class="form-select" id="acn-size">
+        <option value="2">2 MiB</option>
+        <option value="8">8 MiB</option>
+        <option value="32">32 MiB</option>
+      </select>
+    </label>
+  </div>
+  <div class="viz-controls">
+    <label class="form-check form-switch">
+      <input id="acn-host" class="form-check-input" type="checkbox">
+      <span class="form-check-label">Give each client an equal share</span>
+    </label>
+  </div>
+  <svg width="100%" height="192" role="img" aria-label="Bandwidth over time" style="display:block"></svg>
+  <div aria-live="polite">
+    <div class="text-small text-muted">Completion times vs one connection each</div>
+    <div class="viz-row">
+      <strong id="acn-a-time"></strong>
+      <strong id="acn-b-time"></strong>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("acn-bandwidth-race")
+  const get = id => root.querySelector("#acn-" + id)
+  const svg = root.querySelector("svg")
+  const layout = get("layout"), size = get("size"), host = get("host")
+  const unit = 8 * 2 ** 20 / 1e7
+  const fmt = t => t.toFixed(2) + " s"
+  const colors = ["var(--viz-series-1)", "var(--viz-series-2)"]
+  function draw() {
+    const n = host.checked ? 1 : Number(layout.value)
+    const b = Number(size.value)
+    const end = (32 + b) * unit
+    const ta = Math.min(end, 32 * unit * (1 + 1/n))
+    const tb = Math.min(end, b * unit * (n + 1))
+    const w = Math.max(1, Math.floor(svg.getBoundingClientRect().width || root.clientWidth || 320))
+    const x = w * Math.min(ta, tb) / end
+    const at = n / (n + 1)
+    const y = 41, h = 104, split = y + h * at
+    const fg = "var(--foreground)"
+    const tie = Math.abs(ta - tb) < 1e-8
+    svg.setAttribute("viewBox", "0 0 " + w + " 192")
+    svg.replaceChildren()
+    function add(tag, props, value) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag)
+      for (const [k,v] of Object.entries(props)) el.setAttribute(k, v)
+      if (value !== undefined) el.textContent = value
+      svg.appendChild(el)
+    }
+    function label(dx,dy,text,anchor="start",font=13) {
+      add("text",{x:dx,y:dy,fill:fg,"font-size":font,"font-weight":500,"text-anchor":anchor},text)
+    }
+    const aFirst = ta < tb
+    const shareA = (100*at).toFixed(1) + "%"
+    const shareB = (100*(1-at)).toFixed(1) + "%"
+    label(0,14,(host.checked?"Per-client":"Per-flow")+" sharing while both are active","start",12)
+    add("circle",{cx:5,cy:29,r:5,fill:colors[0]})
+    label(16,33,"A · "+shareA)
+    add("circle",{cx:117,cy:29,r:5,fill:colors[1]})
+    label(128,33,"B · "+shareB)
+    add("rect",{x:0,y,width:x,height:split-y,fill:colors[0]})
+    add("rect",{x:0,y:split,width:x,height:y+h-split,fill:colors[1]})
+    if (!tie) {
+      add("rect",{x,y,width:w-x,height:h,fill:colors[aFirst?1:0]})
+      add("path",{d:"M"+x+" "+y+"v"+h,stroke:"var(--background)","stroke-width":1,"stroke-dasharray":"3 3"})
+      add("path",{d:"M"+x+" "+(y+h)+"v"+(x>w-86 ? 5 : 20),stroke:fg})
+      const edge = Math.min(w-48,Math.max(48,x))
+      label(edge,181,(aFirst?"A":"B")+" · "+fmt(Math.min(ta,tb)),"middle",12)
+    }
+    label(0,160,"0 s","start",12)
+    label(w,160,(tie?"A + B":aFirst?"B":"A")+" · "+fmt(end),"end",12)
+    const timeLabel = (who,t,base) => who+" · "+fmt(t)+" ("+(Math.abs(t-base)<1e-8?"no change":(t>base?"+":"−")+fmt(Math.abs(t-base)))+")"
+    get("a-time").textContent = timeLabel("A",ta,Math.min(end,64*unit))
+    get("b-time").textContent = timeLabel("B",tb,Math.min(end,2*b*unit))
+    svg.setAttribute("aria-label","A receives "+shareA+" and B receives "+shareB+" until one finishes. A finishes at "+fmt(ta)+", B at "+fmt(tb)+".")
+  }
+  function restore(state) {
+    const v = state?.modelContent
+    layout.value = [1,2,4,8].includes(v?.connections) ? String(v.connections) : "8"
+    size.value = [2,8,32].includes(v?.neighborMiB) ? String(v.neighborMiB) : "2"
+    host.checked = v?.perClient === true
+    draw()
+  }
+  function change() {
+    draw()
+    const modelContent = {connections:Number(layout.value),neighborMiB:Number(size.value),perClient:host.checked}
+    window.openai?.setWidgetState?.({modelContent,privateContent:null}).catch(()=>{})
+  }
+  for (const field of [layout,size,host]) field.addEventListener("change", change)
+  window.addEventListener("openai:set_globals",e => {
+    const globals = e.detail?.globals
+    if (globals && "widgetState" in globals) restore(globals.widgetState)
+  })
+  restore(window.openai?.widgetState)
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(draw).observe(root)
+})()
+</script>

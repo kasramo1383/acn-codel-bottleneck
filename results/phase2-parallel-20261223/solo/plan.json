@@ -1,0 +1,141 @@
+{
+  "mode": "solo",
+  "seed": 23122026,
+  "files": {
+    "phase2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phase2/analyze.py": "33dd70d8019178608204f84748160de4edc5f6b41496732a18fb3601c614e080",
+    "phase2/campaign.py": "6051afcfddce355594b924dbf0e7394eb2d5bd2a1c2f64c6654b82ca84592e74",
+    "phase2/client.py": "7e6ba03c690a8a807130f5eb4de94f9bc9d61d1b4835088b461997705636dd1e",
+    "phase2/common.py": "21a7f563178a7045939b24515fb8bb95e4914a67cbce09623af8ee085780d61d",
+    "phase2/plots.py": "d396ab161ec92ec48d3d6c01ef9e198d360cc7fe3391a7b8f86040be61392207",
+    "phase2/server.py": "6b78d75a77103819fcaebf226935a03a166507e1c765c0b17fd01d0cc196eb2c",
+    "phase2/parallel/__init__.py": "3c3b87aa48ec37dc108fa5d3d0f582c5328ea5d66afef0e328a988d30896f4fc",
+    "phase2/parallel/campaign.py": "7d9183fd646e27f3ebb3d36b755940adcb1a820f5b58811c0efcaad5b5b89113",
+    "phase2/parallel/client.py": "f85074522bbcf3eea7bd383d284017f7f62a0b43d3b462caa1fe0706fe24caae",
+    "phase2/parallel/server.py": "51875d253eda45218fda07b115450ccf1e600b9156eb4a2db5a2e546d2b38e19",
+    "scripts/phase2-net.sh": "fb73a82af3eeeca29a106990373be8a9520879d01cf4fafc9e5b5fc2f1e434cd",
+    "scripts/topology.sh": "96d27fd3b97e73c8e9325dc5f60c8cb4d2ae7e43a2846927aca323dfeeed7e25"
+  },
+  "kernel": "6.8.0-155-generic",
+  "python": "3.12.3",
+  "packages": {
+    "aioquic": "1.10.0",
+    "cryptography": "51.0.1",
+    "pylsqpack": "1.2.0"
+  },
+  "bytes_per_part": 4194304,
+  "parts": 8,
+  "neighbor_bytes": 2097152,
+  "runs": [
+    {
+      "slot": "b01-solo-quic8x1",
+      "kind": "solo",
+      "layout": "quic8x1",
+      "protocol": "quic",
+      "connections": 8,
+      "streams": 1,
+      "block": 1,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b01-solo-quic1x8",
+      "kind": "solo",
+      "layout": "quic1x8",
+      "protocol": "quic",
+      "connections": 1,
+      "streams": 8,
+      "block": 1,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b02-solo-quic8x1",
+      "kind": "solo",
+      "layout": "quic8x1",
+      "protocol": "quic",
+      "connections": 8,
+      "streams": 1,
+      "block": 2,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b02-solo-quic1x8",
+      "kind": "solo",
+      "layout": "quic1x8",
+      "protocol": "quic",
+      "connections": 1,
+      "streams": 8,
+      "block": 2,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b03-solo-quic8x1",
+      "kind": "solo",
+      "layout": "quic8x1",
+      "protocol": "quic",
+      "connections": 8,
+      "streams": 1,
+      "block": 3,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b03-solo-quic1x8",
+      "kind": "solo",
+      "layout": "quic1x8",
+      "protocol": "quic",
+      "connections": 1,
+      "streams": 8,
+      "block": 3,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b04-solo-quic1x8",
+      "kind": "solo",
+      "layout": "quic1x8",
+      "protocol": "quic",
+      "connections": 1,
+      "streams": 8,
+      "block": 4,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b04-solo-quic8x1",
+      "kind": "solo",
+      "layout": "quic8x1",
+      "protocol": "quic",
+      "connections": 8,
+      "streams": 1,
+      "block": 4,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b05-solo-quic1x8",
+      "kind": "solo",
+      "layout": "quic1x8",
+      "protocol": "quic",
+      "connections": 1,
+      "streams": 8,
+      "block": 5,
+      "duration": 70,
+      "short": null
+    },
+    {
+      "slot": "b05-solo-quic8x1",
+      "kind": "solo",
+      "layout": "quic8x1",
+      "protocol": "quic",
+      "connections": 8,
+      "streams": 1,
+      "block": 5,
+      "duration": 70,
+      "short": null
+    }
+  ]
+}

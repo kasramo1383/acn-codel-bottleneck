@@ -1,0 +1,4 @@
+block,kind,layout,baseline,treatment,A_mbps_delta,B_mbps_delta,total_mbps_delta,A_share_pct_delta,user_jain_delta,connection_jain_delta,tx_mbps_delta,utilization_pct_delta,leaf_drops_delta,drain_ms_delta,drops_per_s_delta
+1,steady,quic8x1,pfifo,codel,-0.145212,0.131072,-0.01414,-1.432076,0.016552,-0.000798,-0.005032,-0.050321,129,-54.7592,22.406399
+1,steady,quic8x1,pfifo,fq_codel,-0.315009,0.32768,0.012671,-3.531771,0.041464,0.020772,0.002761,0.027608,9,-55.4852,1.57051
+1,steady,quic8x1,codel,fq_codel,-0.169797,0.196608,0.026811,-2.099694,0.024912,0.02157,0.007793,0.077929,-120,-0.726,-20.835889

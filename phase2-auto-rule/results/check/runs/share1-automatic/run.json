@@ -1,0 +1,70 @@
+{
+ "id": "share1-automatic",
+ "kind": "share",
+ "round": 1,
+ "rule": "automatic",
+ "started": "2026-12-24T09:45:21.749957+00:00",
+ "arrival": 10,
+ "qdisc": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\nqdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \nqdisc fq_codel 20: parent 1:20 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \n",
+ "origin": 61.953710039,
+ "usage_1s_after_B": "table ip usage {\n\tset person {\n\t\ttype ipv4_addr\n\t\tsize 65535\n\t\tflags dynamic,timeout\n\t\ttimeout 5s\n\t\telements = { 10.77.3.2 quota over 4 mbytes used 4 mbytes timeout 5s expires 4s999ms, 10.77.4.2 quota over 4 mbytes used 1092214 bytes timeout 5s expires 4s999ms }\n\t}\n}\n",
+ "classes_1s_after_B": "class htb 1:10 parent 1:1 leaf 10: prio 0 rate 9500Kbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 5059255 bytes 4555 pkt (dropped 2, overlimits 4004 requeues 0) \n backlog 4542b 3p requeues 0\n lended: 4358 borrowed: 197 giants: 0\n tokens: -19262 ctokens: 1075\n\nclass htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 13738572 bytes 13544 pkt (dropped 0, overlimits 8526 requeues 0) \n backlog 0b 0p requeues 0\n lended: 8629 borrowed: 0 giants: 0\n tokens: -26558 ctokens: -26558\n\nclass htb 1:20 parent 1:1 leaf 20: prio 1 rate 500Kbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 8679317 bytes 8989 pkt (dropped 0, overlimits 4262 requeues 0) \n backlog 28583b 42p requeues 0\n lended: 557 borrowed: 8432 giants: 0\n tokens: -48701 ctokens: 17550\n\nclass fq_codel 10:234 parent 10: \n (dropped 0, overlimits 0 requeues 0) \n backlog 4542b 3p requeues 0\n  deficit -270 count 3 lastcount 1 ldelay 4.15ms\nclass fq_codel 20:2b1 parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 28583b 42p requeues 0\n  deficit 445 count 106 lastcount 20 ldelay 307ms dropping drop_next 998us\n",
+ "usage_12s_after_B": "table ip usage {\n\tset person {\n\t\ttype ipv4_addr\n\t\tsize 65535\n\t\tflags dynamic,timeout\n\t\ttimeout 5s\n\t\telements = { 10.77.3.2 quota over 4 mbytes used 4 mbytes timeout 5s expires 4s999ms, 10.77.4.2 quota over 4 mbytes used 4 mbytes timeout 5s expires 4s996ms }\n\t}\n}\n",
+ "exits": {
+  "A": 0,
+  "B": 0
+ },
+ "servers_running": true,
+ "server_exits": [
+  0,
+  0
+ ],
+ "kernel": {
+  "acn-server": {
+   "Ip.InReceives": 28168,
+   "Ip.InDelivers": 28168,
+   "Ip.OutRequests": 35123,
+   "Ip.OutTransmits": 35123,
+   "Tcp.PassiveOpens": 1,
+   "Tcp.InSegs": 5945,
+   "Tcp.OutSegs": 9920,
+   "Tcp.RetransSegs": 33,
+   "Udp.InDatagrams": 22223,
+   "Udp.OutDatagrams": 29126,
+   "TcpExt.TCPPureAcks": 1109,
+   "TcpExt.TCPHPAcks": 4830,
+   "TcpExt.TCPSackRecovery": 32,
+   "TcpExt.TCPFastRetrans": 33,
+   "TcpExt.TCPSackShifted": 276,
+   "TcpExt.TCPSackMerged": 552,
+   "TcpExt.TCPSackShiftFallback": 52,
+   "TcpExt.TCPOrigDataSent": 9918,
+   "TcpExt.TCPHystartTrainDetect": 1,
+   "TcpExt.TCPHystartTrainCwnd": 58,
+   "TcpExt.TCPDelivered": 9918
+  },
+  "acn-client": {
+   "Ip.InReceives": 37127,
+   "Ip.InDelivers": 37127,
+   "Ip.OutRequests": 28168,
+   "Ip.OutTransmits": 28168,
+   "Tcp.ActiveOpens": 1,
+   "Tcp.InSegs": 9920,
+   "Tcp.OutSegs": 5945,
+   "Udp.InDatagrams": 27207,
+   "Udp.OutDatagrams": 22223,
+   "TcpExt.TW": 1,
+   "TcpExt.DelayedACKs": 1,
+   "TcpExt.TCPHPHits": 3,
+   "TcpExt.TCPPureAcks": 1,
+   "TcpExt.TCPHPAcks": 2,
+   "TcpExt.TCPRcvCoalesce": 1011,
+   "TcpExt.TCPOFOQueue": 863,
+   "TcpExt.TCPOrigDataSent": 5,
+   "TcpExt.TCPDelivered": 6,
+   "TcpExt.TCPAckCompressed": 5
+  }
+ },
+ "classes_final": "class htb 1:10 parent 1:1 leaf 10: prio 0 rate 9500Kbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 8190207 bytes 6623 pkt (dropped 3, overlimits 4816 requeues 0) \n backlog 0b 0p requeues 0\n lended: 6425 borrowed: 198 giants: 0\n tokens: -17961 ctokens: -4232\n\nclass htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 40794000 bytes 37127 pkt (dropped 0, overlimits 28325 requeues 0) \n backlog 0b 0p requeues 0\n lended: 28902 borrowed: 0 giants: 0\n tokens: 16975 ctokens: 16975\n\nclass htb 1:20 parent 1:1 leaf 20: prio 1 rate 500Kbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 32603793 bytes 30504 pkt (dropped 0, overlimits 23665 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1800 borrowed: 28704 giants: 0\n tokens: -236715 ctokens: 16975\n\nclass fq_codel 10:234 parent 10: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit -270 count 1 lastcount 1 ldelay 870us\nclass fq_codel 20:2b1 parent 20: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 423 count 58 lastcount 39 ldelay 3us\n",
+ "finished": "2026-12-24T09:45:58.656468+00:00"
+}

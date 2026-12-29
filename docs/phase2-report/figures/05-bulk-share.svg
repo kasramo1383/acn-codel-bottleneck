@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="472" viewBox="-18 -18 546 236" role="img" aria-labelledby="fig-05-bulk-share-title fig-05-bulk-share-desc" stroke-linejoin="round"><title id="fig-05-bulk-share-title">Share of the two continuous downloads</title><desc id="fig-05-bulk-share-desc">Median shares for A are 52.0, 52.1 and 89.5 percent for QUIC 1 by 1, 1 by 8 and 8 by 1. TCP follows a similar pattern at 50.1 and 88.9 percent.</desc><rect x="-18" y="-18" width="546" height="236" fill="white"/>
+<rect x="0" y="0" width="510" height="200" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">Share of the two continuous downloads</text>
+<rect x="354" y="5" width="10" height="8" fill="#154FBB"/>
+<text x="370" y="13" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A</text>
+<rect x="400" y="5" width="10" height="8" fill="#A94018"/>
+<text x="416" y="13" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">B</text>
+<text x="0" y="54" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.5" font-weight="600">HTTP/3  1 × 1</text>
+<rect x="103" y="40" width="209.966" height="20" fill="#154FBB"/>
+<text x="207.983" y="53.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">52.0%</text>
+<rect x="312.966" y="40" width="194.034" height="20" fill="#A94018"/>
+<text x="409.983" y="53.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">48.0%</text>
+<text x="0" y="82" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.5" font-weight="600">HTTP/3  1 × 8</text>
+<rect x="103" y="68" width="210.349" height="20" fill="#154FBB"/>
+<text x="208.175" y="81.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">52.1%</text>
+<rect x="313.349" y="68" width="193.651" height="20" fill="#A94018"/>
+<text x="410.175" y="81.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">47.9%</text>
+<text x="0" y="110" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.5" font-weight="600">HTTP/3  8 × 1</text>
+<rect x="103" y="96" width="361.468" height="20" fill="#154FBB"/>
+<text x="283.734" y="109.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">89.5%</text>
+<rect x="464.468" y="96" width="42.532" height="20" fill="#A94018"/>
+<text x="485.734" y="109.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">10.5%</text>
+<text x="0" y="148" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.5" font-weight="600">HTTP/1.1  1 × 1</text>
+<rect x="103" y="134" width="202.508" height="20" fill="#154FBB"/>
+<text x="204.254" y="147.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">50.1%</text>
+<rect x="305.508" y="134" width="201.492" height="20" fill="#A94018"/>
+<text x="406.254" y="147.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">49.9%</text>
+<text x="0" y="176" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.5" font-weight="600">HTTP/1.1  8 × 1</text>
+<rect x="103" y="162" width="359.055" height="20" fill="#154FBB"/>
+<text x="282.528" y="175.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">88.9%</text>
+<rect x="462.055" y="162" width="44.945" height="20" fill="#A94018"/>
+<text x="484.528" y="175.9" fill="#FFFFFF" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.3" font-weight="700">11.1%</text>
+<polyline points="305,34 305,181" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="305" y="31" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.8" font-weight="600">50% each</text>
+<text x="0" y="196" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="500">A’s share = A goodput / (A goodput + B goodput)</text>
+<text x="510" y="196" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="500">C is measured separately</text>
+</svg>

@@ -1,0 +1,3 @@
+kind,layout,runs,A_s_median,A_s_min,A_s_max,A_finish_spread_s_median,A_finish_spread_s_min,A_finish_spread_s_max,job_mbps_median,job_mbps_min,job_mbps_max,tx_mbps_median,tx_mbps_min,tx_mbps_max,leaf_drops_median,leaf_drops_min,leaf_drops_max,max_process_cpu_pct_median,max_process_cpu_pct_min,max_process_cpu_pct_max
+solo,quic1x8,5,30.655307,30.635933,30.738043,0.344617,0.326941,0.466204,8.756574,8.733004,8.762111,9.414041,9.395401,9.426634,50,49,51,14.124897,11.513189,20.209378
+solo,quic8x1,5,29.245497,29.219207,29.63162,0.387374,0.287314,4.417813,9.178693,9.059088,9.186952,9.981099,9.825979,9.987398,1487,1291,1511,21.710287,15.979304,22.773986

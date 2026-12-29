@@ -1,0 +1,80 @@
+{
+ "run_id": "a1-pfifo-both_reno-ec708b",
+ "qdisc": "pfifo",
+ "bulk": "tcp+quic",
+ "rep": 1,
+ "variant": "both_reno",
+ "duration_s": 70.0,
+ "short": {
+  "count": 100,
+  "start": 10.0,
+  "interval": 0.5,
+  "size": 65536,
+  "timeout": 10.0
+ },
+ "started_utc": "2026-12-20T13:47:59Z",
+ "server_cpu_s": {
+  "tcp": 0.33,
+  "quic": 11.42
+ },
+ "counters_delta": {
+  "acn-server": {
+   "Ip.InReceives": 35089,
+   "Ip.InDelivers": 35089,
+   "Ip.OutRequests": 48533,
+   "Ip.OutTransmits": 48533,
+   "Tcp.PassiveOpens": 51,
+   "Tcp.InSegs": 16382,
+   "Tcp.OutSegs": 28258,
+   "Tcp.RetransSegs": 167,
+   "Udp.InDatagrams": 18707,
+   "Udp.OutDatagrams": 32426,
+   "TcpExt.TW": 50,
+   "TcpExt.TCPHPHits": 47,
+   "TcpExt.TCPPureAcks": 2807,
+   "TcpExt.TCPHPAcks": 13269,
+   "TcpExt.TCPSackRecovery": 30,
+   "TcpExt.TCPLostRetransmit": 2,
+   "TcpExt.TCPFastRetrans": 165,
+   "TcpExt.TCPTimeouts": 1,
+   "TcpExt.TCPLossProbes": 1,
+   "TcpExt.TCPSackRecoveryFail": 1,
+   "TcpExt.TCPSackShifted": 373,
+   "TcpExt.TCPSackMerged": 740,
+   "TcpExt.TCPSackShiftFallback": 131,
+   "TcpExt.TCPRcvCoalesce": 48,
+   "TcpExt.TCPOrigDataSent": 28059,
+   "TcpExt.TCPDelivered": 28059,
+   "TcpExt.TcpTimeoutRehash": 1
+  },
+  "acn-client": {
+   "Ip.InReceives": 60607,
+   "Ip.InDelivers": 60607,
+   "Ip.OutRequests": 35089,
+   "Ip.OutTransmits": 35089,
+   "Tcp.ActiveOpens": 51,
+   "Tcp.InSegs": 28258,
+   "Tcp.OutSegs": 16382,
+   "Udp.InDatagrams": 32349,
+   "Udp.OutDatagrams": 18707,
+   "TcpExt.TW": 3,
+   "TcpExt.DelayedACKs": 41,
+   "TcpExt.TCPHPHits": 90,
+   "TcpExt.TCPPureAcks": 101,
+   "TcpExt.TCPHPAcks": 101,
+   "TcpExt.TCPRcvCoalesce": 1336,
+   "TcpExt.TCPOFOQueue": 1322,
+   "TcpExt.TCPOrigDataSent": 255,
+   "TcpExt.TCPDelivered": 306,
+   "TcpExt.TCPAckCompressed": 163
+  }
+ },
+ "client_rc": [
+  0,
+  0,
+  0
+ ],
+ "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 89151960 bytes 60607 pkt (dropped 244, overlimits 60096 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 100p\n Sent 89151960 bytes 60607 pkt (dropped 244, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+ "tc_server_egress": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+ "finished_utc": "2026-12-20T13:49:16Z"
+}

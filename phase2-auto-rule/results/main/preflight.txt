@@ -1,0 +1,80 @@
+# connection
+PING 10.77.1.1 (10.77.1.1) from 10.77.3.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=69.1 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=45.4 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=48.6 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=46.1 ms
+
+--- 10.77.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 610ms
+rtt min/avg/max/mdev = 45.383/52.279/69.073/9.766 ms
+# connection
+PING 10.77.1.1 (10.77.1.1) from 10.77.4.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=45.5 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=47.0 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=49.9 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=50.0 ms
+
+--- 10.77.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 617ms
+rtt min/avg/max/mdev = 45.532/48.097/49.965/1.891 ms
+# person
+PING 10.77.1.1 (10.77.1.1) from 10.77.3.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=70.3 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=50.0 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=49.6 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=46.5 ms
+
+--- 10.77.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 617ms
+rtt min/avg/max/mdev = 46.537/54.104/70.340/9.467 ms
+# person
+PING 10.77.1.1 (10.77.1.1) from 10.77.4.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=43.3 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=49.8 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=44.3 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=50.2 ms
+
+--- 10.77.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 609ms
+rtt min/avg/max/mdev = 43.270/46.883/50.176/3.130 ms
+# background
+PING 10.77.1.1 (10.77.1.1) from 10.77.3.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=69.9 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=44.5 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=46.1 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=49.7 ms
+
+--- 10.77.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 612ms
+rtt min/avg/max/mdev = 44.469/52.540/69.898/10.200 ms
+# background
+PING 10.77.1.1 (10.77.1.1) from 10.77.4.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=48.0 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=49.9 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=50.0 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=46.1 ms
+
+--- 10.77.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 608ms
+rtt min/avg/max/mdev = 46.104/48.495/50.006/1.597 ms
+# automatic
+PING 10.77.1.1 (10.77.1.1) from 10.77.3.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=71.9 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=48.2 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=46.5 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=47.5 ms
+
+--- 10.77.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 617ms
+rtt min/avg/max/mdev = 46.501/53.513/71.903/10.633 ms
+# automatic
+PING 10.77.1.1 (10.77.1.1) from 10.77.4.2 : 56(84) bytes of data.
+64 bytes from 10.77.1.1: icmp_seq=1 ttl=62 time=41.5 ms
+64 bytes from 10.77.1.1: icmp_seq=2 ttl=62 time=47.6 ms
+64 bytes from 10.77.1.1: icmp_seq=3 ttl=62 time=48.4 ms
+64 bytes from 10.77.1.1: icmp_seq=4 ttl=62 time=49.7 ms
+
+--- 10.77.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 612ms
+rtt min/avg/max/mdev = 41.544/46.805/49.697/3.127 ms

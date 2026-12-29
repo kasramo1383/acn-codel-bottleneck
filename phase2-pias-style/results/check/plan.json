@@ -1,0 +1,14 @@
+[
+ {
+  "id": "r1-1conn-pias",
+  "round": 1,
+  "rule": "pias",
+  "connections": 1
+ },
+ {
+  "id": "r1-8conn-pias",
+  "round": 1,
+  "rule": "pias",
+  "connections": 8
+ }
+]

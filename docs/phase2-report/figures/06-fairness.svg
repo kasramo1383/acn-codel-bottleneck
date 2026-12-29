@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="504" viewBox="-18 -18 546 252" role="img" aria-labelledby="fig-06-fairness-title fig-06-fairness-desc" stroke-linejoin="round"><title id="fig-06-fairness-title">The same bytes counted two ways</title><desc id="fig-06-fairness-desc">In block 1 each of the nine connections received approximately 0.9 Mbit/s. After grouping by user, A received 7.33 and B 0.86 Mbit/s.</desc><rect x="-18" y="-18" width="546" height="252" fill="white"/>
+<rect x="0" y="0" width="510" height="216" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">The same bytes counted two ways</text>
+<text x="510" y="13" fill="#465F6D" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.3" font-weight="600">BLOCK 1    /    HTTP/3  8 × 1</text>
+<text x="0" y="41" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11" font-weight="600">Per connection   /   Mbit/s</text>
+<text x="510" y="41" fill="#006F60" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.7" font-weight="700">Jain = 0.9996</text>
+<rect x="10" y="65.05" width="36" height="43.95" fill="#154FBB"/>
+<text x="28" y="60.05" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.916</text>
+<text x="28" y="123" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A1</text>
+<rect x="66.5" y="65.286" width="36" height="43.714" fill="#154FBB"/>
+<text x="84.5" y="60.286" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.911</text>
+<text x="84.5" y="123" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A2</text>
+<rect x="123" y="65.079" width="36" height="43.921" fill="#154FBB"/>
+<text x="141" y="60.079" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.915</text>
+<text x="141" y="123" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A3</text>
+<rect x="179.5" y="65.37" width="36" height="43.63" fill="#154FBB"/>
+<text x="197.5" y="60.37" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.909</text>
+<text x="197.5" y="123" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A4</text>
+<rect x="236" y="64.826" width="36" height="44.174" fill="#154FBB"/>
+<text x="254" y="59.826" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.920</text>
+<text x="254" y="123" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A5</text>
+<rect x="292.5" y="64.924" width="36" height="44.076" fill="#154FBB"/>
+<text x="310.5" y="59.924" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.918</text>
+<text x="310.5" y="123" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A6</text>
+<rect x="349" y="64.914" width="36" height="44.086" fill="#154FBB"/>
+<text x="367" y="59.914" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.918</text>
+<text x="367" y="123" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A7</text>
+<rect x="405.5" y="64.725" width="36" height="44.275" fill="#154FBB"/>
+<text x="423.5" y="59.725" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.922</text>
+<text x="423.5" y="123" fill="#154FBB" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A8</text>
+<rect x="462" y="67.602" width="36" height="41.398" fill="#A94018"/>
+<text x="480" y="62.602" fill="#A94018" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.7" font-weight="600">0.862</text>
+<text x="480" y="123" fill="#A94018" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">B</text>
+<polyline points="0,109 510,109" fill="none" stroke="#D4E1E5" stroke-width="0.7"/>
+<polyline points="0,138 510,138" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="0" y="158" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="11" font-weight="600">Per user   /   Mbit/s</text>
+<text x="510" y="158" fill="#006F60" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.7" font-weight="700">Jain = 0.6161</text>
+<rect x="57" y="173" width="388.475" height="14" fill="#154FBB"/>
+<text x="0" y="184" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A total</text>
+<text x="451.475" y="184" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.7" font-weight="700">7.330</text>
+<rect x="57" y="196" width="45.71" height="14" fill="#A94018"/>
+<text x="0" y="207" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">B total</text>
+<text x="108.71" y="207" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.7" font-weight="700">0.862</text>
+</svg>

@@ -1,0 +1,1 @@
+{"path":"/bulk","transport":"quic","id":"A0","stream":0,"connection":0,"t_accept":4361.225485537,"t_request":4363.667148539,"peer":["10.77.3.2",52420],"sent_bytes":40386560,"outcome":"ok","end":4433.667148539,"t_written":4433.668902655,"quic":{"sent":42447,"lost":163,"pto":0},"t_closed":4434.372359114,"closed":"terminated"}

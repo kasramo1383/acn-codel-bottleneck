@@ -1,0 +1,6 @@
+block,kind,baseline,treatment,A_s_delta,A_s_ratio,job_mbps_delta,tx_mbps_delta
+1,solo,quic1x8,quic8x1,-1.403081,0.95422,0.420197,0.572149
+2,solo,quic1x8,quic8x1,-1.03382,0.966287,0.305408,0.428063
+3,solo,quic1x8,quic8x1,-1.500822,0.951174,0.448288,0.585698
+4,solo,quic1x8,quic8x1,-1.416726,0.953756,0.424841,0.560764
+5,solo,quic1x8,quic8x1,-1.377093,0.955078,0.411863,0.52359

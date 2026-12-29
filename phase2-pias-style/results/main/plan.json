@@ -1,0 +1,110 @@
+[
+ {
+  "id": "r1-1conn-connection",
+  "round": 1,
+  "rule": "connection",
+  "connections": 1
+ },
+ {
+  "id": "r1-8conn-automatic",
+  "round": 1,
+  "rule": "automatic",
+  "connections": 8
+ },
+ {
+  "id": "r1-8conn-connection",
+  "round": 1,
+  "rule": "connection",
+  "connections": 8
+ },
+ {
+  "id": "r1-1conn-pias",
+  "round": 1,
+  "rule": "pias",
+  "connections": 1
+ },
+ {
+  "id": "r1-1conn-automatic",
+  "round": 1,
+  "rule": "automatic",
+  "connections": 1
+ },
+ {
+  "id": "r1-8conn-pias",
+  "round": 1,
+  "rule": "pias",
+  "connections": 8
+ },
+ {
+  "id": "r2-8conn-pias",
+  "round": 2,
+  "rule": "pias",
+  "connections": 8
+ },
+ {
+  "id": "r2-8conn-automatic",
+  "round": 2,
+  "rule": "automatic",
+  "connections": 8
+ },
+ {
+  "id": "r2-1conn-pias",
+  "round": 2,
+  "rule": "pias",
+  "connections": 1
+ },
+ {
+  "id": "r2-1conn-connection",
+  "round": 2,
+  "rule": "connection",
+  "connections": 1
+ },
+ {
+  "id": "r2-8conn-connection",
+  "round": 2,
+  "rule": "connection",
+  "connections": 8
+ },
+ {
+  "id": "r2-1conn-automatic",
+  "round": 2,
+  "rule": "automatic",
+  "connections": 1
+ },
+ {
+  "id": "r3-8conn-automatic",
+  "round": 3,
+  "rule": "automatic",
+  "connections": 8
+ },
+ {
+  "id": "r3-1conn-pias",
+  "round": 3,
+  "rule": "pias",
+  "connections": 1
+ },
+ {
+  "id": "r3-1conn-connection",
+  "round": 3,
+  "rule": "connection",
+  "connections": 1
+ },
+ {
+  "id": "r3-1conn-automatic",
+  "round": 3,
+  "rule": "automatic",
+  "connections": 1
+ },
+ {
+  "id": "r3-8conn-pias",
+  "round": 3,
+  "rule": "pias",
+  "connections": 8
+ },
+ {
+  "id": "r3-8conn-connection",
+  "round": 3,
+  "rule": "connection",
+  "connections": 8
+ }
+]

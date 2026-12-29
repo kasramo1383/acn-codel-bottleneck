@@ -1,0 +1,146 @@
+{
+  "slot": "ab03-race-quic8x1-codel",
+  "kind": "race",
+  "layout": "quic8x1",
+  "policy": "codel",
+  "protocol": "quic",
+  "connections": 8,
+  "streams": 1,
+  "block": 3,
+  "short": null,
+  "window": null,
+  "duration": 70,
+  "started": "2026-12-23T16:54:50.295170+00:00",
+  "run_id": "ab03-race-quic8x1-codel-try01",
+  "profile": {
+    "qdisc": [
+      {
+        "kind": "htb",
+        "handle": "1:",
+        "root": true,
+        "refcnt": 5,
+        "options": {
+          "r2q": 10,
+          "default": "0x10",
+          "direct_packets_stat": 0,
+          "direct_qlen": 1000
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      },
+      {
+        "kind": "codel",
+        "handle": "10:",
+        "parent": "1:10",
+        "options": {
+          "limit": 100,
+          "target": 4999,
+          "interval": 99999
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0,
+        "count": 0,
+        "lastcount": 0,
+        "ldelay": 0,
+        "drop_next": 0,
+        "maxpacket": 0,
+        "ecn_mark": 0,
+        "drop_overlimit": 0
+      }
+    ],
+    "classes": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n",
+    "delay": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc netem 8002: dev to-owned root refcnt 5 limit 10000 delay 20ms\nqdisc netem 8001: dev to-client root refcnt 5 limit 10000 delay 20ms\n",
+    "route": {
+      "dst": "10.77.1.1",
+      "gateway": "10.77.3.1",
+      "dev": "to-unowned",
+      "prefsrc": "10.77.3.2",
+      "flags": [],
+      "uid": 0,
+      "cache": []
+    },
+    "endpoints": {
+      "acn-server": [
+        "cubic",
+        "0",
+        "1"
+      ],
+      "acn-client": [
+        "cubic",
+        "0",
+        "1"
+      ]
+    }
+  },
+  "origin": 5385.54698215,
+  "exits": {
+    "A": 0,
+    "B": 0
+  },
+  "cpu_server_s": {
+    "tcp": 0.04,
+    "quic": 9.09
+  },
+  "servers_running": true,
+  "server_exits": [
+    0,
+    0
+  ],
+  "kernel": {
+    "acn-server": {
+      "Ip.InReceives": 29209,
+      "Ip.InDelivers": 29209,
+      "Ip.OutRequests": 39218,
+      "Ip.OutTransmits": 39218,
+      "Tcp.PassiveOpens": 1,
+      "Tcp.InSegs": 1003,
+      "Tcp.OutSegs": 1459,
+      "Tcp.RetransSegs": 75,
+      "Udp.InDatagrams": 28206,
+      "Udp.OutDatagrams": 38129,
+      "TcpExt.TW": 1,
+      "TcpExt.TCPPureAcks": 507,
+      "TcpExt.TCPHPAcks": 490,
+      "TcpExt.TCPSackRecovery": 53,
+      "TcpExt.TCPLostRetransmit": 4,
+      "TcpExt.TCPFastRetrans": 75,
+      "TcpExt.TCPSackShifted": 57,
+      "TcpExt.TCPSackMerged": 191,
+      "TcpExt.TCPSackShiftFallback": 85,
+      "TcpExt.TCPOrigDataSent": 1456,
+      "TcpExt.TCPDelivered": 1456
+    },
+    "acn-client": {
+      "Ip.InReceives": 38005,
+      "Ip.InDelivers": 38005,
+      "Ip.OutRequests": 29209,
+      "Ip.OutTransmits": 29209,
+      "Tcp.ActiveOpens": 1,
+      "Tcp.InSegs": 1459,
+      "Tcp.OutSegs": 1003,
+      "Udp.InDatagrams": 36546,
+      "Udp.OutDatagrams": 28206,
+      "TcpExt.DelayedACKs": 70,
+      "TcpExt.TCPHPHits": 3,
+      "TcpExt.TCPPureAcks": 2,
+      "TcpExt.TCPHPAcks": 3,
+      "TcpExt.TCPRcvCoalesce": 320,
+      "TcpExt.TCPOFOQueue": 320,
+      "TcpExt.TCPOrigDataSent": 5,
+      "TcpExt.TCPDelivered": 6,
+      "TcpExt.TCPAckCompressed": 10
+    }
+  },
+  "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 38597027 bytes 38005 pkt (dropped 1658, overlimits 37078 requeues 0) \n backlog 0b 0p requeues 0\nqdisc codel 10: parent 1:10 limit 100p target 5ms interval 100ms \n Sent 38597027 bytes 38005 pkt (dropped 1658, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  count 9 lastcount 7 ldelay 0us drop_next 0us\n  maxpacket 1514 ecn_mark 0 drop_overlimit 143\n",
+  "finished": "2026-12-23T16:55:25.496411+00:00"
+}

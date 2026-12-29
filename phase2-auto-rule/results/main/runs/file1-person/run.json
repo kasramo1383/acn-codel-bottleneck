@@ -1,0 +1,68 @@
+{
+ "id": "file1-person",
+ "kind": "file",
+ "round": 1,
+ "rule": "person",
+ "started": "2026-12-24T09:47:08.480952+00:00",
+ "arrival": 10,
+ "qdisc": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\nqdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \n",
+ "origin": 168.725814333,
+ "usage_1s_after_B": "",
+ "classes_1s_after_B": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 13740248 bytes 13632 pkt (dropped 2, overlimits 13372 requeues 0) \n backlog 32011b 36p requeues 0\n lended: 13632 borrowed: 0 giants: 0\n tokens: -18903 ctokens: -18903\n\nclass fq_codel 10:1a7 parent 10: \n (dropped 0, overlimits 0 requeues 0) \n backlog 1514b 1p requeues 0\n  deficit 0 count 8 lastcount 1 ldelay 362us\nclass fq_codel 10:220 parent 10: \n (dropped 0, overlimits 0 requeues 0) \n backlog 30497b 35p requeues 0\n  deficit -406 count 45 lastcount 34 ldelay 41.1ms dropping drop_next -220us\n",
+ "exits": {
+  "A": 0,
+  "B": 0
+ },
+ "servers_running": true,
+ "server_exits": [
+  0,
+  0
+ ],
+ "kernel": {
+  "acn-server": {
+   "Ip.InReceives": 30169,
+   "Ip.InDelivers": 30169,
+   "Ip.OutRequests": 39579,
+   "Ip.OutTransmits": 39579,
+   "Tcp.PassiveOpens": 1,
+   "Tcp.InSegs": 971,
+   "Tcp.OutSegs": 1459,
+   "Tcp.RetransSegs": 13,
+   "Udp.InDatagrams": 29198,
+   "Udp.OutDatagrams": 38621,
+   "TcpExt.TW": 1,
+   "TcpExt.TCPPureAcks": 317,
+   "TcpExt.TCPHPAcks": 648,
+   "TcpExt.TCPSackRecovery": 8,
+   "TcpExt.TCPFastRetrans": 13,
+   "TcpExt.TCPSackShifted": 46,
+   "TcpExt.TCPSackMerged": 203,
+   "TcpExt.TCPSackShiftFallback": 15,
+   "TcpExt.TCPOrigDataSent": 1456,
+   "TcpExt.TCPHystartDelayDetect": 1,
+   "TcpExt.TCPHystartDelayCwnd": 49,
+   "TcpExt.TCPDelivered": 1456
+  },
+  "acn-client": {
+   "Ip.InReceives": 38574,
+   "Ip.InDelivers": 38574,
+   "Ip.OutRequests": 30169,
+   "Ip.OutTransmits": 30169,
+   "Tcp.ActiveOpens": 1,
+   "Tcp.InSegs": 1459,
+   "Tcp.OutSegs": 971,
+   "Udp.InDatagrams": 37115,
+   "Udp.OutDatagrams": 29198,
+   "TcpExt.DelayedACKs": 1,
+   "TcpExt.TCPHPHits": 3,
+   "TcpExt.TCPPureAcks": 2,
+   "TcpExt.TCPHPAcks": 3,
+   "TcpExt.TCPRcvCoalesce": 244,
+   "TcpExt.TCPOFOQueue": 262,
+   "TcpExt.TCPOrigDataSent": 5,
+   "TcpExt.TCPDelivered": 6
+  }
+ },
+ "classes_final": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 38640712 bytes 38574 pkt (dropped 2, overlimits 37653 requeues 0) \n backlog 0b 0p requeues 0\n lended: 38574 borrowed: 0 giants: 0\n tokens: 19050 ctokens: 19050\n\nclass fq_codel 10:220 parent 10: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 544 count 7 lastcount 1 ldelay 1us\n",
+ "finished": "2026-12-24T09:47:43.677424+00:00"
+}

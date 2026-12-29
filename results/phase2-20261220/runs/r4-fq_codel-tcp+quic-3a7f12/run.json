@@ -1,0 +1,75 @@
+{
+ "run_id": "r4-fq_codel-tcp+quic-3a7f12",
+ "qdisc": "fq_codel",
+ "bulk": "tcp+quic",
+ "rep": 4,
+ "duration_s": 70.0,
+ "short": {
+  "count": 100,
+  "start": 10.0,
+  "interval": 0.5,
+  "size": 65536,
+  "timeout": 10.0
+ },
+ "started_utc": "2026-12-20T12:41:21Z",
+ "server_cpu_s": {
+  "tcp": 0.25,
+  "quic": 13.55
+ },
+ "counters_delta": {
+  "acn-server": {
+   "Ip.InReceives": 40449,
+   "Ip.InDelivers": 40449,
+   "Ip.OutRequests": 55374,
+   "Ip.OutTransmits": 55374,
+   "Tcp.PassiveOpens": 51,
+   "Tcp.InSegs": 14908,
+   "Tcp.OutSegs": 27170,
+   "Tcp.RetransSegs": 196,
+   "Udp.InDatagrams": 25541,
+   "Udp.OutDatagrams": 39926,
+   "TcpExt.TW": 51,
+   "TcpExt.TCPHPHits": 47,
+   "TcpExt.TCPPureAcks": 4084,
+   "TcpExt.TCPHPAcks": 10519,
+   "TcpExt.TCPSackRecovery": 163,
+   "TcpExt.TCPLostRetransmit": 2,
+   "TcpExt.TCPFastRetrans": 196,
+   "TcpExt.TCPSackShifted": 977,
+   "TcpExt.TCPSackMerged": 1430,
+   "TcpExt.TCPSackShiftFallback": 326,
+   "TcpExt.TCPRcvCoalesce": 46,
+   "TcpExt.TCPOrigDataSent": 26971,
+   "TcpExt.TCPHystartDelayDetect": 27,
+   "TcpExt.TCPHystartDelayCwnd": 1383,
+   "TcpExt.TCPDelivered": 26971
+  },
+  "acn-client": {
+   "Ip.InReceives": 66868,
+   "Ip.InDelivers": 66868,
+   "Ip.OutRequests": 40449,
+   "Ip.OutTransmits": 40449,
+   "Tcp.ActiveOpens": 51,
+   "Tcp.InSegs": 27170,
+   "Tcp.OutSegs": 14908,
+   "Udp.InDatagrams": 39698,
+   "Udp.OutDatagrams": 25541,
+   "TcpExt.TW": 10,
+   "TcpExt.TCPHPHits": 139,
+   "TcpExt.TCPPureAcks": 102,
+   "TcpExt.TCPHPAcks": 101,
+   "TcpExt.TCPRcvCoalesce": 4169,
+   "TcpExt.TCPOFOQueue": 2712,
+   "TcpExt.TCPOrigDataSent": 255,
+   "TcpExt.TCPDelivered": 306,
+   "TcpExt.TCPAckCompressed": 104
+  }
+ },
+ "client_rc": [
+  0,
+  0,
+  0
+ ],
+ "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 82700466 bytes 66868 pkt (dropped 424, overlimits 59076 requeues 0) \n backlog 0b 0p requeues 0\nqdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \n Sent 82700466 bytes 66868 pkt (dropped 424, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 1514 drop_overlimit 24 new_flow_count 7723 ecn_mark 0\n  new_flows_len 0 old_flows_len 1\n",
+ "finished_utc": "2026-12-20T12:42:35Z"
+}
