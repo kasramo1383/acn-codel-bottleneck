@@ -1,0 +1,142 @@
+{
+  "slot": "ab01-steady-quic8x1-pfifo",
+  "kind": "steady",
+  "layout": "quic8x1",
+  "policy": "pfifo",
+  "protocol": "quic",
+  "connections": 8,
+  "streams": 1,
+  "block": 1,
+  "short": null,
+  "window": [
+    3,
+    9
+  ],
+  "duration": 11,
+  "started": "2026-12-23T15:26:27.056259+00:00",
+  "run_id": "ab01-steady-quic8x1-pfifo-try01",
+  "profile": {
+    "qdisc": [
+      {
+        "kind": "htb",
+        "handle": "1:",
+        "root": true,
+        "refcnt": 5,
+        "options": {
+          "r2q": 10,
+          "default": "0x10",
+          "direct_packets_stat": 0,
+          "direct_qlen": 1000
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      },
+      {
+        "kind": "pfifo",
+        "handle": "10:",
+        "parent": "1:10",
+        "options": {
+          "limit": 100
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ],
+    "classes": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n",
+    "delay": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc netem 8002: dev to-owned root refcnt 5 limit 10000 delay 20ms\nqdisc netem 8001: dev to-client root refcnt 5 limit 10000 delay 20ms\n",
+    "route": {
+      "dst": "10.77.1.1",
+      "gateway": "10.77.3.1",
+      "dev": "to-unowned",
+      "prefsrc": "10.77.3.2",
+      "flags": [],
+      "uid": 0,
+      "cache": []
+    },
+    "endpoints": {
+      "acn-server": [
+        "cubic",
+        "0",
+        "1"
+      ],
+      "acn-client": [
+        "cubic",
+        "0",
+        "1"
+      ]
+    }
+  },
+  "origin": 82.302047871,
+  "exits": {
+    "A": 0,
+    "B": 0
+  },
+  "cpu_server_s": {
+    "tcp": 0.03,
+    "quic": 2.71
+  },
+  "servers_running": true,
+  "server_exits": [
+    0,
+    0
+  ],
+  "kernel": {
+    "acn-server": {
+      "Ip.InReceives": 12626,
+      "Ip.InDelivers": 12626,
+      "Ip.OutRequests": 16372,
+      "Ip.OutTransmits": 16372,
+      "Tcp.PassiveOpens": 1,
+      "Tcp.InSegs": 948,
+      "Tcp.OutSegs": 1581,
+      "Tcp.RetransSegs": 42,
+      "Udp.InDatagrams": 11678,
+      "Udp.OutDatagrams": 15364,
+      "TcpExt.TCPPureAcks": 281,
+      "TcpExt.TCPHPAcks": 661,
+      "TcpExt.TCPSackRecovery": 18,
+      "TcpExt.TCPFastRetrans": 42,
+      "TcpExt.TCPSackShifted": 40,
+      "TcpExt.TCPSackMerged": 94,
+      "TcpExt.TCPSackShiftFallback": 30,
+      "TcpExt.TCPRcvCoalesce": 1,
+      "TcpExt.TCPOrigDataSent": 1579,
+      "TcpExt.TCPHystartDelayDetect": 1,
+      "TcpExt.TCPHystartDelayCwnd": 28,
+      "TcpExt.TCPDelivered": 1579
+    },
+    "acn-client": {
+      "Ip.InReceives": 16420,
+      "Ip.InDelivers": 16420,
+      "Ip.OutRequests": 12626,
+      "Ip.OutTransmits": 12626,
+      "Tcp.ActiveOpens": 1,
+      "Tcp.InSegs": 1581,
+      "Tcp.OutSegs": 948,
+      "Udp.InDatagrams": 14839,
+      "Udp.OutDatagrams": 11678,
+      "TcpExt.TW": 1,
+      "TcpExt.DelayedACKs": 39,
+      "TcpExt.TCPHPHits": 59,
+      "TcpExt.TCPPureAcks": 1,
+      "TcpExt.TCPHPAcks": 2,
+      "TcpExt.TCPRcvCoalesce": 334,
+      "TcpExt.TCPOFOQueue": 166,
+      "TcpExt.TCPOrigDataSent": 5,
+      "TcpExt.TCPDelivered": 6,
+      "TcpExt.TCPAckCompressed": 4
+    }
+  },
+  "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 17167116 bytes 16421 pkt (dropped 567, overlimits 15918 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 100p\n Sent 17167116 bytes 16421 pkt (dropped 567, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+  "finished": "2026-12-23T15:26:45.493087+00:00"
+}

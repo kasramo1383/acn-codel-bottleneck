@@ -1,0 +1,24 @@
+acn-server:to-owned
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+acn-owned:to-server
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+acn-owned:to-unowned
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+acn-unowned:to-owned
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+acn-unowned:to-client
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+acn-client:to-unowned
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off

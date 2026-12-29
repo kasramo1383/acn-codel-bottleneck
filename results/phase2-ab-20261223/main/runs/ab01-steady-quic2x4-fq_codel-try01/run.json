@@ -1,0 +1,154 @@
+{
+  "slot": "ab01-steady-quic2x4-fq_codel",
+  "kind": "steady",
+  "layout": "quic2x4",
+  "policy": "fq_codel",
+  "protocol": "quic",
+  "connections": 2,
+  "streams": 4,
+  "block": 1,
+  "short": null,
+  "window": [
+    10,
+    60
+  ],
+  "duration": 70,
+  "started": "2026-12-23T15:33:48.893762+00:00",
+  "run_id": "ab01-steady-quic2x4-fq_codel-try01",
+  "profile": {
+    "qdisc": [
+      {
+        "kind": "htb",
+        "handle": "1:",
+        "root": true,
+        "refcnt": 5,
+        "options": {
+          "r2q": 10,
+          "default": "0x10",
+          "direct_packets_stat": 0,
+          "direct_qlen": 1000
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      },
+      {
+        "kind": "fq_codel",
+        "handle": "10:",
+        "parent": "1:10",
+        "options": {
+          "limit": 100,
+          "flows": 1024,
+          "quantum": 1514,
+          "target": 4999,
+          "interval": 99999,
+          "memory_limit": 33554432,
+          "drop_batch": 64
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0,
+        "maxpacket": 0,
+        "drop_overlimit": 0,
+        "new_flow_count": 0,
+        "ecn_mark": 0,
+        "new_flows_len": 0,
+        "old_flows_len": 0
+      }
+    ],
+    "classes": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n",
+    "delay": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc netem 8002: dev to-owned root refcnt 5 limit 10000 delay 20ms\nqdisc netem 8001: dev to-client root refcnt 5 limit 10000 delay 20ms\n",
+    "route": {
+      "dst": "10.77.1.1",
+      "gateway": "10.77.3.1",
+      "dev": "to-unowned",
+      "prefsrc": "10.77.3.2",
+      "flags": [],
+      "uid": 0,
+      "cache": []
+    },
+    "endpoints": {
+      "acn-server": [
+        "cubic",
+        "0",
+        "1"
+      ],
+      "acn-client": [
+        "cubic",
+        "0",
+        "1"
+      ]
+    }
+  },
+  "origin": 524.136707623,
+  "exits": {
+    "A": 0,
+    "B": 0
+  },
+  "cpu_server_s": {
+    "tcp": 0.07,
+    "quic": 12.38
+  },
+  "servers_running": true,
+  "server_exits": [
+    0,
+    0
+  ],
+  "kernel": {
+    "acn-server": {
+      "Ip.InReceives": 51418,
+      "Ip.InDelivers": 51418,
+      "Ip.OutRequests": 71155,
+      "Ip.OutTransmits": 71155,
+      "Tcp.PassiveOpens": 1,
+      "Tcp.InSegs": 12014,
+      "Tcp.OutSegs": 19710,
+      "Tcp.RetransSegs": 162,
+      "Udp.InDatagrams": 39404,
+      "Udp.OutDatagrams": 58874,
+      "TcpExt.TCPPureAcks": 2560,
+      "TcpExt.TCPHPAcks": 9448,
+      "TcpExt.TCPSackRecovery": 125,
+      "TcpExt.TCPLostRetransmit": 6,
+      "TcpExt.TCPFastRetrans": 162,
+      "TcpExt.TCPSackShifted": 675,
+      "TcpExt.TCPSackMerged": 1342,
+      "TcpExt.TCPSackShiftFallback": 192,
+      "TcpExt.TCPOrigDataSent": 19708,
+      "TcpExt.TCPHystartDelayDetect": 1,
+      "TcpExt.TCPHystartDelayCwnd": 48,
+      "TcpExt.TCPDelivered": 19708
+    },
+    "acn-client": {
+      "Ip.InReceives": 78150,
+      "Ip.InDelivers": 78150,
+      "Ip.OutRequests": 51418,
+      "Ip.OutTransmits": 51418,
+      "Tcp.ActiveOpens": 1,
+      "Tcp.InSegs": 19710,
+      "Tcp.OutSegs": 12014,
+      "Udp.InDatagrams": 58440,
+      "Udp.OutDatagrams": 39404,
+      "TcpExt.TW": 1,
+      "TcpExt.DelayedACKs": 1,
+      "TcpExt.TCPHPHits": 19,
+      "TcpExt.TCPPureAcks": 1,
+      "TcpExt.TCPHPAcks": 2,
+      "TcpExt.TCPRcvCoalesce": 2215,
+      "TcpExt.TCPOFOQueue": 2149,
+      "TcpExt.TCPOrigDataSent": 5,
+      "TcpExt.TCPDelivered": 6,
+      "TcpExt.TCPAckCompressed": 4
+    }
+  },
+  "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 88969465 bytes 78153 pkt (dropped 596, overlimits 75422 requeues 0) \n backlog 0b 0p requeues 0\nqdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \n Sent 88969465 bytes 78153 pkt (dropped 596, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 1514 drop_overlimit 18 new_flow_count 8212 ecn_mark 0\n  new_flows_len 0 old_flows_len 1\n",
+  "finished": "2026-12-23T15:35:04.593145+00:00"
+}

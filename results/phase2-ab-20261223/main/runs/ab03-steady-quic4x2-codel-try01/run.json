@@ -1,0 +1,152 @@
+{
+  "slot": "ab03-steady-quic4x2-codel",
+  "kind": "steady",
+  "layout": "quic4x2",
+  "policy": "codel",
+  "protocol": "quic",
+  "connections": 4,
+  "streams": 2,
+  "block": 3,
+  "short": null,
+  "window": [
+    10,
+    60
+  ],
+  "duration": 70,
+  "started": "2026-12-23T17:16:40.857838+00:00",
+  "run_id": "ab03-steady-quic4x2-codel-try01",
+  "profile": {
+    "qdisc": [
+      {
+        "kind": "htb",
+        "handle": "1:",
+        "root": true,
+        "refcnt": 5,
+        "options": {
+          "r2q": 10,
+          "default": "0x10",
+          "direct_packets_stat": 0,
+          "direct_qlen": 1000
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      },
+      {
+        "kind": "codel",
+        "handle": "10:",
+        "parent": "1:10",
+        "options": {
+          "limit": 100,
+          "target": 4999,
+          "interval": 99999
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0,
+        "count": 0,
+        "lastcount": 0,
+        "ldelay": 0,
+        "drop_next": 0,
+        "maxpacket": 0,
+        "ecn_mark": 0,
+        "drop_overlimit": 0
+      }
+    ],
+    "classes": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n",
+    "delay": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc netem 8002: dev to-owned root refcnt 5 limit 10000 delay 20ms\nqdisc netem 8001: dev to-client root refcnt 5 limit 10000 delay 20ms\n",
+    "route": {
+      "dst": "10.77.1.1",
+      "gateway": "10.77.3.1",
+      "dev": "to-unowned",
+      "prefsrc": "10.77.3.2",
+      "flags": [],
+      "uid": 0,
+      "cache": []
+    },
+    "endpoints": {
+      "acn-server": [
+        "cubic",
+        "0",
+        "1"
+      ],
+      "acn-client": [
+        "cubic",
+        "0",
+        "1"
+      ]
+    }
+  },
+  "origin": 6696.080566858,
+  "exits": {
+    "A": 0,
+    "B": 0
+  },
+  "cpu_server_s": {
+    "tcp": 0.07,
+    "quic": 22.23
+  },
+  "servers_running": true,
+  "server_exits": [
+    0,
+    0
+  ],
+  "kernel": {
+    "acn-server": {
+      "Ip.InReceives": 55323,
+      "Ip.InDelivers": 55323,
+      "Ip.OutRequests": 77709,
+      "Ip.OutTransmits": 77709,
+      "Tcp.PassiveOpens": 1,
+      "Tcp.InSegs": 6548,
+      "Tcp.OutSegs": 10284,
+      "Tcp.RetransSegs": 191,
+      "Udp.InDatagrams": 48775,
+      "Udp.OutDatagrams": 70907,
+      "TcpExt.TW": 1,
+      "TcpExt.TCPPureAcks": 2379,
+      "TcpExt.TCPHPAcks": 4163,
+      "TcpExt.TCPSackRecovery": 157,
+      "TcpExt.TCPLostRetransmit": 2,
+      "TcpExt.TCPFastRetrans": 191,
+      "TcpExt.TCPSackShifted": 373,
+      "TcpExt.TCPSackMerged": 962,
+      "TcpExt.TCPSackShiftFallback": 231,
+      "TcpExt.TCPOrigDataSent": 10281,
+      "TcpExt.TCPHystartDelayDetect": 1,
+      "TcpExt.TCPHystartDelayCwnd": 28,
+      "TcpExt.TCPDelivered": 10281
+    },
+    "acn-client": {
+      "Ip.InReceives": 79878,
+      "Ip.InDelivers": 79878,
+      "Ip.OutRequests": 55323,
+      "Ip.OutTransmits": 55323,
+      "Tcp.ActiveOpens": 1,
+      "Tcp.InSegs": 10284,
+      "Tcp.OutSegs": 6548,
+      "Udp.InDatagrams": 69594,
+      "Udp.OutDatagrams": 48775,
+      "TcpExt.TW": 1,
+      "TcpExt.DelayedACKs": 74,
+      "TcpExt.TCPHPHits": 16,
+      "TcpExt.TCPPureAcks": 2,
+      "TcpExt.TCPHPAcks": 2,
+      "TcpExt.TCPRcvCoalesce": 1671,
+      "TcpExt.TCPOFOQueue": 1581,
+      "TcpExt.TCPOrigDataSent": 5,
+      "TcpExt.TCPDelivered": 6,
+      "TcpExt.TCPAckCompressed": 76
+    }
+  },
+  "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 89316392 bytes 79879 pkt (dropped 1504, overlimits 78152 requeues 0) \n backlog 0b 0p requeues 0\nqdisc codel 10: parent 1:10 limit 100p target 5ms interval 100ms \n Sent 89316392 bytes 79879 pkt (dropped 1504, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  count 14 lastcount 9 ldelay 0us drop_next 0us\n  maxpacket 1514 ecn_mark 0 drop_overlimit 38\n",
+  "finished": "2026-12-23T17:17:57.116944+00:00"
+}

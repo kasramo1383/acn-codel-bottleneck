@@ -1,0 +1,148 @@
+{
+  "slot": "ab02-steady-tcp4x1-codel",
+  "kind": "steady",
+  "layout": "tcp4x1",
+  "policy": "codel",
+  "protocol": "tcp",
+  "connections": 4,
+  "streams": 1,
+  "block": 2,
+  "short": null,
+  "window": [
+    10,
+    60
+  ],
+  "duration": 70,
+  "started": "2026-12-23T16:24:35.825429+00:00",
+  "run_id": "ab02-steady-tcp4x1-codel-try01",
+  "profile": {
+    "qdisc": [
+      {
+        "kind": "htb",
+        "handle": "1:",
+        "root": true,
+        "refcnt": 5,
+        "options": {
+          "r2q": 10,
+          "default": "0x10",
+          "direct_packets_stat": 0,
+          "direct_qlen": 1000
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      },
+      {
+        "kind": "codel",
+        "handle": "10:",
+        "parent": "1:10",
+        "options": {
+          "limit": 100,
+          "target": 4999,
+          "interval": 99999
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0,
+        "count": 0,
+        "lastcount": 0,
+        "ldelay": 0,
+        "drop_next": 0,
+        "maxpacket": 0,
+        "ecn_mark": 0,
+        "drop_overlimit": 0
+      }
+    ],
+    "classes": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n",
+    "delay": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc netem 8002: dev to-owned root refcnt 5 limit 10000 delay 20ms\nqdisc netem 8001: dev to-client root refcnt 5 limit 10000 delay 20ms\n",
+    "route": {
+      "dst": "10.77.1.1",
+      "gateway": "10.77.3.1",
+      "dev": "to-unowned",
+      "prefsrc": "10.77.3.2",
+      "flags": [],
+      "uid": 0,
+      "cache": []
+    },
+    "endpoints": {
+      "acn-server": [
+        "cubic",
+        "0",
+        "1"
+      ],
+      "acn-client": [
+        "cubic",
+        "0",
+        "1"
+      ]
+    }
+  },
+  "origin": 3571.048063784,
+  "exits": {
+    "A": 0,
+    "B": 0
+  },
+  "cpu_server_s": {
+    "tcp": 0.39,
+    "quic": 0.04
+  },
+  "servers_running": true,
+  "server_exits": [
+    0,
+    0
+  ],
+  "kernel": {
+    "acn-server": {
+      "Ip.InReceives": 37792,
+      "Ip.InDelivers": 37792,
+      "Ip.OutRequests": 39348,
+      "Ip.OutTransmits": 39348,
+      "Tcp.PassiveOpens": 5,
+      "Tcp.InSegs": 37792,
+      "Tcp.OutSegs": 61203,
+      "Tcp.RetransSegs": 953,
+      "TcpExt.TCPPureAcks": 12638,
+      "TcpExt.TCPHPAcks": 25124,
+      "TcpExt.TCPSackRecovery": 800,
+      "TcpExt.TCPLostRetransmit": 14,
+      "TcpExt.TCPFastRetrans": 953,
+      "TcpExt.TCPSackShifted": 2022,
+      "TcpExt.TCPSackMerged": 5142,
+      "TcpExt.TCPSackShiftFallback": 1276,
+      "TcpExt.TCPRcvCoalesce": 3,
+      "TcpExt.TCPOrigDataSent": 61193,
+      "TcpExt.TCPHystartDelayDetect": 4,
+      "TcpExt.TCPHystartDelayCwnd": 112,
+      "TcpExt.TCPDelivered": 61193
+    },
+    "acn-client": {
+      "Ip.InReceives": 61203,
+      "Ip.InDelivers": 61203,
+      "Ip.OutRequests": 37792,
+      "Ip.OutTransmits": 37792,
+      "Tcp.ActiveOpens": 5,
+      "Tcp.InSegs": 61203,
+      "Tcp.OutSegs": 37792,
+      "TcpExt.TW": 5,
+      "TcpExt.DelayedACKs": 368,
+      "TcpExt.TCPHPHits": 25,
+      "TcpExt.TCPPureAcks": 5,
+      "TcpExt.TCPHPAcks": 10,
+      "TcpExt.TCPRcvCoalesce": 8860,
+      "TcpExt.TCPOFOQueue": 8750,
+      "TcpExt.TCPOrigDataSent": 25,
+      "TcpExt.TCPDelivered": 30,
+      "TcpExt.TCPAckCompressed": 1287
+    }
+  },
+  "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 92622861 bytes 61205 pkt (dropped 953, overlimits 61022 requeues 0) \n backlog 0b 0p requeues 0\nqdisc codel 10: parent 1:10 limit 100p target 5ms interval 100ms \n Sent 92622861 bytes 61205 pkt (dropped 953, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  count 4 lastcount 2 ldelay 2us drop_next 0us\n  maxpacket 1514 ecn_mark 0 drop_overlimit 0\n",
+  "finished": "2026-12-23T16:25:54.018008+00:00"
+}

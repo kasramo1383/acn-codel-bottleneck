@@ -1,0 +1,1 @@
+{"transport":"tcp","id":"B0","path":"/bulk","t_request":10069.024534426,"t_accept":10066.678826675,"sent_bytes":25870336,"t_written":10139.945894835,"tcp_info":{"rto":244000,"lost":0,"retrans":0,"rtt":43805,"rttvar":2258,"snd_ssthresh":12,"snd_cwnd":19,"total_retrans":139,"backoff":0},"outcome":"ok","t_closed":10139.945970085}
