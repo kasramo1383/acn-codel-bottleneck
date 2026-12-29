@@ -1,0 +1,74 @@
+[
+ {
+  "id": "r1-1conn-codel",
+  "round": 1,
+  "rule": "codel",
+  "connections": 1
+ },
+ {
+  "id": "r1-8conn-codel",
+  "round": 1,
+  "rule": "codel",
+  "connections": 8
+ },
+ {
+  "id": "r1-1conn-pias-codel",
+  "round": 1,
+  "rule": "pias-codel",
+  "connections": 1
+ },
+ {
+  "id": "r1-8conn-pias-codel",
+  "round": 1,
+  "rule": "pias-codel",
+  "connections": 8
+ },
+ {
+  "id": "r2-1conn-pias-codel",
+  "round": 2,
+  "rule": "pias-codel",
+  "connections": 1
+ },
+ {
+  "id": "r2-1conn-codel",
+  "round": 2,
+  "rule": "codel",
+  "connections": 1
+ },
+ {
+  "id": "r2-8conn-codel",
+  "round": 2,
+  "rule": "codel",
+  "connections": 8
+ },
+ {
+  "id": "r2-8conn-pias-codel",
+  "round": 2,
+  "rule": "pias-codel",
+  "connections": 8
+ },
+ {
+  "id": "r3-8conn-pias-codel",
+  "round": 3,
+  "rule": "pias-codel",
+  "connections": 8
+ },
+ {
+  "id": "r3-8conn-codel",
+  "round": 3,
+  "rule": "codel",
+  "connections": 8
+ },
+ {
+  "id": "r3-1conn-pias-codel",
+  "round": 3,
+  "rule": "pias-codel",
+  "connections": 1
+ },
+ {
+  "id": "r3-1conn-codel",
+  "round": 3,
+  "rule": "codel",
+  "connections": 1
+ }
+]

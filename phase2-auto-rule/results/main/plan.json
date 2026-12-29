@@ -1,0 +1,98 @@
+[
+ {
+  "id": "file1-connection",
+  "kind": "file",
+  "round": 1,
+  "rule": "connection"
+ },
+ {
+  "id": "file1-person",
+  "kind": "file",
+  "round": 1,
+  "rule": "person"
+ },
+ {
+  "id": "file1-automatic",
+  "kind": "file",
+  "round": 1,
+  "rule": "automatic"
+ },
+ {
+  "id": "file1-background",
+  "kind": "file",
+  "round": 1,
+  "rule": "background"
+ },
+ {
+  "id": "file2-person",
+  "kind": "file",
+  "round": 2,
+  "rule": "person"
+ },
+ {
+  "id": "file2-background",
+  "kind": "file",
+  "round": 2,
+  "rule": "background"
+ },
+ {
+  "id": "file2-connection",
+  "kind": "file",
+  "round": 2,
+  "rule": "connection"
+ },
+ {
+  "id": "file2-automatic",
+  "kind": "file",
+  "round": 2,
+  "rule": "automatic"
+ },
+ {
+  "id": "file3-connection",
+  "kind": "file",
+  "round": 3,
+  "rule": "connection"
+ },
+ {
+  "id": "file3-person",
+  "kind": "file",
+  "round": 3,
+  "rule": "person"
+ },
+ {
+  "id": "file3-background",
+  "kind": "file",
+  "round": 3,
+  "rule": "background"
+ },
+ {
+  "id": "file3-automatic",
+  "kind": "file",
+  "round": 3,
+  "rule": "automatic"
+ },
+ {
+  "id": "share1-person",
+  "kind": "share",
+  "round": 1,
+  "rule": "person"
+ },
+ {
+  "id": "share1-automatic",
+  "kind": "share",
+  "round": 1,
+  "rule": "automatic"
+ },
+ {
+  "id": "share1-background",
+  "kind": "share",
+  "round": 1,
+  "rule": "background"
+ },
+ {
+  "id": "share1-connection",
+  "kind": "share",
+  "round": 1,
+  "rule": "connection"
+ }
+]

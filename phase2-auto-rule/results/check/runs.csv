@@ -1,0 +1,3 @@
+id,kind,round,rule,A_s,B_s,A_mbps,B_mbps,A_share_pct
+file1-automatic,file,1,automatic,31.098586599,2.1059562179999958,,,
+share1-automatic,share,1,automatic,,,4.771194666666667,4.570043733333334,51.0766823665122

@@ -1,0 +1,62 @@
+{
+ "id": "r3-1conn-droptail",
+ "round": 3,
+ "rule": "droptail",
+ "connections": 1,
+ "started": "2026-12-24T10:46:16.677114+00:00",
+ "arrival": 10,
+ "qdisc": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\nqdisc pfifo 10: parent 1:10 limit 100p\n",
+ "origin": 409.825219813,
+ "counters_after_B": "",
+ "classes_after_B": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 12942261 bytes 8556 pkt (dropped 30, overlimits 8545 requeues 0) \n backlog 101438b 67p requeues 0\n lended: 8556 borrowed: 0 giants: 0\n tokens: -18874 ctokens: -18874\n\n",
+ "exits": {
+  "A": 0,
+  "B": 0
+ },
+ "servers_running": true,
+ "server_exit": 0,
+ "kernel": {
+  "acn-server": {
+   "Ip.InReceives": 14415,
+   "Ip.InDelivers": 14415,
+   "Ip.OutRequests": 14536,
+   "Ip.OutTransmits": 14536,
+   "Tcp.PassiveOpens": 2,
+   "Tcp.InSegs": 14415,
+   "Tcp.OutSegs": 24672,
+   "Tcp.RetransSegs": 40,
+   "TcpExt.TW": 2,
+   "TcpExt.TCPPureAcks": 1936,
+   "TcpExt.TCPHPAcks": 12467,
+   "TcpExt.TCPSackRecovery": 8,
+   "TcpExt.TCPFastRetrans": 40,
+   "TcpExt.TCPSackShifted": 329,
+   "TcpExt.TCPSackMerged": 800,
+   "TcpExt.TCPSackShiftFallback": 37,
+   "TcpExt.TCPOrigDataSent": 24666,
+   "TcpExt.TCPHystartDelayDetect": 1,
+   "TcpExt.TCPHystartDelayCwnd": 88,
+   "TcpExt.TCPDelivered": 24666
+  },
+  "acn-client": {
+   "Ip.InReceives": 24672,
+   "Ip.InDelivers": 24672,
+   "Ip.OutRequests": 14415,
+   "Ip.OutTransmits": 14415,
+   "Tcp.ActiveOpens": 2,
+   "Tcp.InSegs": 24672,
+   "Tcp.OutSegs": 14415,
+   "TcpExt.DelayedACKs": 13,
+   "TcpExt.TCPHPHits": 14,
+   "TcpExt.TCPPureAcks": 4,
+   "TcpExt.TCPHPAcks": 6,
+   "TcpExt.TCPRcvCoalesce": 1111,
+   "TcpExt.TCPOFOQueue": 1175,
+   "TcpExt.TCPOrigDataSent": 10,
+   "TcpExt.TCPDelivered": 12,
+   "TcpExt.TCPAckCompressed": 36
+  }
+ },
+ "classes_final": "class htb 1:10 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b \n Sent 37330813 bytes 24672 pkt (dropped 40, overlimits 24656 requeues 0) \n backlog 0b 0p requeues 0\n lended: 24672 borrowed: 0 giants: 0\n tokens: 19175 ctokens: 19175\n\n",
+ "finished": "2026-12-24T10:46:50.510459+00:00"
+}

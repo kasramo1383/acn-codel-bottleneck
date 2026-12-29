@@ -1,0 +1,16 @@
+id,round,kind,connections,rule,A_s,B_s,queues_at_1s
+r01-race-8conn-background,1,race,8,background,31.151561793,2.123268877000001,
+r01-race-8conn-connection,1,race,8,connection,31.033158834000005,16.240892083000006,9
+r01-race-8conn-person,1,race,8,person,31.256004950999994,3.8460177259999995,2
+r02-race-8conn-person,2,race,8,person,31.049134956000017,3.8325404109999965,2
+r02-race-8conn-connection,2,race,8,connection,30.996103051999995,16.364327626999994,8
+r02-race-8conn-background,2,race,8,background,31.124474978999984,2.0035310760000016,
+r03-race-8conn-connection,3,race,8,connection,31.261258518999995,16.500836265000004,9
+r03-race-8conn-person,3,race,8,person,31.324339235000025,3.7564549379999903,2
+r03-race-8conn-background,3,race,8,background,31.122249090000025,2.0115785529999926,
+r04-race-8conn-background,4,race,8,background,31.10510107700003,2.0001577890000135,
+r04-race-8conn-connection,4,race,8,connection,30.99428115400002,16.242117264,7
+r04-race-8conn-person,4,race,8,person,31.296490500000004,3.8328509350000104,2
+r05-race-8conn-connection,5,race,8,connection,31.378479556000002,14.814081965000014,8
+r05-race-8conn-person,5,race,8,person,31.16974985600001,3.7918350749999945,1
+r05-race-8conn-background,5,race,8,background,31.117919268000037,2.1384650400000282,

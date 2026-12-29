@@ -1,0 +1,65 @@
+[
+ {
+  "id": "r01-race-8conn-connection",
+  "round": 1,
+  "kind": "race",
+  "connections": 8,
+  "rule": "connection"
+ },
+ {
+  "id": "r01-race-1conn-person",
+  "round": 1,
+  "kind": "race",
+  "connections": 1,
+  "rule": "person"
+ },
+ {
+  "id": "r01-race-1conn-background",
+  "round": 1,
+  "kind": "race",
+  "connections": 1,
+  "rule": "background"
+ },
+ {
+  "id": "r01-steady-8conn-person",
+  "round": 1,
+  "kind": "steady",
+  "connections": 8,
+  "rule": "person"
+ },
+ {
+  "id": "r01-steady-8conn-background",
+  "round": 1,
+  "kind": "steady",
+  "connections": 8,
+  "rule": "background"
+ },
+ {
+  "id": "r01-race-8conn-background",
+  "round": 1,
+  "kind": "race",
+  "connections": 8,
+  "rule": "background"
+ },
+ {
+  "id": "r01-race-8conn-person",
+  "round": 1,
+  "kind": "race",
+  "connections": 8,
+  "rule": "person"
+ },
+ {
+  "id": "r01-race-1conn-connection",
+  "round": 1,
+  "kind": "race",
+  "connections": 1,
+  "rule": "connection"
+ },
+ {
+  "id": "r01-steady-8conn-connection",
+  "round": 1,
+  "kind": "steady",
+  "connections": 8,
+  "rule": "connection"
+ }
+]

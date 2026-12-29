@@ -1,0 +1,107 @@
+[
+ {
+  "id": "r01-race-8conn-background",
+  "round": 1,
+  "kind": "race",
+  "connections": 8,
+  "rule": "background"
+ },
+ {
+  "id": "r01-race-8conn-connection",
+  "round": 1,
+  "kind": "race",
+  "connections": 8,
+  "rule": "connection"
+ },
+ {
+  "id": "r01-race-8conn-person",
+  "round": 1,
+  "kind": "race",
+  "connections": 8,
+  "rule": "person"
+ },
+ {
+  "id": "r02-race-8conn-person",
+  "round": 2,
+  "kind": "race",
+  "connections": 8,
+  "rule": "person"
+ },
+ {
+  "id": "r02-race-8conn-connection",
+  "round": 2,
+  "kind": "race",
+  "connections": 8,
+  "rule": "connection"
+ },
+ {
+  "id": "r02-race-8conn-background",
+  "round": 2,
+  "kind": "race",
+  "connections": 8,
+  "rule": "background"
+ },
+ {
+  "id": "r03-race-8conn-connection",
+  "round": 3,
+  "kind": "race",
+  "connections": 8,
+  "rule": "connection"
+ },
+ {
+  "id": "r03-race-8conn-person",
+  "round": 3,
+  "kind": "race",
+  "connections": 8,
+  "rule": "person"
+ },
+ {
+  "id": "r03-race-8conn-background",
+  "round": 3,
+  "kind": "race",
+  "connections": 8,
+  "rule": "background"
+ },
+ {
+  "id": "r04-race-8conn-background",
+  "round": 4,
+  "kind": "race",
+  "connections": 8,
+  "rule": "background"
+ },
+ {
+  "id": "r04-race-8conn-connection",
+  "round": 4,
+  "kind": "race",
+  "connections": 8,
+  "rule": "connection"
+ },
+ {
+  "id": "r04-race-8conn-person",
+  "round": 4,
+  "kind": "race",
+  "connections": 8,
+  "rule": "person"
+ },
+ {
+  "id": "r05-race-8conn-connection",
+  "round": 5,
+  "kind": "race",
+  "connections": 8,
+  "rule": "connection"
+ },
+ {
+  "id": "r05-race-8conn-person",
+  "round": 5,
+  "kind": "race",
+  "connections": 8,
+  "rule": "person"
+ },
+ {
+  "id": "r05-race-8conn-background",
+  "round": 5,
+  "kind": "race",
+  "connections": 8,
+  "rule": "background"
+ }
+]

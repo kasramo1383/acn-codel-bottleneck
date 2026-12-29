@@ -1,0 +1,14 @@
+[
+ {
+  "id": "file1-automatic",
+  "kind": "file",
+  "round": 1,
+  "rule": "automatic"
+ },
+ {
+  "id": "share1-automatic",
+  "kind": "share",
+  "round": 1,
+  "rule": "automatic"
+ }
+]

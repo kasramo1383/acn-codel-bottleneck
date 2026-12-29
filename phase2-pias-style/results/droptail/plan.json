@@ -1,0 +1,74 @@
+[
+ {
+  "id": "r1-1conn-droptail",
+  "round": 1,
+  "rule": "droptail",
+  "connections": 1
+ },
+ {
+  "id": "r1-8conn-droptail",
+  "round": 1,
+  "rule": "droptail",
+  "connections": 8
+ },
+ {
+  "id": "r1-1conn-pias-droptail",
+  "round": 1,
+  "rule": "pias-droptail",
+  "connections": 1
+ },
+ {
+  "id": "r1-8conn-pias-droptail",
+  "round": 1,
+  "rule": "pias-droptail",
+  "connections": 8
+ },
+ {
+  "id": "r2-1conn-pias-droptail",
+  "round": 2,
+  "rule": "pias-droptail",
+  "connections": 1
+ },
+ {
+  "id": "r2-1conn-droptail",
+  "round": 2,
+  "rule": "droptail",
+  "connections": 1
+ },
+ {
+  "id": "r2-8conn-droptail",
+  "round": 2,
+  "rule": "droptail",
+  "connections": 8
+ },
+ {
+  "id": "r2-8conn-pias-droptail",
+  "round": 2,
+  "rule": "pias-droptail",
+  "connections": 8
+ },
+ {
+  "id": "r3-8conn-pias-droptail",
+  "round": 3,
+  "rule": "pias-droptail",
+  "connections": 8
+ },
+ {
+  "id": "r3-8conn-droptail",
+  "round": 3,
+  "rule": "droptail",
+  "connections": 8
+ },
+ {
+  "id": "r3-1conn-pias-droptail",
+  "round": 3,
+  "rule": "pias-droptail",
+  "connections": 1
+ },
+ {
+  "id": "r3-1conn-droptail",
+  "round": 3,
+  "rule": "droptail",
+  "connections": 1
+ }
+]

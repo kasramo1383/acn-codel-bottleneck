@@ -1,0 +1,10 @@
+id,round,kind,connections,rule,A_s,B_s,queues_at_1s,A_mbps,B_mbps,A_share_pct
+r01-race-8conn-connection,1,race,8,connection,30.99285408100002,15.973735363999992,9,,,
+r01-race-1conn-person,1,race,1,person,32.535898143,3.585773228999983,2,,,
+r01-race-1conn-background,1,race,1,background,33.05643578399997,2.122189768999988,,,,
+r01-steady-8conn-person,1,steady,8,person,,,2,4.765354240000001,4.566548480000001,51.06519413009911
+r01-steady-8conn-background,1,steady,8,background,,,,0.8239536,8.666480640000001,8.681937824585779
+r01-race-8conn-background,1,race,8,background,31.149603040000102,2.1389644280000084,,,,
+r01-race-8conn-person,1,race,8,person,31.10932035199994,3.8487438829999974,2,,,
+r01-race-1conn-connection,1,race,1,connection,32.60688851400005,3.800445355000079,1,,,
+r01-steady-8conn-connection,1,steady,8,connection,,,9,8.22890048,1.03809024,88.79797907038369
