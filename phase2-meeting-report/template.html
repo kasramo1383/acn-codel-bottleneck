@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharing a slow link fairly: Phase 2 results</title>
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;src:url(data:font/woff2;base64,/*FONT*/) format("woff2")}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0b0d12,#f1f3f7);--mute:light-dark(#555c69,#a5adba);
+--rule:light-dark(#dfe2e8,#2b313b);--soft:light-dark(#f3f4f7,#181d25);
+--a:light-dark(#0a5cff,#3f82ff);--b:light-dark(#e6261f,#f0524b);
+--tcp:light-dark(#c47a00,#c98500);--quic:light-dark(#7a3ff2,#9a6bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1048px;margin:0 auto;padding:56px 24px 96px}
+h1,h2,h3,h4{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:30px;font-weight:800;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:700;margin-top:48px}
+h4{font-size:16px;font-weight:700}
+p{margin:12px 0 0;max-width:70ch}
+a{color:var(--a);text-underline-offset:3px}
+small,.note{font-size:14px;line-height:1.5;color:var(--mute)}
+header+section{margin-top:40px!important}section{margin-top:72px;padding-top:28px;border-top:2px solid var(--ink)}
+.meta{color:var(--mute);margin-top:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:18px}
+/* figures */
+figure{margin:52px 0 0}section>h2+figure{margin-top:32px}
+figcaption{padding-bottom:14px;max-width:80ch}
+figcaption b{display:block;font-size:17px;line-height:1.35}
+figcaption span{font-size:15px;color:var(--mute)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;margin:0 0 12px}
+.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-1px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px;align-items:center;height:24px;flex:1}
+.bar>div{position:relative;height:16px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c)}
+.bar u{position:absolute;top:7px;height:2px;background:var(--ink)}
+.bar u::before,.bar u::after{content:"";position:absolute;top:-3px;width:2px;height:8px;background:var(--ink)}
+.bar u::before{left:0}.bar u::after{right:0}
+.bar span{text-align:right;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.key{margin:14px 0 0;padding-left:20px}.key li{margin:4px 0}
+.hb>b{line-height:1.25;font-size:16px}.hb>b small{display:block;font-weight:400}
+.mh,.mr{display:grid;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));gap:4px 28px;align-items:center}
+.mh{padding-bottom:8px}.mh span{font-size:14px;font-weight:600;color:var(--mute)}.mr{padding:12px 0;border-top:1px solid var(--rule)}
+.mr>b{font-size:16px;line-height:1.25}.ql{display:none}
+.mr .bar{grid-template-columns:minmax(0,1fr) 50px}
+.bar.wide{grid-template-columns:minmax(0,1fr) 124px}.bar .t{opacity:.35}.lg .t::before{opacity:.35}
+.half .bar>div::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1.5px dashed var(--mute)}
+.half .bar{grid-template-columns:minmax(0,1fr) 52px}
+.sh{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:center;font-weight:600;font-size:15px}
+.sh+.sh{margin-top:6px}
+.sh>div{position:relative;display:flex;gap:2px;height:24px}
+.sh i{display:block;font-style:normal;color:#fff;font-size:14px;line-height:24px;padding-left:9px;white-space:nowrap}
+.sh i:last-child{border-radius:0 4px 4px 0}
+.sp{position:relative;display:flex;gap:2px;height:24px}.sp i{font-style:normal;font-weight:600;color:#fff;font-size:14px;line-height:24px;padding-left:6px;white-space:nowrap}.sp i:last-child{border-radius:0 4px 4px 0}
+.sh div::after,.sp::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed #fff}
+svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+svg text{font:13px Figtree,system-ui,sans-serif;fill:var(--mute)}svg .v{fill:var(--ink);font-weight:700}
+/* testbed */
+.line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.line li{position:relative;padding:54px 20px 0 0}
+.line li::before{content:"";position:absolute;left:0;right:0;top:12px;height:16px;background:linear-gradient(var(--a) 0 7px,transparent 7px 9px,var(--b) 9px)}
+.line li:last-child::before{right:auto;width:20px}
+.line li::after{content:"";position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:16px;background:var(--bg);border:6px solid var(--ink)}
+.line li.hub::after{width:72px;background:var(--ink)}
+.line p{font-size:15px;line-height:1.5;margin-top:4px}
+/* tables and lists */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 20px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+th{font-weight:600;color:var(--mute);font-size:14px;vertical-align:bottom;line-height:1.3;border-bottom-color:var(--ink)}
+td:first-child{font-weight:600}.scroll td:first-child{white-space:nowrap}
+.n{text-align:right}td.n{white-space:nowrap}
+ul{max-width:76ch}
+@media screen and (max-width:760px){main{padding-top:36px}.three{grid-template-columns:minmax(0,1fr)}
+.mh{display:none}.mr{grid-template-columns:minmax(0,1fr);gap:10px}.ql{display:block}.hb{grid-template-columns:minmax(0,1fr)}
+.line{grid-template-columns:minmax(0,1fr)}.line li{padding:0 0 24px 58px}.line li::before{left:8px;right:auto;top:0;bottom:0;width:16px;height:auto;background:linear-gradient(90deg,var(--a) 0 7px,transparent 7px 9px,var(--b) 9px)}
+.line li:last-child::before{width:16px;height:20px;bottom:auto}.line li::after{top:0}.line li.hub::after{width:32px;height:64px}
+}
+@media print{:root{color-scheme:light}@page{margin:16mm 14mm}body{font-size:10pt}.mh,.mr{grid-template-columns:100px repeat(var(--n),minmax(0,1fr));column-gap:16px}figure{margin-top:20px}h3{margin-top:28px}main{padding:0;max-width:none}section{margin-top:36px}
+table{font-size:8pt}th{font-size:7.5pt}th,td{padding:5px 10px 5px 0}.scroll{overflow:visible}
+figure,tr,.line,section>p,.key{break-inside:avoid}h2,figcaption,.lg,.mh,section>p,.key{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+
+<header>
+<h1>Sharing a slow link fairly</h1>
+<p class="meta">TCP, QUIC and router queues. Advanced Computer Networks, Phase 2 results, 24 December 2026.</p>
+</header>
+
+<section id="setup">
+<h2>1. Setup</h2>
+<figure id="f1"><figcaption><b>Figure 1. The testbed</b><span>Four Linux network namespaces in one Ubuntu 24.04 virtual machine.</span></figcaption>
+<ol class="line">
+<li><h4>Server</h4><p>HTTPS over TCP (HTTP/1.1, TLS 1.3) and HTTP/3 over QUIC (aioquic 1.10.0). Both use CUBIC.</p></li>
+<li class="hub"><h4>Router with the bottleneck</h4><p>10 Mbit/s and a 100-packet queue: drop-tail, CoDel or FQ-CoDel.</p></li>
+<li><h4>Delay router</h4><p>Adds 20 ms each way, with no jitter or loss. The idle round trip averages about 47 ms.</p></li>
+<li><h4>Clients</h4><p>Bulk downloads that fill the link, plus short 64 KiB downloads on fresh connections.</p></li>
+</ol>
+</figure>
+<p>Graphs show medians across runs, except Figures 9 and 15, which show individual runs.</p>
+</section>
+
+<section id="queues">
+<h2>2. Queue comparison</h2>
+<p>A short 64 KiB download starts every half second, alternating TCP and QUIC, while bulk downloads fill the link. The p95 is the time that 95% of the short downloads finish within.</p>
+<figure id="f2"><figcaption><b>Figure 2. p95 of short downloads, in milliseconds</b><span>Thin lines show the lowest and highest run.</span></figcaption>
+<div class="lg"><span style="--c:var(--tcp)">Short TCP download</span><span style="--c:var(--quic)">Short QUIC download</span></div>
+{{p95}}
+</figure>
+<figure id="t1"><figcaption><b>Table 1. Delay and throughput</b><span>One TCP and one QUIC bulk download.</span></figcaption>
+{{cost}}
+</figure>
+<figure id="f3"><figcaption><b>Figure 3. Setup time and total time of a short download</b><span>Medians. “95 of 243 ms” means 95 ms of setup in a 243 ms download.</span></figcaption>
+<div class="lg"><span style="--c:var(--tcp)">TCP setup</span><span class=t style="--c:var(--tcp)">TCP after setup</span><span style="--c:var(--quic)">QUIC setup</span><span class=t style="--c:var(--quic)">QUIC after setup</span></div>
+{{phases}}
+</figure>
+<figure id="t2"><figcaption><b>Table 2. Retransmissions in short TCP downloads</b><span>One TCP and one QUIC bulk download, 250 short TCP downloads per queue.</span></figcaption>
+{{retx}}
+</figure>
+<figure id="f4"><figcaption><b>Figure 4. How two bulk downloads split the bandwidth</b><span>The dashed line marks an equal split. Thin lines show the lowest and highest run.</span></figcaption>
+{{split}}
+</figure>
+</section>
+
+<section id="ecn">
+<h2>3. ECN</h2>
+<p>With ECN on, the router can mark TCP packets instead of dropping them. Our QUIC stack does not support ECN, so its packets are still dropped. The bulk traffic is one TCP and one QUIC download, with four runs per setting.</p>
+<figure id="f5"><figcaption><b>Figure 5. p95 of short downloads with ECN off and on, in milliseconds</b><span>Thin lines show the lowest and highest run.</span></figcaption>
+<div class="lg"><span style="--c:var(--tcp)">Short TCP download</span><span style="--c:var(--quic)">Short QUIC download</span></div>
+{{ecn}}
+</figure>
+</section>
+
+<section id="pacing">
+<h2>4. Pacing and NewReno</h2>
+<p>Pacing spreads packets over time so fewer reach the router in a burst. In our baseline, QUIC used aioquic’s built-in pacer. The server had no <code>fq</code> scheduler for TCP.</p>
+<p>We changed one setting at a time. We disabled QUIC pacing, added Linux <code>fq</code> to pace TCP, or switched both senders from CUBIC to NewReno. Each setting ran three times with one TCP and one QUIC bulk download.</p>
+<figure id="f6"><figcaption><b>Figure 6. QUIC’s share of the bulk bandwidth</b><span>The dashed line marks an equal split. Thin lines show the lowest and highest run.</span></figcaption>
+{{pace}}
+</figure>
+</section>
+
+<section id="connections">
+<h2>5. Extra connections</h2>
+<p>Two people, A and B, download at the same time. A opens 1, 2, 4 or 8 connections, and B always uses one TCP connection. Each setting ran five times.</p>
+<figure id="f7"><figcaption><b>Figure 7. Share of the bandwidth when A opens 1, 2, 4 or 8 connections</b><span>Both keep downloading for 70 seconds. The number before each bar is how many connections A opens. The dashed line marks an equal split.</span></figcaption>
+<div class="lg"><span style="--c:var(--a)">A’s share</span><span style="--c:var(--b)">B’s share</span></div>
+{{share}}
+</figure>
+<figure id="f8"><figcaption><b>Figure 8. Seconds to finish each file</b><span>A downloads 32 MiB over QUIC and B downloads 2 MiB. Vertical lines show the lowest and highest run.</span></figcaption>
+<div class="lg"><span style="--c:var(--a)">A, 32 MiB</span><span style="--c:var(--b)">B, 2 MiB</span></div>
+<div class="three">{{finish}}</div>
+</figure>
+<figure id="f9"><figcaption><b>Figure 9. B’s waiting time in each of the five rounds</b><span>The same file test, comparing A on one connection with A on eight.</span></figcaption>
+<div class="lg"><span class=t style="--c:var(--b)">A uses 1 connection</span><span style="--c:var(--b)">A uses 8 connections</span></div>
+{{rounds}}
+</figure>
+<figure id="f10"><figcaption><b>Figure 10. p95 of a third person’s short downloads, in milliseconds</b><span>Person C requests 64 KiB every half second while A and B download. FQ-CoDel.</span></figcaption>
+<div class="lg"><span style="--c:var(--tcp)">C over TCP</span><span style="--c:var(--quic)">C over QUIC</span></div>
+{{third}}
+</figure>
+<figure id="f11"><figcaption><b>Figure 11. B’s bandwidth when A adds streams or connections, in Mbit/s</b><span>A uses QUIC. Thin lines show the lowest and highest run.</span></figcaption>
+{{streams}}
+</figure>
+<figure id="f12"><figcaption><b>Figure 12. Time for A to download 32 MiB alone</b><span>FQ-CoDel, with nobody else on the link. Thin lines show the lowest and highest run.</span></figcaption>
+{{solo}}
+</figure>
+</section>
+
+<section id="rules">
+<h2>6. Router rules that protect B</h2>
+<p>This is the file test from Figure 8, with A always on eight connections. Only the router’s rule changes. A and B have separate IP addresses, and each rule ran five times.</p>
+<ul class="key">
+<li><b>Normal FQ-CoDel:</b> one queue per connection.</li>
+<li><b>One queue per person:</b> FQ-CoDel picks the queue from the receiver’s IP address.</li>
+<li><b>A marked “background”:</b> the router serves B first, and A uses what is left, with at least 5% guaranteed.</li>
+</ul>
+<figure id="f13"><figcaption><b>Figure 13. Seconds to finish each file under three router rules</b><span>Thin lines show the lowest and highest run.</span></figcaption>
+<div class="lg"><span style="--c:var(--a)">A, 32 MiB</span><span style="--c:var(--b)">B, 2 MiB</span></div>
+{{rules}}
+</figure>
+</section>
+
+<section id="auto">
+<h2>7. A router that finds the heavy user by itself</h2>
+<p>B now arrives 10 seconds after A has started, and A uses eight connections. The automatic rule counts what each person downloads. After 4 MiB, that person’s packets wait behind everyone else’s, with at least 5% guaranteed. People over the limit share equally, and five quiet seconds reset the count.</p>
+<figure id="f14"><figcaption><b>Figure 14. Seconds to finish each file when B arrives later</b><span>Each person’s time counts from their own start. Three runs per rule. Thin lines show the lowest and highest run.</span></figcaption>
+<div class="lg"><span style="--c:var(--a)">A, 32 MiB</span><span style="--c:var(--b)">B, 2 MiB</span></div>
+{{auto}}
+</figure>
+<figure id="f15"><figcaption><b>Figure 15. Share of the bandwidth when B keeps downloading</b><span>Measured from 5 to 20 seconds after B arrives. The dashed line marks an equal split. One run per rule.</span></figcaption>
+<div class="lg"><span style="--c:var(--a)">A’s share</span><span style="--c:var(--b)">B’s share</span></div>
+{{autoshare}}
+</figure>
+</section>
+
+<section id="pias">
+<h2>8. Counting per connection or per person</h2>
+<p>PIAS is a published method that lowers a connection’s priority as it sends more. We built a simplified version with four priority levels, where a connection moves down after 0.25, 1 and 4 MiB. Our automatic rule counts per person instead. A and B both use TCP here, and B arrives 10 seconds after A.</p>
+<figure id="f16"><figcaption><b>Figure 16. Seconds to finish each file, with A on one or eight connections</b><span>Each person’s time counts from their own start. Three runs per setting. Thin lines show the lowest and highest run.</span></figcaption>
+<div class="lg"><span style="--c:var(--a)">A, 32 MiB</span><span style="--c:var(--b)">B, 2 MiB</span></div>
+{{pias}}
+</figure>
+<figure id="f17"><figcaption><b>Figure 17. Seconds to finish each file, with one shared queue in each priority level</b><span>The same test with drop-tail or CoDel instead of FQ-CoDel. Three runs per setting. Thin lines show the lowest and highest run.</span></figcaption>
+<div class="lg"><span style="--c:var(--a)">A, 32 MiB</span><span style="--c:var(--b)">B, 2 MiB</span></div>
+{{shared}}
+</figure>
+</section>
+
+</main></body>
+</html>

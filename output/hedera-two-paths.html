@@ -1,0 +1,93 @@
+<div id="hedera-local-example" class="tabular-nums">
+  <h3>Two TCP flows, two 1 Gbit/s paths</h3>
+  <div class="viz-controls">
+    <label class="form-check form-switch">
+      <input id="hed-split" type="checkbox" class="form-check-input">
+      <span class="form-check-label">Move flow A to Core 1</span>
+    </label>
+  </div>
+  <svg width="100%" height="164" role="img" aria-label="Flow placement on two uplinks" style="display:block"></svg>
+  <div class="viz-row" aria-live="polite">
+    <strong id="hed-total"></strong>
+    <span class="text-muted text-small" id="hed-detail"></span>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("hedera-local-example")
+  const svg = root.querySelector("svg")
+  const split = root.querySelector("#hed-split")
+  const total = root.querySelector("#hed-total")
+  const detail = root.querySelector("#hed-detail")
+  const fg = "var(--foreground)"
+  const bg = "var(--background)"
+  const neutral = "color-mix(in srgb, var(--foreground) 46%, var(--background))"
+  const unused = "color-mix(in srgb, var(--foreground) 7%, var(--background))"
+  const flow = {A:"var(--viz-series-1)", B:"var(--viz-series-2)"}
+  function draw() {
+    const w = Math.max(1, Math.floor(svg.getBoundingClientRect().width || root.clientWidth || 320))
+    svg.setAttribute("viewBox","0 0 "+w+" 164")
+    svg.replaceChildren()
+    function add(tag, props, text) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg",tag)
+      for (const [k,v] of Object.entries(props)) el.setAttribute(k,v)
+      if (text !== undefined) el.textContent = text
+      svg.appendChild(el)
+    }
+    function label(x,y,t,size=13,anchor="middle",weight=500) {
+      add("text",{x,y,fill:fg,"font-size":size,"text-anchor":anchor,"font-weight":weight},t)
+    }
+    const start = w < 400 ? 83 : 110
+    const end = w - 3
+    const paths = split.checked ? [["B"],["A"]] : [["A","B"],[]]
+    const capacity = 1000
+    let throughput = 0
+    const description = []
+    for (const [i,group] of paths.entries()) {
+      const y = 44+76*i
+      const x = start-9
+      const bend = 53+(start-53)/2
+      const ink = group.length ? "color-mix(in srgb, var(--foreground) 70%, var(--background))" : neutral
+      add("path",{d:"M52 82 H"+bend+" V"+y+" H"+x,fill:"none",stroke:ink,"stroke-linejoin":"round","stroke-width":1.5,"stroke-dasharray":group.length?"none":"3 4"})
+      if (group.length) add("path",{d:"M"+(x-5)+" "+(y-4)+" l5 4 -5 4",fill:"none",stroke:ink,"stroke-width":1.5,"stroke-linejoin":"round"})
+      label(start,y-23,"Core "+i,13,"start")
+      label(end,y-23,group.length?"1,000 Mb/s":"0 Mb/s",13,"end")
+      if (!group.length) {
+        add("rect",{x:start,y:y-16,width:end-start,height:32,rx:4,fill:unused})
+        label((start+end)/2,y+4.5,"Unused",13)
+        description.push("Core "+i+" unused")
+        continue
+      }
+      throughput+=capacity
+      const segment = (end-start)/group.length
+      for (const [j,name] of group.entries()) {
+        const x0 = start+j*segment
+        const share = capacity/group.length
+        const text = (segment<133 ? name : "Flow "+name)+" · "+share.toLocaleString("en-US")+" Mb/s"
+        add("rect",{x:x0,y:y-16,width:segment-(j===0 && group.length>1 ? 2 : 0),height:32,rx:4,fill:"color-mix(in srgb, "+flow[name]+" 24%, "+bg+")"})
+        label(x0+segment/2,y+4.5,text,segment<127 ? 12 : 13)
+        description.push("Flow "+name+" via Core "+i+" at "+share+" megabits per second")
+      }
+    }
+    add("circle",{cx:26,cy:82,r:24,fill:unused,stroke:neutral})
+    label(26,86,"Agg 0",12)
+    svg.setAttribute("aria-label",description.join(". "))
+    total.textContent = throughput/1000+" of 2 Gbit/s used"
+    detail.textContent = split.checked ? "One flow per path" : "Both flows share one path"
+  }
+  function restore(state) {
+    split.checked = state?.modelContent?.separatePaths === true
+    draw()
+  }
+  split.addEventListener("change",()=>{
+    draw()
+    window.openai?.setWidgetState?.({modelContent:{separatePaths:split.checked},privateContent:null}).catch(()=>{})
+  })
+  window.addEventListener("openai:set_globals",e=>{
+    const globals=e.detail?.globals
+    if (globals && "widgetState" in globals) restore(globals.widgetState)
+  })
+  restore(window.openai?.widgetState)
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(draw).observe(root)
+})()
+</script>

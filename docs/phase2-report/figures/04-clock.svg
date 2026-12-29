@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="382" viewBox="-18 -18 546 191" role="img" aria-labelledby="fig-04-clock-title fig-04-clock-desc" stroke-linejoin="round"><title id="fig-04-clock-title">The 70-second continuous test</title><desc id="fig-04-clock-desc">Two long downloads start together. The middle 50 seconds supply bulk rates. Client C starts 100 small requests at half-second intervals within that window.</desc><rect x="-18" y="-18" width="546" height="191" fill="white"/>
+<rect x="0" y="0" width="510" height="155" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">The 70-second continuous test</text>
+<polyline points="102,40 102,129" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="102" y="146" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">0 s</text>
+<polyline points="158.3,40 158.3,129" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="158.3" y="146" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">10 s</text>
+<polyline points="214.6,40 214.6,129" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="214.6" y="146" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">20 s</text>
+<polyline points="270.9,40 270.9,129" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="270.9" y="146" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">30 s</text>
+<polyline points="327.2,40 327.2,129" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="327.2" y="146" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">40 s</text>
+<polyline points="383.5,40 383.5,129" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="383.5" y="146" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">50 s</text>
+<polyline points="439.8,40 439.8,129" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="439.8" y="146" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">60 s</text>
+<polyline points="496.1,40 496.1,129" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="496.1" y="146" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="500">70 s</text>
+<rect x="158.3" y="32" width="281.5" height="95" fill="#E4F5F0"/>
+<text x="130.15" y="44" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.9" font-weight="600">Warm up</text>
+<text x="299.05" y="44" fill="#006F60" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.9" font-weight="600">Count bulk bytes for 50 seconds</text>
+<text x="467.95" y="44" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.9" font-weight="600">Finish</text>
+<text x="0" y="65" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.5" font-weight="700">A    Large</text>
+<rect x="102" y="55" width="394.1" height="12" fill="#154FBB"/>
+<text x="0" y="89" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.5" font-weight="700">B    Competing</text>
+<rect x="102" y="79" width="394.1" height="12" fill="#A94018"/>
+<text x="0" y="115" fill="#006F60" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.5" font-weight="700">C    Short</text>
+<rect x="158.3" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="161.115" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="163.93" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="166.745" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="169.56" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="172.375" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="175.19" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="178.005" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="180.82" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="183.635" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="186.45" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="189.265" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="192.08" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="194.895" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="197.71" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="200.525" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="203.34" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="206.155" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="208.97" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="211.785" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="214.6" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="217.415" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="220.23" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="223.045" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="225.86" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="228.675" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="231.49" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="234.305" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="237.12" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="239.935" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="242.75" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="245.565" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="248.38" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="251.195" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="254.01" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="256.825" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="259.64" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="262.455" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="265.27" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="268.085" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="270.9" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="273.715" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="276.53" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="279.345" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="282.16" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="284.975" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="287.79" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="290.605" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="293.42" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="296.235" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="299.05" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="301.865" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="304.68" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="307.495" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="310.31" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="313.125" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="315.94" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="318.755" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="321.57" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="324.385" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="327.2" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="330.015" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="332.83" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="335.645" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="338.46" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="341.275" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="344.09" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="346.905" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="349.72" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="352.535" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="355.35" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="358.165" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="360.98" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="363.795" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="366.61" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="369.425" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="372.24" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="375.055" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="377.87" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="380.685" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="383.5" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="386.315" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="389.13" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="391.945" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="394.76" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="397.575" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="400.39" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="403.205" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="406.02" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="408.835" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="411.65" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="414.465" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="417.28" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="420.095" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="422.91" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="425.725" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="428.54" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="431.355" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="434.17" y="104" width="1.35" height="14" fill="#006F60"/>
+<rect x="436.985" y="104" width="1.35" height="14" fill="#006F60"/>
+<polyline points="158.3,27 158.3,130" fill="none" stroke="#006F60" stroke-width="1" stroke-dasharray="3 2"/>
+<polyline points="439.8,27 439.8,130" fill="none" stroke="#006F60" stroke-width="1" stroke-dasharray="3 2"/>
+</svg>

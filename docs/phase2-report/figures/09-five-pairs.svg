@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="480" viewBox="-18 -18 546 240" role="img" aria-labelledby="fig-09-five-pairs-title fig-09-five-pairs-desc" stroke-linejoin="round"><title id="fig-09-five-pairs-title">Time saved by A and extra wait for B</title><desc id="fig-09-five-pairs-desc">Across five paired races, A saves between 1.41 and 1.82 seconds. B waits between 12.55 and 12.91 seconds longer.</desc><rect x="-18" y="-18" width="546" height="240" fill="white"/>
+<rect x="0" y="0" width="510" height="204" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">Time saved by A and extra wait for B</text>
+<rect x="321" y="5" width="10" height="8" fill="#154FBB"/>
+<text x="337" y="13" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">A saved</text>
+<rect x="410" y="5" width="10" height="8" fill="#A94018"/>
+<text x="426" y="13" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">B waited</text>
+<polyline points="64,27 64,179" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="64" y="195" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">0 s</text>
+<polyline points="122.8,27 122.8,179" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="122.8" y="195" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">2 s</text>
+<polyline points="181.6,27 181.6,179" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="181.6" y="195" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">4 s</text>
+<polyline points="240.4,27 240.4,179" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="240.4" y="195" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">6 s</text>
+<polyline points="299.2,27 299.2,179" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="299.2" y="195" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">8 s</text>
+<polyline points="358,27 358,179" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="358" y="195" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">10 s</text>
+<polyline points="416.8,27 416.8,179" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="416.8" y="195" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">12 s</text>
+<polyline points="475.6,27 475.6,179" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="475.6" y="195" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">14 s</text>
+<text x="0" y="46" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Pair 1</text>
+<rect x="64" y="32.5" width="41.782" height="9" fill="#154FBB"/>
+<rect x="107.782" y="31.2" width="31.448" height="11.3" fill="#FFFFFF"/>
+<text x="110.782" y="40.3" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">1.42 s</text>
+<rect x="64" y="44.5" width="379.595" height="9" fill="#A94018"/>
+<rect x="445.595" y="43.2" width="37.243" height="11.3" fill="#FFFFFF"/>
+<text x="448.595" y="52.3" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">12.91 s</text>
+<text x="0" y="76" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Pair 2</text>
+<rect x="64" y="62.5" width="44.276" height="9" fill="#154FBB"/>
+<rect x="110.276" y="61.2" width="31.448" height="11.3" fill="#FFFFFF"/>
+<text x="113.276" y="70.3" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">1.51 s</text>
+<rect x="64" y="74.5" width="372.846" height="9" fill="#A94018"/>
+<rect x="438.846" y="73.2" width="37.243" height="11.3" fill="#FFFFFF"/>
+<text x="441.846" y="82.3" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">12.68 s</text>
+<text x="0" y="106" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Pair 3</text>
+<rect x="64" y="92.5" width="53.485" height="9" fill="#154FBB"/>
+<rect x="119.485" y="91.2" width="31.448" height="11.3" fill="#FFFFFF"/>
+<text x="122.485" y="100.3" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">1.82 s</text>
+<rect x="64" y="104.5" width="373.385" height="9" fill="#A94018"/>
+<rect x="439.385" y="103.2" width="37.243" height="11.3" fill="#FFFFFF"/>
+<text x="442.385" y="112.3" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">12.70 s</text>
+<text x="0" y="136" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Pair 4</text>
+<rect x="64" y="122.5" width="41.449" height="9" fill="#154FBB"/>
+<rect x="107.449" y="121.2" width="31.448" height="11.3" fill="#FFFFFF"/>
+<text x="110.449" y="130.3" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">1.41 s</text>
+<rect x="64" y="134.5" width="370.312" height="9" fill="#A94018"/>
+<rect x="436.312" y="133.2" width="37.243" height="11.3" fill="#FFFFFF"/>
+<text x="439.312" y="142.3" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">12.60 s</text>
+<text x="0" y="166" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Pair 5</text>
+<rect x="64" y="152.5" width="48.274" height="9" fill="#154FBB"/>
+<rect x="114.274" y="151.2" width="31.448" height="11.3" fill="#FFFFFF"/>
+<text x="117.274" y="160.3" fill="#154FBB" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">1.64 s</text>
+<rect x="64" y="164.5" width="368.936" height="9" fill="#A94018"/>
+<rect x="434.936" y="163.2" width="37.243" height="11.3" fill="#FFFFFF"/>
+<text x="437.936" y="172.3" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.5" font-weight="600">12.55 s</text>
+</svg>

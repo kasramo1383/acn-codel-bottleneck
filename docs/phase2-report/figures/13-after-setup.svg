@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="418" viewBox="-18 -18 546 209" role="img" aria-labelledby="fig-13-after-setup-title fig-13-after-setup-desc" stroke-linejoin="round"><title id="fig-13-after-setup-title">Time from secure connection to last byte</title><desc id="fig-13-after-setup-desc">With a single TCP bulk download and drop-tail, p95 after setup was 906 ms for TCP and 664 ms for QUIC. The gap was smaller under CoDel and FQ-CoDel.</desc><rect x="-18" y="-18" width="546" height="209" fill="white"/>
+<rect x="0" y="0" width="510" height="173" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">Time from secure connection to last byte</text>
+<rect x="370" y="5" width="10" height="8" fill="#006F60"/>
+<text x="386" y="13" fill="#006F60" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">TCP</text>
+<rect x="433" y="5" width="10" height="8" fill="#654094"/>
+<text x="449" y="13" fill="#654094" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">QUIC</text>
+<polyline points="86,30 86,145" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="86" y="163" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.3" font-weight="500">0 ms</text>
+<polyline points="163.6,30 163.6,145" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="163.6" y="163" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.3" font-weight="500">200 ms</text>
+<polyline points="241.2,30 241.2,145" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="241.2" y="163" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.3" font-weight="500">400 ms</text>
+<polyline points="318.8,30 318.8,145" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="318.8" y="163" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.3" font-weight="500">600 ms</text>
+<polyline points="396.4,30 396.4,145" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="396.4" y="163" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.3" font-weight="500">800 ms</text>
+<polyline points="474,30 474,145" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="474" y="163" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.3" font-weight="500">1000 ms</text>
+<text x="0" y="52" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.6" font-weight="600">Drop-tail</text>
+<rect x="86" y="36.1" width="351.595" height="11.2" fill="#006F60"/>
+<rect x="440.595" y="35.7" width="33.54" height="12" fill="#FFFFFF"/>
+<text x="443.595" y="45" fill="#006F60" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.2" font-weight="600">906.2</text>
+<rect x="86" y="50.7" width="257.446" height="11.2" fill="#654094"/>
+<rect x="346.446" y="50.3" width="33.54" height="12" fill="#FFFFFF"/>
+<text x="349.446" y="59.6" fill="#654094" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.2" font-weight="600">663.5</text>
+<text x="0" y="91" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.6" font-weight="600">CoDel</text>
+<rect x="86" y="75.1" width="69.274" height="11.2" fill="#006F60"/>
+<rect x="158.274" y="74.7" width="33.54" height="12" fill="#FFFFFF"/>
+<text x="161.274" y="84" fill="#006F60" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.2" font-weight="600">178.5</text>
+<rect x="86" y="89.7" width="65.78" height="11.2" fill="#654094"/>
+<rect x="154.78" y="89.3" width="33.54" height="12" fill="#FFFFFF"/>
+<text x="157.78" y="98.6" fill="#654094" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.2" font-weight="600">169.5</text>
+<text x="0" y="130" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.6" font-weight="600">FQ-CoDel</text>
+<rect x="86" y="114.1" width="66.937" height="11.2" fill="#006F60"/>
+<rect x="155.937" y="113.7" width="33.54" height="12" fill="#FFFFFF"/>
+<text x="158.937" y="123" fill="#006F60" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.2" font-weight="600">172.5</text>
+<rect x="86" y="128.7" width="65.007" height="11.2" fill="#654094"/>
+<rect x="154.007" y="128.3" width="33.54" height="12" fill="#FFFFFF"/>
+<text x="157.007" y="137.6" fill="#654094" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.2" font-weight="600">167.5</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="430" viewBox="-18 -18 546 215" role="img" aria-labelledby="fig-16-variation-title fig-16-variation-desc" stroke-linejoin="round"><title id="fig-16-variation-title">C’s short QUIC p95 in every primary block</title><desc id="fig-16-variation-desc">With eight connections, C’s QUIC p95 was higher in all five blocks. The difference narrowed to 215 milliseconds in block 4, where the one-connection run had three slow requests.</desc><rect x="-18" y="-18" width="546" height="215" fill="white"/>
+<rect x="0" y="0" width="510" height="179" fill="#FFFFFF"/>
+<text x="0" y="13" fill="#102F40" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="12.5" font-weight="700">C’s short QUIC p95 in every primary block</text>
+<circle cx="349" cy="9.5" r="4" fill="#006F60"/>
+<text x="360" y="13" fill="#006F60" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">1 × 8</text>
+<circle cx="440" cy="9.5" r="4.2" fill="#A94018"/>
+<circle cx="440" cy="9.5" r="2.268" fill="#FFFFFF"/>
+<text x="451" y="13" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">8 × 1</text>
+<polyline points="64,29 64,153" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="64" y="170" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">0 ms</text>
+<polyline points="169,29 169,153" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="169" y="170" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">200 ms</text>
+<polyline points="274,29 274,153" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="274" y="170" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">400 ms</text>
+<polyline points="379,29 379,153" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="379" y="170" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">600 ms</text>
+<polyline points="484,29 484,153" fill="none" stroke="#D4E1E5" stroke-width="0.8"/>
+<text x="484" y="170" fill="#465F6D" text-anchor="middle" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="9.4" font-weight="500">800 ms</text>
+<text x="0" y="44.3" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Block 1</text>
+<polyline points="234.514,41 451.491,41" fill="none" stroke="#A6B9C1" stroke-width="1.8"/>
+<circle cx="234.514" cy="41" r="4.3" fill="#006F60"/>
+<circle cx="451.491" cy="41" r="4.6" fill="#A94018"/>
+<circle cx="451.491" cy="41" r="2.484" fill="#FFFFFF"/>
+<text x="225.514" y="44.3" fill="#006F60" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">325</text>
+<text x="460.491" y="44.3" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">738</text>
+<text x="0" y="68.8" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Block 2</text>
+<polyline points="230.951,65.5 453.419,65.5" fill="none" stroke="#A6B9C1" stroke-width="1.8"/>
+<circle cx="230.951" cy="65.5" r="4.3" fill="#006F60"/>
+<circle cx="453.419" cy="65.5" r="4.6" fill="#A94018"/>
+<circle cx="453.419" cy="65.5" r="2.484" fill="#FFFFFF"/>
+<text x="221.951" y="68.8" fill="#006F60" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">318</text>
+<text x="462.419" y="68.8" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">742</text>
+<text x="0" y="93.3" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Block 3</text>
+<polyline points="219.993,90 446.17,90" fill="none" stroke="#A6B9C1" stroke-width="1.8"/>
+<circle cx="219.993" cy="90" r="4.3" fill="#006F60"/>
+<circle cx="446.17" cy="90" r="4.6" fill="#A94018"/>
+<circle cx="446.17" cy="90" r="2.484" fill="#FFFFFF"/>
+<text x="210.993" y="93.3" fill="#006F60" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">297</text>
+<text x="455.17" y="93.3" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">728</text>
+<text x="0" y="117.8" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Block 4</text>
+<polyline points="336.13,114.5 449.158,114.5" fill="none" stroke="#A6B9C1" stroke-width="1.8"/>
+<circle cx="336.13" cy="114.5" r="4.3" fill="#006F60"/>
+<circle cx="449.158" cy="114.5" r="4.6" fill="#A94018"/>
+<circle cx="449.158" cy="114.5" r="2.484" fill="#FFFFFF"/>
+<text x="327.13" y="117.8" fill="#006F60" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">518</text>
+<text x="458.158" y="117.8" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">734</text>
+<text x="0" y="142.3" fill="#465F6D" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10" font-weight="600">Block 5</text>
+<polyline points="226.764,139 455.662,139" fill="none" stroke="#A6B9C1" stroke-width="1.8"/>
+<circle cx="226.764" cy="139" r="4.3" fill="#006F60"/>
+<circle cx="455.662" cy="139" r="4.6" fill="#A94018"/>
+<circle cx="455.662" cy="139" r="2.484" fill="#FFFFFF"/>
+<text x="217.764" y="142.3" fill="#006F60" text-anchor="end" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">310</text>
+<text x="464.662" y="142.3" fill="#A94018" text-anchor="start" font-family="Avenir Next, Avenir, Arial, sans-serif" font-size="10.1" font-weight="600">746</text>
+</svg>

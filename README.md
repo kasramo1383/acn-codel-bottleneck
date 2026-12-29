@@ -2,6 +2,16 @@
 
 The [Phase 1 agreement](docs/PHASE_1.md) records the current scope, task owners, and open experiment decisions. The [original proposal](docs/PROJECT_PROPOSAL.md) preserves the design we brought to the first TA meeting.
 
+## Phase 2: TCP, QUIC and parallel downloads
+
+**Phase 2 with A and B only.** [Two clients, three queues](docs/PHASE2_AB_RESULTS.md) compares drop-tail, CoDel and FQ-CoDel across 195 runs. When A moved eight HTTP/3 downloads from one QUIC connection to eight, B waited longer in all 15 matched file comparisons. Open the [interactive replay](output/phase2-ab-queues.html), [four-page PDF](output/pdf/phase2-ab-queues.pdf) or [class materials with PNGs and data](output/phase2-ab-materials.zip).
+
+**Phase 2 full report.** [Who gets the bandwidth?](docs/phase2-report/README.md) explains the TCP and QUIC experiments, walks through the calculations and connects the results to the course papers. Read the [PDF](output/pdf/phase2-full-report.pdf), open the [offline report with replay](output/phase2-full-report.html) or use the [graphs and data for class](output/phase2-report-materials.zip).
+
+**Phase 2: TCP and QUIC at an AQM bottleneck.** The [Phase 2 design](docs/PHASE2_QUIC.md) extends the Phase 1 bottleneck to QUIC (HTTP/3, aioquic) against TCP + TLS 1.3, at a ~47 ms RTT, under drop-tail, CoDel, and FQ-CoDel, with its two papers and proposed decisions. Results are in [Phase 2 results](docs/PHASE2_RESULTS.md). The code is in `phase2/`, with `scripts/phase2-net.sh`.
+
+**Phase 2 parallel downloads.** The [measurement report](docs/PHASE2_PARALLEL_RESULTS.md) compares eight HTTP/3 streams sharing one connection with eight separate connections and includes parallel HTTP/1.1. Open the [file race replay](output/parallel-download-race.html) for the classroom demo or use the [runner guide](phase2/parallel/README.md) to reproduce the measurements.
+
 ## Start here
 
 - Develop the server and clients over `127.0.0.1` with native Python. Give the server a configurable bind address and port, and give the clients a configurable server URL so the same programs can run in the lab. Record the shared request schedule and load settings in the [workload guide](docs/WORKLOAD.md).
