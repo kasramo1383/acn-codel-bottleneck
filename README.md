@@ -2,6 +2,10 @@
 
 The [Phase 1 agreement](docs/PHASE_1.md) records the current scope, task owners, and open experiment decisions. The [original proposal](docs/PROJECT_PROPOSAL.md) preserves the design we brought to the first TA meeting.
 
+## Final phase
+
+The [final phase plan](docs/final/README.md) defines the shared contracts, the final experiment and one task file per member.
+
 ## Start here
 
 - Develop the server and clients over `127.0.0.1` with native Python. Give the server a configurable bind address and port, and give the clients a configurable server URL so the same programs can run in the lab. Record the shared request schedule and load settings in the [workload guide](docs/WORKLOAD.md).
