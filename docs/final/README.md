@@ -10,9 +10,8 @@ their own file, together with this one, to a coding agent and have the work impl
 | Amirreza | Final experiments: RTT, CPU control, run execution, the final campaign | [AMIRREZA.md](AMIRREZA.md) |
 | Sara | Validation and analysis: acceptance rules, tables, figures, results report | [SARA.md](SARA.md) |
 
-**Status.** Everything here is *Proposed* until the owner in the [decision table](#10-decisions) confirms it.
-Nothing described as "new" exists yet. Names under "existing" were checked against `main` at `7d8842f` and
-the `phase-2` branch at `0799d16`.
+The settings below are final: implement them as written. Packages described as "new" do not exist yet; everything
+called "existing" is on `main`.
 
 ## 1. What we are building
 
@@ -37,10 +36,10 @@ bottleneck-rate discovery, public hosting.
 1. **Nothing existing is removed or changed in behavior.** `netbench.experiments`, `netbench.ecn`,
    `netbench.cake`, `netbench.dropeval`, `phase2.*`, `phase2-*` and everything under `results/` stay as they
    are. A new option in existing code must default to the old behavior.
-2. New code goes in the packages listed in [section 4](#4-code-layout-and-ownership). Edit only files you own.
-   To change someone else's file or a contract in this document, open a pull request and ask the owner.
-3. Work on your own branch (`final/kasra`, `final/nima`, `final/amirreza`, `final/sara`) and merge to `main`
-   by pull request. Review pairs: Kasra and Amirreza; Nima and Sara.
+2. New code goes in the packages listed in [section 4](#4-code-layout-and-ownership). Edit only the files you own, and
+   use the contracts in sections 5 to 8 to connect to the other parts.
+3. Work on your own branch (`final/kasra`, `final/nima`, `final/amirreza`, `final/sara`) and merge it into `main` when
+   your part works.
 4. The full test suite passes before every merge: `python3 -m unittest discover -s tests -t . -v`.
    New tests run without root, without a network lab and without `tc`.
 5. Python 3.11 or newer. The runtime uses only the standard library plus the pinned packages in
@@ -54,8 +53,7 @@ bottleneck-rate discovery, public hosting.
 
 ## 3. What already exists
 
-The TCP/QUIC work is on the `phase-2` branch, which already contains `main`. **Merging it is step G0**, and
-every path below assumes that merge.
+All Phase 1 and Phase 2 work, including the TCP/QUIC code and results, is on `main`.
 
 | Existing part | Use it for |
 | --- | --- |
@@ -110,7 +108,7 @@ scripts/acnlab               Kasra      wrapper for `python3 -m netbench.lab`
 examples/*.json              Nima       ready-to-run specs
 tests/lab/                   Kasra, Amirreza (own modules)
 tests/final/  tests/analysis/  tests/web/
-tests/fixtures/final/        shared     contract fixtures from G1
+tests/fixtures/final/        Kasra, Sara   contract fixtures (section 10)
 ```
 
 ## 5. Contract A: experiment spec
@@ -277,7 +275,7 @@ the link rate) or `heavy`.
 ## 8. Contract D: jobs
 
 The web interface and the engine communicate only through files, so each can be built and tested alone.
-The root is `var/jobs/` (add `var/` to `.gitignore` in G1).
+The root is `var/jobs/` (ignored by git).
 
 | File | Written by | Content |
 | --- | --- | --- |
@@ -365,8 +363,7 @@ A run counts only if all of these hold. The evaluator records every failed rule 
 | `ecn_not_exercised` | ECN cells: marks above 0 at the router and CE received at the client |
 
 Completion time, failures, goodput and utilization are **results** and never a reason for rejection. The
-numeric limits may be changed once, after the pilot and before the first final run, by editing this table.
-After that they are frozen. A rejected run is replaced by a new run linked through `replaces`; if three
+numeric limits may be adjusted once, after the pilot and before the first final run. After that they stay fixed. A rejected run is replaced by a new run linked through `replaces`; if three
 attempts in one slot fail, stop and investigate.
 
 ### Metric definitions
@@ -384,42 +381,25 @@ attempts in one slot fail, stop and investigate.
 
 Never pool requests from several runs into one percentile and present it as a cell p95.
 
-## 10. Decisions
+## 10. Order of work
 
-| ID | Decision | Owner | Status |
-| --- | --- | --- | --- |
-| F1 | Spec (section 5) and queue configuration | Kasra | Proposed |
-| F2 | Traffic settings in sections 5 and 9 | Nima | Proposed |
-| F3 | RTT placement, calibration, CPU layout, matrix | Amirreza | Proposed |
-| F4 | Acceptance rules, metrics, analysis output | Sara | Proposed |
-| F5 | Run directory and job files (sections 6 and 8) | all four | Proposed |
+1. **Fixtures.** Kasra adds the spec and job fixtures, Sara adds the run and report fixtures, all in
+   `tests/fixtures/final/`. This comes first because it lets everyone work alone.
+2. **Parallel work.** Each member builds and tests their part with the fixtures and existing data.
+3. **First full run.** One spec goes from the command line to an accepted run and a report on the lab machine.
+4. **Pilot and freeze.** One run of every cell, then the code and limits stay fixed.
+5. **Final campaign.** Five accepted runs in each of the 32 cells.
+6. **Integration and release.** The web interface runs real experiments and shows the campaign, the results report is
+   finished, installation is tested on a clean machine, and the version is tagged `v1.0`.
 
-An owner confirms a decision by changing its status to *Decided* in a pull request. These decisions apply
-only to the final phase. D1 to D5 in [PHASE_1.md](../PHASE_1.md#decision-register) stay unchanged.
+Fixtures: `spec-valid.json`, `spec-invalid.json` (a list of `{reason, spec}`), one accepted, one rejected and one
+unfinished run directory, `report.json`, and one job in each state. Build the run directories by converting real
+files from `results/phase2-20261220/runs/` and mark them `"fixture": true`.
 
-## 11. Order of work
+If time runs short, cut live charts first, then `automatic` sharing and the RED cells, then light-load repetitions
+from 5 to 3. Keep groups Q, B and C, the acceptance rules and the report.
 
-| Gate | Done when | Who |
-| --- | --- | --- |
-| **G0** Merge | `phase-2` is merged into `main` and all tests pass | Nima |
-| **G1** Contracts | F1 to F5 are decided; fixtures in `tests/fixtures/final/`; `var/` is ignored | all four, one short session |
-| **G2** Parallel work | Each member's own tests pass using fixtures and existing data | everyone, independently |
-| **G3** First full run | One spec goes from CLI to accepted run to report on the lab machine | Kasra, Amirreza, Sara |
-| **G4** Pilot | One run of every cell plus the CPU overload check; thresholds and code are frozen | Amirreza, Sara |
-| **G5** Campaign | 5 accepted runs in each of the 32 cells | Amirreza |
-| **G6** Integration | The web interface runs a real experiment and shows the final campaign | Nima, Kasra |
-| **G7** Release | Results report finished, installation tested on a clean machine, tag `v1.0` | everyone |
-
-The G1 fixtures are what make G2 independent: `spec-valid.json`, `spec-invalid.json` (a list of
-`{reason, spec}`), one complete accepted run directory, one rejected run directory, one unfinished run
-directory, `report.json`, and one job in each state. Build the run directories by converting real files from
-`results/phase2-20261220/runs/` and mark them `"fixture": true`.
-
-If time runs short, cut in this order: live charts in the web interface; `automatic` sharing and RED cells;
-repetitions of the light-load cells from 5 to 3. Never cut groups Q, B and C, the acceptance rules, or the
-report.
-
-## 12. Finished means
+## 11. Finished means
 
 - A person who did not write the installer follows the README on a clean Ubuntu machine, starts the web
   interface, runs a ready example and reads its result.

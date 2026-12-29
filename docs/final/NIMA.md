@@ -5,7 +5,7 @@ Read [the shared plan](README.md) first, especially sections 5, 7 and 8.
 **Goal.** A person who has never used `tc` can define an experiment, run it, watch it, and compare its result
 with others in the browser. The interface also presents our final campaign.
 
-**You own:** `netbench/web/`, `examples/`, `tests/web/`, and gate G0 (merging `phase-2`).
+**You own:** `netbench/web/`, `examples/`, and `tests/web/`.
 
 **You do not own:** the runner, queue configuration, job worker, or any metric calculation.
 
@@ -16,13 +16,6 @@ with others in the browser. The interface also presents our final campaign.
 > root or network lab is needed. Use only the Python standard library and plain HTML, CSS and JavaScript,
 > with no build step and no external requests. Never compute a metric in the browser that the analysis
 > already provides. Check every screen in a real browser and report what you tested.
-
-## N0. Merge the TCP/QUIC work (gate G0)
-
-- `phase-2` already contains `main` at `7d8842f`. If `main` has moved, merge it into `phase-2` first.
-- Before opening the pull request, consider removing generated archives (`output/*.zip`): the raw data and the
-  scripts that build them are already in the repository.
-- Confirm that no `key.pem` is tracked and that both suites pass, including `tests/p2_analysis`.
 
 ## Architecture
 
@@ -159,10 +152,9 @@ direction to look for and never promises a number. A test validates every exampl
 
 ## Order and hand-offs
 
-- N0 first, because everyone depends on it.
 - N1 to N6 need only the fixtures, the fake worker and Kasra's `spec.py`. Until `spec.py` is merged, use a
   stub that accepts the fixture specs.
-- Integration at G6: replace the fake worker with `python3 -m netbench.lab worker`, run three examples on the lab
+- Integration: replace the fake worker with `python3 -m netbench.lab worker`, run three examples on the lab
   machine, cancel one, and compare the page's numbers with `runs.csv`.
 
 ## Definition of done

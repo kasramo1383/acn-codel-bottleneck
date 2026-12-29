@@ -70,8 +70,8 @@ ip netns exec acn-unowned tc qdisc replace dev to-owned root netem delay <netem_
   before traffic and 20 after the queue has drained.
 
 **Placement check, once in the pilot.** Compare the return-path delay with a symmetric 20 + 20 ms delay for
-`Q-pfifo-heavy` and `Q-codel-heavy`, 3 runs each. Report p95 and goodput for both. If the medians differ by
-more than the spread of the runs, bring it to the team before freezing.
+`Q-pfifo-heavy` and `Q-codel-heavy`, 3 runs each. Report p95 and goodput for both. Keep the
+return-path delay for the campaign and report any difference as a limitation.
 
 **Offloads.** Turn `tso`, `gso` and `gro` off on all six veth interfaces and read them back with
 `ethtool -k`. With offloads on, a 100-packet queue holds super-packets and is not a 100-packet buffer.
@@ -150,7 +150,7 @@ phase, server that never becomes ready, client timeout, read-back mismatch, no T
   rejected attempts in one slot, stop the campaign with a clear message.
 - Never run two experiments at once. Wait at least 3 s between runs.
 
-## A6. Pilot and freeze (gate G4)
+## A6. Pilot and freeze
 
 1. Run `doctor`. Run everything on the chosen machine with other work stopped and automatic sleep disabled.
 2. Run `C-idle-rtt0`, `C-idle-rtt40` and `C-idle-rtt100` three times each. Completion times should be tight and
@@ -158,10 +158,10 @@ phase, server that never becomes ready, client timeout, read-back mismatch, no T
    This is the baseline cost of the machine.
 3. Run `pilot`. Review every cell with Sara: configuration, active bottleneck, marks in ECN cells, queue
    location in group B, CPU load, start lateness.
-4. Fix problems, decide the limits, set F3 and F4 to *Decided*, commit, then `freeze`.
+4. Fix problems, set the limits, commit, then `freeze`.
 5. Pilot data never enters final tables.
 
-## A7. Final campaign (gate G5)
+## A7. Final campaign
 
 - Start `run` in a terminal that survives disconnection. Check the first block completely before continuing.
 - Do not look at the direction of results to decide on repetitions, limits or replacements.

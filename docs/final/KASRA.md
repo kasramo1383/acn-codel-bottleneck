@@ -214,7 +214,7 @@ not replace this script.
 
 1. K1 and K2 first; Amirreza's runner calls them. Until they are merged, that work uses stubs with the same
    signatures.
-2. K3 and K4, then K5. Nima develops against job fixtures and needs K5 only at G6.
+2. K3 and K4, then K5. Nima develops against job fixtures and needs K5 only at integration.
 3. K6 and K7 last, on the integrated version.
 
 ## Definition of done

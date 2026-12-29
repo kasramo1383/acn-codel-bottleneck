@@ -81,7 +81,7 @@ the new code is right before it judges new data. Put the values below in a test.
 - `details` holds the measured value and the limit for each rule, so a reader sees how close a run was.
 - Keep all limits in one table at the top of `acceptance.py`, equal to section 9. A test compares the two.
 - Rules must not look at completion time, goodput or the hypothesis.
-- Before the freeze, plot each limit against the pilot distribution and agree on final values with Amirreza. The
+- Before the freeze, plot each limit against the pilot distribution and set the final values. The
   overload run must be rejected.
 
 *Tests:* start from the accepted fixture, break one thing at a time, and expect exactly that code. Include values
@@ -176,7 +176,7 @@ figure and verdict, then limitations. Escape all text. The same input gives the 
 - S1 to S4 need only fixtures and old results. Start immediately.
 - Give `evaluate_run` to Amirreza before the pilot, and `report.json` to Nima as early as possible, even with
   few fields filled.
-- Write sections 1 to 3 of the report during the campaign. Fill in results only after G5.
+- Write sections 1 to 3 of the report during the campaign. Fill in results only after the final campaign.
 
 ## Definition of done
 
