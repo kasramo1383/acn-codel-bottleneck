@@ -1,0 +1,419 @@
+{
+ "seed": 2026,
+ "runs": [
+  {
+   "run_id": "r1-pfifo-tcp-2c936e",
+   "rep": 1,
+   "qdisc": "pfifo",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r1-codel-tcp+tcp-db1093",
+   "rep": 1,
+   "qdisc": "codel",
+   "bulk": "tcp+tcp"
+  },
+  {
+   "run_id": "r1-pfifo-tcp+quic-b2e925",
+   "rep": 1,
+   "qdisc": "pfifo",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r1-pfifo-tcp+tcp-2f237d",
+   "rep": 1,
+   "qdisc": "pfifo",
+   "bulk": "tcp+tcp"
+  },
+  {
+   "run_id": "r1-fq_codel-quic+quic-5b811d",
+   "rep": 1,
+   "qdisc": "fq_codel",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r1-codel-quic-8204c8",
+   "rep": 1,
+   "qdisc": "codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r1-fq_codel-quic-1bd459",
+   "rep": 1,
+   "qdisc": "fq_codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r1-fq_codel-tcp-f3fe9d",
+   "rep": 1,
+   "qdisc": "fq_codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r1-codel-quic+quic-26bec8",
+   "rep": 1,
+   "qdisc": "codel",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r1-pfifo-none-129aba",
+   "rep": 1,
+   "qdisc": "pfifo",
+   "bulk": "none"
+  },
+  {
+   "run_id": "r1-pfifo-quic-9e1af4",
+   "rep": 1,
+   "qdisc": "pfifo",
+   "bulk": "quic",
+   "replaced_by": "r1-pfifo-quic-ced373",
+   "rejected_reason": "late_start"
+  },
+  {
+   "run_id": "r1-pfifo-quic+quic-50cc8b",
+   "rep": 1,
+   "qdisc": "pfifo",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r1-fq_codel-tcp+tcp-2ca0ff",
+   "rep": 1,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+tcp"
+  },
+  {
+   "run_id": "r1-fq_codel-tcp+quic-7d0d33",
+   "rep": 1,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r1-codel-tcp+quic-06cdef",
+   "rep": 1,
+   "qdisc": "codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r1-codel-tcp-b7ee37",
+   "rep": 1,
+   "qdisc": "codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r2-pfifo-quic+quic-4ed19f",
+   "rep": 2,
+   "qdisc": "pfifo",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r2-fq_codel-tcp+tcp-12e66c",
+   "rep": 2,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+tcp"
+  },
+  {
+   "run_id": "r2-fq_codel-tcp+quic-1f2fe6",
+   "rep": 2,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r2-pfifo-tcp+quic-90c030",
+   "rep": 2,
+   "qdisc": "pfifo",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r2-codel-tcp-3940b7",
+   "rep": 2,
+   "qdisc": "codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r2-codel-tcp+quic-5705ab",
+   "rep": 2,
+   "qdisc": "codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r2-fq_codel-tcp-6a6ee8",
+   "rep": 2,
+   "qdisc": "fq_codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r2-fq_codel-quic+quic-272de8",
+   "rep": 2,
+   "qdisc": "fq_codel",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r2-pfifo-none-3a12a3",
+   "rep": 2,
+   "qdisc": "pfifo",
+   "bulk": "none"
+  },
+  {
+   "run_id": "r2-codel-tcp+tcp-17d517",
+   "rep": 2,
+   "qdisc": "codel",
+   "bulk": "tcp+tcp"
+  },
+  {
+   "run_id": "r2-codel-quic-e04f8b",
+   "rep": 2,
+   "qdisc": "codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r2-codel-quic+quic-50a0f3",
+   "rep": 2,
+   "qdisc": "codel",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r2-pfifo-quic-d1a329",
+   "rep": 2,
+   "qdisc": "pfifo",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r2-pfifo-tcp+tcp-6fb5da",
+   "rep": 2,
+   "qdisc": "pfifo",
+   "bulk": "tcp+tcp"
+  },
+  {
+   "run_id": "r2-pfifo-tcp-45a19c",
+   "rep": 2,
+   "qdisc": "pfifo",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r2-fq_codel-quic-1649d9",
+   "rep": 2,
+   "qdisc": "fq_codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r3-codel-tcp-e1650b",
+   "rep": 3,
+   "qdisc": "codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r3-pfifo-tcp-c989ef",
+   "rep": 3,
+   "qdisc": "pfifo",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r3-fq_codel-quic-e8d149",
+   "rep": 3,
+   "qdisc": "fq_codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r3-pfifo-quic+quic-3a47d0",
+   "rep": 3,
+   "qdisc": "pfifo",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r3-pfifo-tcp+quic-7ea790",
+   "rep": 3,
+   "qdisc": "pfifo",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r3-codel-tcp+tcp-2aad22",
+   "rep": 3,
+   "qdisc": "codel",
+   "bulk": "tcp+tcp"
+  },
+  {
+   "run_id": "r3-codel-quic-691744",
+   "rep": 3,
+   "qdisc": "codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r3-pfifo-tcp+tcp-ad0d89",
+   "rep": 3,
+   "qdisc": "pfifo",
+   "bulk": "tcp+tcp",
+   "replaced_by": "r3-pfifo-tcp+tcp-135ce3",
+   "rejected_reason": "late_start"
+  },
+  {
+   "run_id": "r3-fq_codel-tcp+tcp-df7392",
+   "rep": 3,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+tcp"
+  },
+  {
+   "run_id": "r3-pfifo-quic-233b34",
+   "rep": 3,
+   "qdisc": "pfifo",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r3-pfifo-none-219fda",
+   "rep": 3,
+   "qdisc": "pfifo",
+   "bulk": "none"
+  },
+  {
+   "run_id": "r3-fq_codel-tcp-162606",
+   "rep": 3,
+   "qdisc": "fq_codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r3-codel-quic+quic-9ea5ef",
+   "rep": 3,
+   "qdisc": "codel",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r3-fq_codel-quic+quic-9a94da",
+   "rep": 3,
+   "qdisc": "fq_codel",
+   "bulk": "quic+quic"
+  },
+  {
+   "run_id": "r3-codel-tcp+quic-eae40d",
+   "rep": 3,
+   "qdisc": "codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r3-fq_codel-tcp+quic-156fc2",
+   "rep": 3,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r4-fq_codel-quic-c3a0ad",
+   "rep": 4,
+   "qdisc": "fq_codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r4-codel-tcp-250310",
+   "rep": 4,
+   "qdisc": "codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r4-pfifo-quic-6f42e1",
+   "rep": 4,
+   "qdisc": "pfifo",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r4-fq_codel-tcp+quic-3a7f12",
+   "rep": 4,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r4-pfifo-tcp+quic-29f93b",
+   "rep": 4,
+   "qdisc": "pfifo",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r4-codel-tcp+quic-dcab6b",
+   "rep": 4,
+   "qdisc": "codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r4-fq_codel-tcp-904c4e",
+   "rep": 4,
+   "qdisc": "fq_codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r4-pfifo-tcp-b3f321",
+   "rep": 4,
+   "qdisc": "pfifo",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r4-codel-quic-deec1e",
+   "rep": 4,
+   "qdisc": "codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r5-codel-tcp+quic-7053d7",
+   "rep": 5,
+   "qdisc": "codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r5-pfifo-tcp+quic-6bbbaf",
+   "rep": 5,
+   "qdisc": "pfifo",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r5-fq_codel-tcp+quic-549e31",
+   "rep": 5,
+   "qdisc": "fq_codel",
+   "bulk": "tcp+quic"
+  },
+  {
+   "run_id": "r5-pfifo-tcp-c92e67",
+   "rep": 5,
+   "qdisc": "pfifo",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r5-codel-tcp-7f45d1",
+   "rep": 5,
+   "qdisc": "codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r5-fq_codel-quic-15930f",
+   "rep": 5,
+   "qdisc": "fq_codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r5-codel-quic-5ccc45",
+   "rep": 5,
+   "qdisc": "codel",
+   "bulk": "quic"
+  },
+  {
+   "run_id": "r5-fq_codel-tcp-d9dfb8",
+   "rep": 5,
+   "qdisc": "fq_codel",
+   "bulk": "tcp"
+  },
+  {
+   "run_id": "r5-pfifo-quic-5b1674",
+   "rep": 5,
+   "qdisc": "pfifo",
+   "bulk": "quic"
+  },
+  {
+   "rep": 1,
+   "qdisc": "pfifo",
+   "bulk": "quic",
+   "run_id": "r1-pfifo-quic-ced373",
+   "replaces": "r1-pfifo-quic-9e1af4"
+  },
+  {
+   "rep": 3,
+   "qdisc": "pfifo",
+   "bulk": "tcp+tcp",
+   "run_id": "r3-pfifo-tcp+tcp-135ce3",
+   "replaces": "r3-pfifo-tcp+tcp-ad0d89"
+  }
+ ]
+}

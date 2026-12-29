@@ -1,0 +1,5 @@
+aioquic==1.10.0
+cryptography==51.0.1
+pylsqpack==1.2.0
+# analysis plots only (python -m phase2.analyze --plots):
+# matplotlib

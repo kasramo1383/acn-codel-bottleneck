@@ -1,0 +1,65 @@
+{
+ "run_id": "r2-fq_codel-quic-1649d9",
+ "qdisc": "fq_codel",
+ "bulk": "quic",
+ "rep": 2,
+ "duration_s": 70.0,
+ "short": {
+  "count": 100,
+  "start": 10.0,
+  "interval": 0.5,
+  "size": 65536,
+  "timeout": 10.0
+ },
+ "started_utc": "2026-12-20T12:16:14Z",
+ "server_cpu_s": {
+  "tcp": 0.22,
+  "quic": 15.84
+ },
+ "counters_delta": {
+  "acn-server": {
+   "Ip.InReceives": 32326,
+   "Ip.InDelivers": 32326,
+   "Ip.OutRequests": 64460,
+   "Ip.OutTransmits": 64460,
+   "Tcp.PassiveOpens": 50,
+   "Tcp.InSegs": 1589,
+   "Tcp.OutSegs": 2748,
+   "Udp.InDatagrams": 30737,
+   "Udp.OutDatagrams": 62862,
+   "TcpExt.TW": 50,
+   "TcpExt.TCPHPHits": 48,
+   "TcpExt.TCPPureAcks": 739,
+   "TcpExt.TCPHPAcks": 550,
+   "TcpExt.TCPRcvCoalesce": 48,
+   "TcpExt.TCPOrigDataSent": 2550,
+   "TcpExt.TCPHystartDelayDetect": 24,
+   "TcpExt.TCPHystartDelayCwnd": 1344,
+   "TcpExt.TCPDelivered": 2550
+  },
+  "acn-client": {
+   "Ip.InReceives": 65496,
+   "Ip.InDelivers": 65496,
+   "Ip.OutRequests": 32326,
+   "Ip.OutTransmits": 32326,
+   "Tcp.ActiveOpens": 50,
+   "Tcp.InSegs": 2748,
+   "Tcp.OutSegs": 1589,
+   "Udp.InDatagrams": 62748,
+   "Udp.OutDatagrams": 30737,
+   "TcpExt.TW": 13,
+   "TcpExt.TCPHPHits": 78,
+   "TcpExt.TCPPureAcks": 100,
+   "TcpExt.TCPHPAcks": 100,
+   "TcpExt.TCPRcvCoalesce": 35,
+   "TcpExt.TCPOrigDataSent": 250,
+   "TcpExt.TCPDelivered": 300
+  }
+ },
+ "client_rc": [
+  0,
+  0
+ ],
+ "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 75648023 bytes 65496 pkt (dropped 114, overlimits 54459 requeues 0) \n backlog 0b 0p requeues 0\nqdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 \n Sent 75648023 bytes 65496 pkt (dropped 114, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 1514 drop_overlimit 0 new_flow_count 599 ecn_mark 0\n  new_flows_len 0 old_flows_len 1\n",
+ "finished_utc": "2026-12-20T12:17:26Z"
+}

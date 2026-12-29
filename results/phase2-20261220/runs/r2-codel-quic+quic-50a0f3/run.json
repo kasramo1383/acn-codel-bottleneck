@@ -1,0 +1,75 @@
+{
+ "run_id": "r2-codel-quic+quic-50a0f3",
+ "qdisc": "codel",
+ "bulk": "quic+quic",
+ "rep": 2,
+ "duration_s": 70.0,
+ "short": {
+  "count": 100,
+  "start": 10.0,
+  "interval": 0.5,
+  "size": 65536,
+  "timeout": 10.0
+ },
+ "started_utc": "2026-12-20T12:11:09Z",
+ "server_cpu_s": {
+  "tcp": 0.23,
+  "quic": 21.24
+ },
+ "counters_delta": {
+  "acn-server": {
+   "Ip.InReceives": 45259,
+   "Ip.InDelivers": 45259,
+   "Ip.OutRequests": 76102,
+   "Ip.OutTransmits": 76102,
+   "Tcp.PassiveOpens": 50,
+   "Tcp.InSegs": 1937,
+   "Tcp.OutSegs": 2741,
+   "Tcp.RetransSegs": 26,
+   "Udp.InDatagrams": 43322,
+   "Udp.OutDatagrams": 74446,
+   "TcpExt.TW": 50,
+   "TcpExt.TCPHPHits": 41,
+   "TcpExt.TCPPureAcks": 1067,
+   "TcpExt.TCPHPAcks": 570,
+   "TcpExt.TCPSackRecovery": 23,
+   "TcpExt.TCPFastRetrans": 26,
+   "TcpExt.TCPSackShifted": 137,
+   "TcpExt.TCPSackMerged": 175,
+   "TcpExt.TCPSackShiftFallback": 44,
+   "TcpExt.TCPRcvCoalesce": 41,
+   "TcpExt.TCPOrigDataSent": 2550,
+   "TcpExt.TCPHystartDelayDetect": 40,
+   "TcpExt.TCPHystartDelayCwnd": 1377,
+   "TcpExt.TCPDelivered": 2550
+  },
+  "acn-client": {
+   "Ip.InReceives": 76810,
+   "Ip.InDelivers": 76810,
+   "Ip.OutRequests": 45259,
+   "Ip.OutTransmits": 45259,
+   "Tcp.ActiveOpens": 50,
+   "Tcp.InSegs": 2741,
+   "Tcp.OutSegs": 1937,
+   "Udp.InDatagrams": 74069,
+   "Udp.OutDatagrams": 43322,
+   "TcpExt.TW": 10,
+   "TcpExt.DelayedACKs": 17,
+   "TcpExt.TCPHPHits": 79,
+   "TcpExt.TCPPureAcks": 100,
+   "TcpExt.TCPHPAcks": 100,
+   "TcpExt.TCPRcvCoalesce": 410,
+   "TcpExt.TCPOFOQueue": 375,
+   "TcpExt.TCPOrigDataSent": 250,
+   "TcpExt.TCPDelivered": 300,
+   "TcpExt.TCPAckCompressed": 49
+  }
+ },
+ "client_rc": [
+  0,
+  0,
+  0
+ ],
+ "tc_final": "qdisc htb 1: root refcnt 5 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000\n Sent 85523939 bytes 76810 pkt (dropped 403, overlimits 72150 requeues 0) \n backlog 0b 0p requeues 0\nqdisc codel 10: parent 1:10 limit 100p target 5ms interval 100ms \n Sent 85523939 bytes 76810 pkt (dropped 403, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  count 1 lastcount 1 ldelay 2us drop_next 0us\n  maxpacket 1514 ecn_mark 0 drop_overlimit 7\n",
+ "finished_utc": "2026-12-20T12:12:22Z"
+}

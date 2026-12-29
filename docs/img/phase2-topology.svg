@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Phase 2 testbed topology</title>
+  <rect width="1180" height="560" fill="#ffffff"/>
+
+  <!-- VM frame -->
+  <rect x="14" y="14" width="1152" height="532" rx="10" fill="#fafafa" stroke="#bdbdbd" stroke-dasharray="6 4"/>
+  <text x="30" y="38" font-size="13" fill="#666666">Ubuntu 24.04 VM (QEMU + HVF on macOS, kernel 6.8, 4 vCPU). Each box is a Linux network namespace; links are veth pairs with TSO/GSO/GRO off.</text>
+
+  <!-- ============ acn-server ============ -->
+  <rect x="34" y="90" width="230" height="250" rx="8" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+  <text x="149" y="116" font-size="16" font-weight="600" text-anchor="middle" fill="#191919">acn-server</text>
+  <text x="149" y="135" font-size="12" text-anchor="middle" fill="#666666">10.77.1.1</text>
+  <rect x="50" y="150" width="198" height="54" rx="6" fill="#e9f2fc" stroke="#257de0"/>
+  <text x="149" y="171" font-size="12.5" text-anchor="middle" fill="#191919">HTTP/1.1 + TLS 1.3 over TCP</text>
+  <text x="149" y="190" font-size="11.5" text-anchor="middle" fill="#666666">:8443/tcp · Linux CUBIC</text>
+  <rect x="50" y="214" width="198" height="54" rx="6" fill="#fdeee6" stroke="#f47230"/>
+  <text x="149" y="235" font-size="12.5" text-anchor="middle" fill="#191919">HTTP/3 over QUIC (aioquic)</text>
+  <text x="149" y="254" font-size="11.5" text-anchor="middle" fill="#666666">:8443/udp · CUBIC, paced</text>
+  <text x="149" y="292" font-size="11.5" text-anchor="middle" fill="#666666">/short: 64 KiB object</text>
+  <text x="149" y="310" font-size="11.5" text-anchor="middle" fill="#666666">/bulk: send for 70 s</text>
+  <text x="149" y="328" font-size="11.5" text-anchor="middle" fill="#666666">egress: noqueue (fq in pacing ablation)</text>
+
+  <!-- ============ acn-owned (bottleneck) ============ -->
+  <rect x="330" y="90" width="250" height="250" rx="8" fill="#ffffff" stroke="#1d5fae" stroke-width="2.5"/>
+  <text x="455" y="116" font-size="16" font-weight="600" text-anchor="middle" fill="#191919">acn-owned (router)</text>
+  <text x="455" y="135" font-size="12" text-anchor="middle" fill="#666666">our router · bottleneck</text>
+  <rect x="346" y="150" width="218" height="124" rx="6" fill="#eef4fb" stroke="#1d5fae"/>
+  <text x="455" y="170" font-size="12" text-anchor="middle" fill="#191919" font-weight="600">egress to-unowned</text>
+  <text x="455" y="190" font-size="12" text-anchor="middle" fill="#191919">HTB 10 Mbit/s (class 1:10)</text>
+  <text x="455" y="210" font-size="12" text-anchor="middle" fill="#191919">leaf, 100-packet limit:</text>
+  <text x="455" y="229" font-size="12" text-anchor="middle" fill="#1d5fae" font-weight="600">pfifo · codel · fq_codel</text>
+  <text x="455" y="248" font-size="11.5" text-anchor="middle" fill="#666666">noecn (ECN run: ecn)</text>
+  <text x="455" y="265" font-size="11.5" text-anchor="middle" fill="#666666">120 ms max queue at 10 Mbit/s</text>
+  <text x="455" y="300" font-size="11.5" text-anchor="middle" fill="#666666">tc -s -j qdisc sampled every 0.25 s</text>
+  <text x="455" y="318" font-size="11.5" text-anchor="middle" fill="#666666">(backlog, drops, ECN marks, bytes)</text>
+
+  <!-- ============ acn-unowned (delay) ============ -->
+  <rect x="646" y="90" width="230" height="250" rx="8" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+  <text x="761" y="116" font-size="16" font-weight="600" text-anchor="middle" fill="#191919">acn-unowned (router)</text>
+  <text x="761" y="135" font-size="12" text-anchor="middle" fill="#666666">path delay, never a bottleneck</text>
+  <rect x="662" y="150" width="198" height="54" rx="6" fill="#f3f3f3" stroke="#9c9c9c"/>
+  <text x="761" y="171" font-size="12" text-anchor="middle" fill="#191919">egress to-client:</text>
+  <text x="761" y="190" font-size="12" text-anchor="middle" fill="#191919">netem delay 20 ms</text>
+  <rect x="662" y="214" width="198" height="54" rx="6" fill="#f3f3f3" stroke="#9c9c9c"/>
+  <text x="761" y="235" font-size="12" text-anchor="middle" fill="#191919">egress to-owned:</text>
+  <text x="761" y="254" font-size="12" text-anchor="middle" fill="#191919">netem delay 20 ms</text>
+  <text x="761" y="292" font-size="11.5" text-anchor="middle" fill="#666666">no jitter, no loss, no reordering</text>
+  <text x="761" y="310" font-size="11.5" text-anchor="middle" fill="#666666">idle RTT 42–50 ms (~47 ms)</text>
+
+  <!-- ============ acn-client ============ -->
+  <rect x="942" y="90" width="210" height="250" rx="8" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+  <text x="1047" y="116" font-size="16" font-weight="600" text-anchor="middle" fill="#191919">acn-client</text>
+  <text x="1047" y="135" font-size="12" text-anchor="middle" fill="#666666">10.77.3.2</text>
+  <rect x="956" y="150" width="182" height="62" rx="6" fill="#ffffff" stroke="#9c9c9c"/>
+  <text x="1047" y="171" font-size="12" text-anchor="middle" fill="#191919">bulk client(s), t = 0–70 s</text>
+  <text x="1047" y="190" font-size="11.5" text-anchor="middle" fill="#666666">TCP, QUIC, TCP+QUIC,</text>
+  <text x="1047" y="205" font-size="11.5" text-anchor="middle" fill="#666666">2 TCP, 2 QUIC, or none</text>
+  <rect x="956" y="222" width="182" height="62" rx="6" fill="#ffffff" stroke="#9c9c9c"/>
+  <text x="1047" y="243" font-size="12" text-anchor="middle" fill="#191919">short client: 100 × 64 KiB</text>
+  <text x="1047" y="262" font-size="11.5" text-anchor="middle" fill="#666666">every 0.5 s, 10–59.5 s,</text>
+  <text x="1047" y="277" font-size="11.5" text-anchor="middle" fill="#666666">alternating TCP / QUIC</text>
+  <text x="1047" y="312" font-size="11.5" text-anchor="middle" fill="#666666">fresh connection, full</text>
+  <text x="1047" y="328" font-size="11.5" text-anchor="middle" fill="#666666">handshake per request</text>
+
+  <!-- links -->
+  <line x1="264" y1="215" x2="330" y2="215" stroke="#191919" stroke-width="3"/>
+  <line x1="580" y1="215" x2="646" y2="215" stroke="#1d5fae" stroke-width="3"/>
+  <line x1="876" y1="215" x2="942" y2="215" stroke="#191919" stroke-width="3"/>
+  <text x="297" y="378" font-size="11.5" text-anchor="middle" fill="#666666">10.77.1.0/30</text>
+  <text x="613" y="378" font-size="11.5" text-anchor="middle" fill="#1d5fae" font-weight="600">10.77.2.0/30</text>
+  <text x="613" y="394" font-size="11.5" text-anchor="middle" fill="#1d5fae">10 Mbit/s bottleneck</text>
+  <text x="909" y="378" font-size="11.5" text-anchor="middle" fill="#666666">10.77.3.0/30</text>
+  <line x1="297" y1="225" x2="297" y2="364" stroke="#bdbdbd" stroke-dasharray="3 3"/>
+  <line x1="613" y1="225" x2="613" y2="364" stroke="#bdbdbd" stroke-dasharray="3 3"/>
+  <line x1="909" y1="225" x2="909" y2="364" stroke="#bdbdbd" stroke-dasharray="3 3"/>
+
+  <!-- direction arrows -->
+  <line x1="60" y1="430" x2="1110" y2="430" stroke="#1d5fae" stroke-width="2"/>
+  <polygon points="1122,430 1108,423 1108,437" fill="#1d5fae"/>
+  <text x="590" y="422" font-size="13" text-anchor="middle" fill="#1d5fae">downloads (data): server → client, through the shaped egress and the 20 ms downlink delay</text>
+  <line x1="1120" y1="470" x2="70" y2="470" stroke="#666666" stroke-width="1.5"/>
+  <polygon points="58,470 72,463 72,477" fill="#666666"/>
+  <text x="590" y="462" font-size="13" text-anchor="middle" fill="#666666">requests and ACKs: client → server, through the 20 ms uplink delay (unshaped)</text>
+
+  <text x="30" y="512" font-size="12" fill="#666666">Static routes for 10.77.1.0/30 and 10.77.3.0/30; IPv4 forwarding on both routers. Phase 1 used the same chain with no delay (RTT 0.124 ms) on WSL2.</text>
+  <text x="30" y="530" font-size="12" fill="#666666">Endpoints: tcp_no_metrics_save=1, tcp_ecn=0 (1 in the ECN runs), 4 MiB default UDP buffers. Set up by scripts/topology.sh + scripts/phase2-net.sh.</text>
+</svg>
