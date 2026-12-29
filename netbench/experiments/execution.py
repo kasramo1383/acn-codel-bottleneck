@@ -30,7 +30,7 @@ def pair_command(attempt, directory, origin, server_url, server_log, namespace):
 
 
 def run_attempt(attempt, root, *, server_url, server_log, environment,
-                namespace="acn-client", lead_s=3):
+                namespace="acn-client", lead_s=3, snapshot_targets=None):
     """Reserve an attempt directory before launch and retain failed launches too."""
     directory = (Path(root) / attempt["run_id"]).resolve()
     environment = Path(environment).resolve()
@@ -49,7 +49,9 @@ def run_attempt(attempt, root, *, server_url, server_log, environment,
 
     def observe():
         try:
-            collect(directory / "evidence", origin, attempt["scenario"], cancel=cancel)
+            options = {} if snapshot_targets is None else {"targets": snapshot_targets}
+            collect(directory / "evidence", origin, attempt["scenario"], cancel=cancel,
+                    **options)
         except Exception as error:
             observer_errors.append(str(error))
 

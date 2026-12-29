@@ -1,0 +1,59 @@
+snapshot_start_utc=2026-12-18T19:14:40.783037563Z
+namespace=acn-owned interface=to-unowned
+
+--- tc -s qdisc ---
+qdisc cake 10: root refcnt 2 bandwidth 8Mbit besteffort flows nonat nowash no-ack-filter split-gso rtt 100ms raw overhead 0 
+ Sent 19952936 bytes 13273 pkt (dropped 353, overlimits 22115 requeues 0) 
+ backlog 19682b 13p requeues 0
+ memory used: 52976b of 4Mb
+ capacity estimate: 8Mbit
+ min/max network layer size:           66 /    1514
+ min/max overhead-adjusted size:       66 /    1514
+ average network hdr offset:           14
+
+                  Tin 0
+  thresh          8Mbit
+  target            5ms
+  interval        100ms
+  pk_delay       16.9ms
+  av_delay       8.67ms
+  sp_delay        2.2ms
+  backlog        19682b
+  pkts            13639
+  bytes        20507060
+  way_inds            0
+  way_miss           22
+  way_cols            0
+  drops             353
+  marks               0
+  ack_drop            0
+  sp_flows            2
+  bk_flows            1
+  un_flows            0
+  max_len          7570
+  quantum           300
+
+
+--- tc -s class ---
+class cake 10:6 parent 10: 
+ (dropped 2, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 74 count 0 blue_prob 0
+class cake 10:99 parent 10: 
+ (dropped 313, overlimits 0 requeues 0) 
+ backlog 3028b 2p requeues 0
+  deficit -1392 count 62 dropping drop_next -11.2ms blue_prob 0
+class cake 10:1a1 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 15140b 10p requeues 0
+  deficit 299 count 0 blue_prob 0
+
+--- ip -s link ---
+3: to-unowned@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc cake state UP mode DEFAULT group default qlen 1000
+    link/ether ea:92:96:3d:b9:a3 brd ff:ff:ff:ff:ff:ff link-netns acn-unowned
+    RX:  bytes packets errors dropped  missed   mcast           
+      77249677 1108778      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+    3080367511 1523846      0       0       0       0 
+
+snapshot_end_utc=2026-12-18T19:14:40.790624223Z

@@ -1,0 +1,394 @@
+{
+  "schema_version": "ecn-1",
+  "red": {
+    "limit": 150000,
+    "min": 15000,
+    "max": 45000,
+    "avpkt": 1000,
+    "burst": 25,
+    "probability": 0.1
+  },
+  "repetitions": 3,
+  "attempts": [
+    {
+      "run_id": "5342c2913c814863b928b2cb9c0fe3a9",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "noecn",
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "df6ccc529a9646a58e8a5e5f369fde57",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "32dc6c33e42348d8bc15f8ea505dce37",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "mode": "noecn",
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "1a06bace2f0d4f459071a00495ea982f",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "mode": "ecn",
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "0e3433cc08e84c538b1ef32aa41f02e7",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "red",
+      "mode": "noecn",
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "232dc2ed79ae401b93503746ff27c36b",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "red",
+      "mode": "ecn",
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": null
+    },
+    {
+      "run_id": "c6eabbca3fb643cdafce7b8666d39c55",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "red",
+      "mode": "ecn",
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "f06dc9344433480586219c9c08dc4da8",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "red",
+      "mode": "noecn",
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "51b34d01529940a39e13332382c6299e",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "mode": "ecn",
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "23aeb89d3de8426ba6456875a1d1ff6e",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "mode": "noecn",
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "8ef1ce4a3f184db5a1f03019572d92a6",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "d7217d8a6636405982dfaf34c77bf800",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "noecn",
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": null
+    },
+    {
+      "run_id": "a714326e65da4d688fd049dcbec74ece",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "noecn",
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "e5f8639b078c42beb7d42cfcef89146e",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "ad26a433ebf54926b91c7b6219807232",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "mode": "noecn",
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "1ee4600d5f3a4f1f92b064bb915230aa",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "codel",
+      "mode": "ecn",
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "5385039c4e8f4814ae30c525a84c86a9",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "red",
+      "mode": "noecn",
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "1b2960d0d2ea475988f83dbe2700cdc5",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "red",
+      "mode": "ecn",
+      "repetition": 3,
+      "pair_id": "owned-heavy-3",
+      "replaces": null
+    },
+    {
+      "run_id": "b1095049ed1042a3a8a82bda86da123d",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "pfifo",
+      "mode": "noecn",
+      "repetition": 1,
+      "pair_id": "owned-light-1",
+      "replaces": null
+    },
+    {
+      "run_id": "a0511295b5554a2f80c904de3684a0c6",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "repetition": 1,
+      "pair_id": "owned-light-1",
+      "replaces": null
+    },
+    {
+      "run_id": "7418e3c8efb749a4a520a2b055ec0f60",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "codel",
+      "mode": "noecn",
+      "repetition": 1,
+      "pair_id": "owned-light-1",
+      "replaces": null
+    },
+    {
+      "run_id": "5951e77fe3f049a1a8b67b7866254d88",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "codel",
+      "mode": "ecn",
+      "repetition": 1,
+      "pair_id": "owned-light-1",
+      "replaces": null
+    },
+    {
+      "run_id": "8696c26e215e4aca90980d6c8ef46877",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "red",
+      "mode": "noecn",
+      "repetition": 1,
+      "pair_id": "owned-light-1",
+      "replaces": null
+    },
+    {
+      "run_id": "92a8b0df4acc4ae1885cff361f7e8bb7",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "red",
+      "mode": "ecn",
+      "repetition": 1,
+      "pair_id": "owned-light-1",
+      "replaces": null
+    },
+    {
+      "run_id": "752e458b5caa4892a106c480e02ea79e",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "red",
+      "mode": "ecn",
+      "repetition": 2,
+      "pair_id": "owned-light-2",
+      "replaces": null
+    },
+    {
+      "run_id": "c7fc12c134fc4892aac14c0122fb9dea",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "red",
+      "mode": "noecn",
+      "repetition": 2,
+      "pair_id": "owned-light-2",
+      "replaces": null
+    },
+    {
+      "run_id": "ff80a72bec254b38b16892f76156d283",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "codel",
+      "mode": "ecn",
+      "repetition": 2,
+      "pair_id": "owned-light-2",
+      "replaces": null
+    },
+    {
+      "run_id": "d4eeb0934aae49f1ae1bc0b0f4451756",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "codel",
+      "mode": "noecn",
+      "repetition": 2,
+      "pair_id": "owned-light-2",
+      "replaces": null
+    },
+    {
+      "run_id": "12cab391958948c5b47055a095cf920b",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "repetition": 2,
+      "pair_id": "owned-light-2",
+      "replaces": null
+    },
+    {
+      "run_id": "19e4e08e019c4024aa8a84c7847e70b8",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "pfifo",
+      "mode": "noecn",
+      "repetition": 2,
+      "pair_id": "owned-light-2",
+      "replaces": null
+    },
+    {
+      "run_id": "2a9dd5042a224edf97ed9a9c3da61830",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "pfifo",
+      "mode": "noecn",
+      "repetition": 3,
+      "pair_id": "owned-light-3",
+      "replaces": null
+    },
+    {
+      "run_id": "9fe9d23953944e72bef71410b432b658",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "repetition": 3,
+      "pair_id": "owned-light-3",
+      "replaces": null
+    },
+    {
+      "run_id": "4a5f7086b5934a54822e66e50838c253",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "codel",
+      "mode": "noecn",
+      "repetition": 3,
+      "pair_id": "owned-light-3",
+      "replaces": null
+    },
+    {
+      "run_id": "ad294bdba27f4290810ae3d6c49ceab8",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "codel",
+      "mode": "ecn",
+      "repetition": 3,
+      "pair_id": "owned-light-3",
+      "replaces": null
+    },
+    {
+      "run_id": "169383512a244b718e2376dc7ad7d3fb",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "red",
+      "mode": "noecn",
+      "repetition": 3,
+      "pair_id": "owned-light-3",
+      "replaces": null
+    },
+    {
+      "run_id": "73d7e27b779240d9b1a3451556a812f9",
+      "scenario": "owned",
+      "load": "light",
+      "policy": "red",
+      "mode": "ecn",
+      "repetition": 3,
+      "pair_id": "owned-light-3",
+      "replaces": null
+    },
+    {
+      "run_id": "e8f6f7e3b0ca45dc8d6da16b8c089765",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "repetition": 1,
+      "pair_id": "owned-heavy-1",
+      "replaces": "df6ccc529a9646a58e8a5e5f369fde57"
+    },
+    {
+      "run_id": "7e70b4ddf74540759162cfe9787e5442",
+      "scenario": "owned",
+      "load": "heavy",
+      "policy": "pfifo",
+      "mode": "ecn",
+      "repetition": 2,
+      "pair_id": "owned-heavy-2",
+      "replaces": "8ef1ce4a3f184db5a1f03019572d92a6"
+    }
+  ]
+}

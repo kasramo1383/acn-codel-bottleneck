@@ -163,7 +163,7 @@ def _check_config(summary, attempt, origin):
     return short["server_url"]
 
 
-def evaluate_attempt(attempt, root):
+def evaluate_attempt(attempt, root, *, bottleneck_verifier=verify_bottleneck):
     """Return one row even for absent, interrupted, or malformed attempts."""
     directory = Path(root) / attempt["run_id"]
     row = {key: None for key in COLUMNS}
@@ -224,8 +224,8 @@ def evaluate_attempt(attempt, root):
     except (OSError, ValueError, KeyError, TypeError, IndexError, csv.Error) as error:
         reject(row, "incomplete_artifacts:" + str(error))
     baseline = attempt["load"] == "heavy" and attempt["policy"] == "drop-tail"
-    evidence = verify_bottleneck(directory / "evidence", attempt["scenario"],
-                                 attempt["policy"], require_saturation=baseline)
+    evidence = bottleneck_verifier(directory / "evidence", attempt["scenario"],
+                                  attempt["policy"], require_saturation=baseline)
     row.update({key: evidence[key] for key in
                 ("tx_mbps", "backlog_nonzero_count", "leaf_drop_delta")})
     row["bottleneck_verified"] = evidence["verified"] if baseline else None

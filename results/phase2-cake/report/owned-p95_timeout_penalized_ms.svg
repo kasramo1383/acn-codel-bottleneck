@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="905" height="520" viewBox="0 0 905 520" role="img" aria-labelledby="title description">
+<title id="title">owned / heavy: Timeout-penalized short p95 (ms)</title>
+<desc id="description">Only active accepted attempts. Dots are per-run values; thick ticks are medians; vertical bars show min-max. Missing values are not zero. Incomplete cells are provisional; superseded attempts are excluded.</desc>
+<rect width="905" height="520" fill="#faf8f2"/>
+<g font-family="Georgia, serif" fill="#202f30">
+<text x="85" y="35" font-size="23">owned / heavy: Timeout-penalized short p95 (ms)</text>
+<text x="85" y="63" font-size="13">Accepted runs: dots; median: thick tick; min-max: bar. Incomplete cells remain provisional.</text>
+<text x="85" y="85" font-size="13">Superseded and rejected attempts excluded; missing measurements are not zero.</text>
+<path d="M85 370.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="374.00" text-anchor="end" font-size="12">0</text>
+<path d="M85 319.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="323.00" text-anchor="end" font-size="12">690</text>
+<path d="M85 268.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="272.00" text-anchor="end" font-size="12">1.38e+03</text>
+<path d="M85 217.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="221.00" text-anchor="end" font-size="12">2.07e+03</text>
+<path d="M85 166.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="170.00" text-anchor="end" font-size="12">2.76e+03</text>
+<path d="M85 115.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="119.00" text-anchor="end" font-size="12">3.45e+03</text>
+<g fill="#136b75" stroke="#136b75"><title>Client measurement; drop-tail; n=3; median=3000; min=3000; max=3000</title>
+<path d="M163.50 148.26 V148.26" stroke-width="2"/>
+<path d="M154.50 148.26 h18" stroke-width="4"/>
+<circle cx="155.50" cy="148.26" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="163.50" cy="148.26" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="171.50" cy="148.26" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="163.50" y="397" text-anchor="middle" font-size="14">drop-tail</text>
+<text x="163.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<g fill="#136b75" stroke="#136b75"><title>Client measurement; codel; n=3; median=487.168; min=341.233; max=1198.04</title>
+<path d="M320.50 344.78 V281.45" stroke-width="2"/>
+<path d="M311.50 333.99 h18" stroke-width="4"/>
+<circle cx="312.50" cy="344.78" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="320.50" cy="281.45" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="328.50" cy="333.99" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="320.50" y="397" text-anchor="middle" font-size="14">codel</text>
+<text x="320.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<g fill="#136b75" stroke="#136b75"><title>Client measurement; CAKE 8; n=3; median=139.784; min=139.748; max=139.785</title>
+<path d="M477.50 359.67 V359.67" stroke-width="2"/>
+<path d="M468.50 359.67 h18" stroke-width="4"/>
+<circle cx="469.50" cy="359.67" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="477.50" cy="359.67" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="485.50" cy="359.67" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="477.50" y="397" text-anchor="middle" font-size="14">CAKE 8</text>
+<text x="477.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<g fill="#136b75" stroke="#136b75"><title>Client measurement; CAKE 9; n=3; median=124.326; min=124.321; max=124.348</title>
+<path d="M634.50 360.81 V360.81" stroke-width="2"/>
+<path d="M625.50 360.81 h18" stroke-width="4"/>
+<circle cx="626.50" cy="360.81" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="634.50" cy="360.81" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="642.50" cy="360.81" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="634.50" y="397" text-anchor="middle" font-size="14">CAKE 9</text>
+<text x="634.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<g fill="#136b75" stroke="#136b75"><title>Client measurement; CAKE 9.5; n=3; median=117.721; min=117.713; max=117.839</title>
+<path d="M791.50 361.30 V361.29" stroke-width="2"/>
+<path d="M782.50 361.30 h18" stroke-width="4"/>
+<circle cx="783.50" cy="361.30" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="791.50" cy="361.29" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="799.50" cy="361.30" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="791.50" y="397" text-anchor="middle" font-size="14">CAKE 9.5</text>
+<text x="791.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<text x="85" y="455" fill="#136b75" font-size="14">Client measurement</text>
+<text x="85" y="490" font-size="12">CAKE rates are in Mbit/s; controls use 10 Mbit/s. This is not a capacity-matched AQM comparison.</text>
+</g></svg>

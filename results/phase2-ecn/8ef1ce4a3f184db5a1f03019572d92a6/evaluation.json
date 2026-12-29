@@ -1,0 +1,29 @@
+{
+  "run_id": "8ef1ce4a3f184db5a1f03019572d92a6",
+  "scenario": "owned",
+  "load": "heavy",
+  "policy": "pfifo",
+  "mode": "ecn",
+  "repetition": 2,
+  "pair_id": "owned-heavy-2",
+  "replaces": null,
+  "red": {
+    "limit": 150000,
+    "min": 15000,
+    "max": 45000,
+    "avpkt": 1000,
+    "burst": 25,
+    "probability": 0.1
+  },
+  "endpoint_ecn": 1,
+  "router_marking": false,
+  "acceptance_status": "rejected",
+  "reasons": [
+    "invalid_evidence:execution/cleanup failed",
+    "matched_environment_changed"
+  ],
+  "attempt_dir": "results/phase2-ecn/8ef1ce4a3f184db5a1f03019572d92a6",
+  "baseline_run_id": "5342c2913c814863b928b2cb9c0fe3a9",
+  "bottleneck_verified": false,
+  "marking_exercised": false
+}

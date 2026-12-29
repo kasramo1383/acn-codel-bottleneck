@@ -1,0 +1,55 @@
+snapshot_start_utc=2026-12-18T18:55:51.996051501Z
+namespace=acn-owned interface=to-unowned
+
+--- tc -s qdisc ---
+qdisc cake 10: root refcnt 2 bandwidth 9Mbit besteffort flows nonat nowash no-ack-filter split-gso rtt 100ms raw overhead 0 
+ Sent 11201290 bytes 7404 pkt (dropped 136, overlimits 12056 requeues 0) 
+ backlog 25738b 17p requeues 0
+ memory used: 43344b of 4Mb
+ capacity estimate: 9Mbit
+ min/max network layer size:           66 /    1514
+ min/max overhead-adjusted size:       66 /    1514
+ average network hdr offset:           14
+
+                  Tin 0
+  thresh          9Mbit
+  target            5ms
+  interval        100ms
+  pk_delay       8.72ms
+  av_delay       6.73ms
+  sp_delay       2.37ms
+  backlog        25738b
+  pkts             7557
+  bytes        11432932
+  way_inds            0
+  way_miss            2
+  way_cols            0
+  drops             136
+  marks               0
+  ack_drop            0
+  sp_flows            1
+  bk_flows            1
+  un_flows            0
+  max_len          7570
+  quantum           300
+
+
+--- tc -s class ---
+class cake 10:58 parent 10: 
+ (dropped 136, overlimits 0 requeues 0) 
+ backlog 10598b 7p requeues 0
+  deficit -5 count 27 dropping drop_next -13.6ms blue_prob 0
+class cake 10:37b parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 19682b 13p requeues 0
+  deficit -1449 count 0 blue_prob 0
+
+--- ip -s link ---
+3: to-unowned@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc cake state UP mode DEFAULT group default qlen 1000
+    link/ether ea:92:96:3d:b9:a3 brd ff:ff:ff:ff:ff:ff link-netns acn-unowned
+    RX:  bytes packets errors dropped  missed   mcast           
+      42313535  607336      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+    1826098213  813077      0       0       0       0 
+
+snapshot_end_utc=2026-12-18T18:55:52.007815365Z

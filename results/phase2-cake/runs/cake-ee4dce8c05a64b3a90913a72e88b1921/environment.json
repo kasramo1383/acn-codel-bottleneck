@@ -1,0 +1,18 @@
+{
+  "idle_rtt_ms": 0.059,
+  "tcp_settings": {
+    "server": {
+      "congestion_control": "cubic",
+      "ecn": "2",
+      "rmem": "4096\t131072\t6291456",
+      "wmem": "4096\t16384\t4194304"
+    },
+    "client": {
+      "congestion_control": "cubic",
+      "ecn": "2",
+      "rmem": "4096\t131072\t6291456",
+      "wmem": "4096\t16384\t4194304"
+    }
+  },
+  "notes": "lab preflight, measured idle RTT"
+}

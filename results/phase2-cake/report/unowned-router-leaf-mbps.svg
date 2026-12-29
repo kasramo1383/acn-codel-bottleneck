@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="905" height="520" viewBox="0 0 905 520" role="img" aria-labelledby="title description">
+<title id="title">unowned / heavy: Two-router leaf transmission rate (Mbit/s)</title>
+<desc id="description">Only active accepted attempts. Dots are per-run values; thick ticks are medians; vertical bars show min-max. Missing values are not zero. Incomplete cells are provisional; superseded attempts are excluded.</desc>
+<rect width="905" height="520" fill="#faf8f2"/>
+<g font-family="Georgia, serif" fill="#202f30">
+<text x="85" y="35" font-size="23">unowned / heavy: Two-router leaf transmission rate (Mbit/s)</text>
+<text x="85" y="63" font-size="13">Accepted runs: dots; median: thick tick; min-max: bar. Incomplete cells remain provisional.</text>
+<text x="85" y="85" font-size="13">Superseded and rejected attempts excluded; missing measurements are not zero.</text>
+<path d="M85 370.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="374.00" text-anchor="end" font-size="12">0</text>
+<path d="M85 319.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="323.00" text-anchor="end" font-size="12">2.31</text>
+<path d="M85 268.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="272.00" text-anchor="end" font-size="12">4.63</text>
+<path d="M85 217.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="221.00" text-anchor="end" font-size="12">6.94</text>
+<path d="M85 166.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="170.00" text-anchor="end" font-size="12">9.25</text>
+<path d="M85 115.00 H870" stroke="#d7dfdb"/>
+<text x="73" y="119.00" text-anchor="end" font-size="12">11.6</text>
+<path d="M123.50 149.47 h80" stroke="#687473" stroke-dasharray="4 3"/>
+<g fill="#136b75" stroke="#136b75"><title>Owned router; drop-tail; n=3; median=10.0372; min=10.0275; max=10.0549</title>
+<path d="M150.50 148.87 V148.26" stroke-width="2"/>
+<path d="M141.50 148.65 h18" stroke-width="4"/>
+<circle cx="142.50" cy="148.26" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="150.50" cy="148.65" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="158.50" cy="148.87" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<g fill="#b5492e" stroke="#b5492e"><title>Downstream router; drop-tail; n=3; median=9.95888; min=9.93599; max=9.95936</title>
+<path d="M176.50 150.88 V150.37" stroke-width="2"/>
+<path d="M167.50 150.38 h18" stroke-width="4"/>
+<circle cx="168.50" cy="150.88" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="176.50" cy="150.38" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="184.50" cy="150.37" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="163.50" y="397" text-anchor="middle" font-size="14">drop-tail</text>
+<text x="163.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<path d="M280.50 149.47 h80" stroke="#687473" stroke-dasharray="4 3"/>
+<g fill="#136b75" stroke="#136b75"><title>Owned router; codel; n=3; median=10.0374; min=10.0338; max=10.044</title>
+<path d="M307.50 148.73 V148.50" stroke-width="2"/>
+<path d="M298.50 148.64 h18" stroke-width="4"/>
+<circle cx="299.50" cy="148.73" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="307.50" cy="148.50" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="315.50" cy="148.64" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<g fill="#b5492e" stroke="#b5492e"><title>Downstream router; codel; n=3; median=9.9666; min=9.964; max=9.96937</title>
+<path d="M333.50 150.26 V150.15" stroke-width="2"/>
+<path d="M324.50 150.21 h18" stroke-width="4"/>
+<circle cx="325.50" cy="150.26" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="333.50" cy="150.21" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="341.50" cy="150.15" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="320.50" y="397" text-anchor="middle" font-size="14">codel</text>
+<text x="320.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<path d="M437.50 193.58 h80" stroke="#687473" stroke-dasharray="4 3"/>
+<g fill="#136b75" stroke="#136b75"><title>Owned router; CAKE 8; n=3; median=7.97848; min=7.96761; max=7.98297</title>
+<path d="M464.50 194.29 V193.95" stroke-width="2"/>
+<path d="M455.50 194.05 h18" stroke-width="4"/>
+<circle cx="456.50" cy="194.29" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="464.50" cy="193.95" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="472.50" cy="194.05" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<g fill="#b5492e" stroke="#b5492e"><title>Downstream router; CAKE 8; n=3; median=7.97864; min=7.96776; max=7.98307</title>
+<path d="M490.50 194.29 V193.95" stroke-width="2"/>
+<path d="M481.50 194.05 h18" stroke-width="4"/>
+<circle cx="482.50" cy="194.29" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="490.50" cy="193.95" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="498.50" cy="194.05" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="477.50" y="397" text-anchor="middle" font-size="14">CAKE 8</text>
+<text x="477.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<path d="M594.50 171.52 h80" stroke="#687473" stroke-dasharray="4 3"/>
+<g fill="#136b75" stroke="#136b75"><title>Owned router; CAKE 9; n=3; median=8.97555; min=8.97206; max=8.97604</title>
+<path d="M621.50 172.14 V172.05" stroke-width="2"/>
+<path d="M612.50 172.06 h18" stroke-width="4"/>
+<circle cx="613.50" cy="172.05" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="621.50" cy="172.06" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="629.50" cy="172.14" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<g fill="#b5492e" stroke="#b5492e"><title>Downstream router; CAKE 9; n=3; median=8.97546; min=8.97232; max=8.97593</title>
+<path d="M647.50 172.13 V172.05" stroke-width="2"/>
+<path d="M638.50 172.06 h18" stroke-width="4"/>
+<circle cx="639.50" cy="172.05" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="647.50" cy="172.06" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="655.50" cy="172.13" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="634.50" y="397" text-anchor="middle" font-size="14">CAKE 9</text>
+<text x="634.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<path d="M751.50 160.50 h80" stroke="#687473" stroke-dasharray="4 3"/>
+<g fill="#136b75" stroke="#136b75"><title>Owned router; CAKE 9.5; n=3; median=9.46865; min=9.46582; max=9.47181</title>
+<path d="M778.50 161.25 V161.12" stroke-width="2"/>
+<path d="M769.50 161.19 h18" stroke-width="4"/>
+<circle cx="770.50" cy="161.12" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="778.50" cy="161.19" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="786.50" cy="161.25" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<g fill="#b5492e" stroke="#b5492e"><title>Downstream router; CAKE 9.5; n=3; median=9.46882; min=9.46588; max=9.4719</title>
+<path d="M804.50 161.25 V161.12" stroke-width="2"/>
+<path d="M795.50 161.18 h18" stroke-width="4"/>
+<circle cx="796.50" cy="161.12" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="804.50" cy="161.18" r="3.5" fill-opacity="0.7" stroke="none"/>
+<circle cx="812.50" cy="161.25" r="3.5" fill-opacity="0.7" stroke="none"/>
+</g>
+<text x="791.50" y="397" text-anchor="middle" font-size="14">CAKE 9.5</text>
+<text x="791.50" y="418" text-anchor="middle" font-size="12">n=3/3; complete</text>
+<text x="85" y="455" fill="#136b75" font-size="14">Owned router</text>
+<text x="325" y="455" fill="#b5492e" font-size="14">Downstream router</text>
+<text x="85" y="490" font-size="12">Dashed ticks: configured active cap; link rate is not application goodput.</text>
+</g></svg>
