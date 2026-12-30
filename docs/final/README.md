@@ -5,9 +5,9 @@ their own file, together with this one, to a coding agent and have the work impl
 
 | Member | Part | Task file |
 | --- | --- | --- |
-| Kasra | Engine: one CLI, one settings file, queue configuration, job queue, installation | [KASRA.md](KASRA.md) |
-| Nima | Web interface: define, run, watch and compare experiments | [NIMA.md](NIMA.md) |
-| Amirreza | Final experiments: RTT, CPU control, run execution, the final campaign | [AMIRREZA.md](AMIRREZA.md) |
+| Kasra | Network infrastructure: queues, RTT, CPU isolation, capability checks, installation | [KASRA.md](KASRA.md) |
+| Nima | Traffic, sharing rules and web interface | [NIMA.md](NIMA.md) |
+| Amirreza | Experiment engine: settings file, runner, job queue, CLI, final campaign | [AMIRREZA.md](AMIRREZA.md) |
 | Sara | Validation and analysis: acceptance rules, tables, figures, results report | [SARA.md](SARA.md) |
 
 The settings below are final: implement them as written. Packages described as "new" do not exist yet; everything
@@ -61,8 +61,8 @@ All Phase 1 and Phase 2 work, including the TCP/QUIC code and results, is on `ma
 | `scripts/phase2-net.sh` | Lab profile with offloads off, 20 ms netem each way, `pfifo`/`codel`/`fq_codel` on the owned router |
 | `phase2/server.py`, `phase2/client.py`, `phase2/common.py` | HTTPS over TCP and HTTP/3 over QUIC, bulk and short downloads, loss counters |
 | `phase2/campaign.py` | Reference single-run procedure (`run_one`), 0.25 s qdisc `Sampler`, kernel counters |
-| `phase2/parallel/client.py`, `phase2/parallel/server.py` | One user with several connections; source-address binding |
-| `phase2-both-win/router.sh`, `phase2-auto-rule/auto-rule.sh` | Per-user and automatic sharing rules |
+| `phase2/parallel/client.py`, `phase2/parallel/server.py` | One user with several connections or streams, file downloads, source-address binding |
+| `phase2-both-win/`, `phase2-auto-rule/`, `phase2-pias-style/` | Per-user, background, automatic and per-connection priority rules |
 | `netbench/ecn/profile.py` | RED parameters and ECN/noecn leaf options |
 | `netbench/cake/plan.py` | CAKE options and exact rate handling (`rate_bits`) |
 | `netbench/core/metrics.py` | Percentile and goodput definitions |
@@ -92,23 +92,25 @@ Two findings from this comparison matter for the design:
 
 ```text
 netbench/lab/                engine
-  spec.py                    Kasra      load, validate and normalize a spec
   qdisc.py                   Kasra      queue configuration commands and read-back checks
-  jobs.py                    Kasra      file-based job queue and worker
+  path.py                    Kasra      RTT, offloads, endpoint settings, RTT measurement
+  cpu.py                     Kasra      core assignment and CPU sampling
   doctor.py                  Kasra      capability report
-  cli.py, __main__.py        Kasra      `python3 -m netbench.lab`
-  path.py                    Amirreza   RTT, offloads, endpoint settings, RTT measurement
-  cpu.py                     Amirreza   core assignment and CPU sampling
+  traffic.py                 Nima       start servers and clients for a spec, collect their output
+  sharing.py                 Nima       sharing rules between connections and users
+  spec.py                    Amirreza   load, validate and normalize a spec
   runner.py                  Amirreza   execute exactly one run
-netbench/final/              Amirreza   final matrix, calibration, campaign driver
+  jobs.py                    Amirreza   file-based job queue and worker
+  cli.py, __main__.py        Amirreza   `python3 -m netbench.lab`
+netbench/final/              Amirreza   final matrix and campaign driver
 netbench/analysis/           Sara       loaders, acceptance, metrics, tables, figures, HTML report
 netbench/web/                Nima       HTTP server, API and static files
 scripts/install.sh           Kasra
-scripts/acnlab               Kasra      wrapper for `python3 -m netbench.lab`
+scripts/acnlab               Amirreza   wrapper for `python3 -m netbench.lab`
 examples/*.json              Nima       ready-to-run specs
-tests/lab/                   Kasra, Amirreza (own modules)
+tests/lab/                   each member, for their own modules
 tests/final/  tests/analysis/  tests/web/
-tests/fixtures/final/        Kasra, Sara   contract fixtures (section 10)
+tests/fixtures/final/        Amirreza, Sara   contract fixtures (section 10)
 ```
 
 ## 5. Contract A: experiment spec
@@ -131,7 +133,8 @@ default below, and the normalized spec with all keys is what gets saved.
   },
   "traffic": {
     "bulk": [
-      {"user": "A", "transport": "tcp", "connections": 1, "start_s": 0, "rate_mbps": null}
+      {"user": "A", "transport": "tcp", "connections": 1, "streams": 1,
+       "start_s": 0, "rate_mbps": null, "file_mib": null, "background": false}
     ],
     "short": {
       "transports": ["tcp"], "count": 100, "start_s": 10,
@@ -153,12 +156,15 @@ default below, and the normalized spec with all keys is what gets saved.
 | `queue.limit_packets` | 10 to 10000; ignored by `red` and `cake` | 100 |
 | `queue.ecn` | boolean; must be false for `pfifo` and `cake` | false |
 | `queue.shaper_mbps` | null, or above 0 and at most `rate_mbps` | null |
-| `queue.sharing` | `connection`, `user`, `automatic` | `connection` |
+| `queue.sharing` | `connection`, `user`, `background`, `automatic`, `pias` | `connection` |
 | `bulk[]` | 0 to 4 entries; users `A` to `D`, unique | required, may be `[]` |
 | `bulk[].transport` | `tcp`, `quic` | `tcp` |
 | `bulk[].connections` | 1 to 16 | 1 |
+| `bulk[].streams` | 1 to 16 per connection; above 1 only for `quic` | 1 |
 | `bulk[].start_s` | 0 to `duration_s - 10` | 0 |
 | `bulk[].rate_mbps` | null for unpaced, or 0.1 to 100 | null |
+| `bulk[].file_mib` | null to download until `duration_s`, or a total of 1 to 64 MiB, divisible by connections x streams | null |
+| `bulk[].background` | boolean; `quic` only. Labels the packets with DSCP 1 | false |
 | `short` | object or null; `transports` holds `tcp` and/or `quic` | null |
 | `short.count` | 1 to 1000; the last start must be before `duration_s` | 100 |
 | `timing.duration_s` | 15 to 300 | 70 |
@@ -171,6 +177,9 @@ Cross-field rules:
 - `shaper_mbps` is allowed with `unowned`. With `owned` it is allowed only for `cake`, which shapes itself.
 - `cake` always requires `shaper_mbps`, and the value must pass `netbench.cake.plan.rate_bits`.
 - `sharing` other than `connection` requires `fq_codel`, `owned`, no shaper and `ecn: false`.
+- `file_mib` requires `rate_mbps: null`, and either every bulk user downloads a file or none does. Such a run ends
+  when all files are complete and fails if that takes longer than `duration_s`.
+- `background: true` cannot be combined with QUIC short downloads, because they share the labelled server socket.
 - At least one of `bulk` and `short` must generate traffic.
 
 ## 6. Contract B: run directory
@@ -230,7 +239,7 @@ of the runner.
 **`cpu-samples.jsonl`**: `{"t": .., "cpus": {"0": {"busy": 0.31, "softirq": 0.05, "steal": 0.0}, ..}, "procs": {"server-tcp": 0.12, ..}}`.
 Values are fractions of one core since the previous sample.
 
-**`bulk-<user>.json`**: `{"user", "transport", "connections": n, "start_s", "outcome", "body_bytes", "bin_s": 0.1, "bins": [bytes per bin from the run origin], "flows": [{"id", "body_bytes", "bins"}]}`
+**`bulk-<user>.json`**: `{"user", "transport", "connections": n, "streams", "start_s", "finish_s", "outcome", "body_bytes", "bin_s": 0.1, "bins": [bytes per bin from the run origin], "flows": [{"id", "body_bytes", "bins"}]}`
 
 ## 7. Contract C: analysis output
 
@@ -253,7 +262,7 @@ run_id, name, cell_id, block, replaces, state, accepted, reasons,
 bottleneck, queue, ecn, shaper_mbps, sharing, rate_mbps, rtt_target_ms, rtt_measured_ms, load,
 short_n, short_fail, tcp_p50_ms, tcp_p95_ms, quic_p50_ms, quic_p95_ms,
 short_over_1s, short_over_3s, connect_p95_ms, syn_retrans_requests,
-bulk_total_mbps, bulk_A_mbps, bulk_B_mbps, user_A_share, jain_users, jain_flows, utilization,
+bulk_total_mbps, bulk_A_mbps, bulk_B_mbps, bulk_A_finish_s, bulk_B_finish_s, user_A_share, jain_users, jain_flows, utilization,
 queue_delay_p50_ms, queue_delay_p95_ms, drops, marks, other_drops, other_backlog_fraction,
 cpu_max_role_p95, cpu_steal_mean, sampler_max_gap_s, start_late_p99_ms, start_late_max_ms
 ```
@@ -302,13 +311,13 @@ and never runs two jobs at once.
 | ECN | `tcp_ecn=1` at both endpoints in ECN cells, otherwise 0. aioquic does not send ECN-capable packets |
 | Short downloads | 100 fresh connections of 64 KiB, every 0.5 s from t = 10 s |
 | Bulk | 70 s; light load is paced at 5 Mbit/s |
-| Window | 10 to 60 s, except sharing cells: 20 to 60 s |
+| Window | 10 to 60 s, except groups S and P: 20 to 60 s |
 | Repetitions | 5 blocks; every block contains every cell once in random order |
 
 The delay sits on the return path because `acn-unowned:to-client` is itself the bottleneck in the unowned
 cells, and a netem queue must never replace or hide the queue being measured.
 
-### Matrix: 32 cells, 160 runs
+### Matrix: 41 cells, 205 runs
 
 | Group | Cells | Count |
 | --- | --- | --- |
@@ -317,13 +326,16 @@ cells, and a netem queue must never replace or hide the queue being measured.
 | **E** ECN | owned, heavy, one TCP bulk: `codel`+ECN, `fq_codel`+ECN, `red`, `red`+ECN at RTT 40; `codel`+ECN at RTT 0 | 5 |
 | **B** bottleneck not ours | unowned, heavy, RTT 40, one TCP bulk: unshaped `pfifo`, unshaped `codel`, then shaper 9.5 with `pfifo`, `codel`, `fq_codel`, `cake` | 6 |
 | **T** transport | owned, RTT 40, one TCP and one QUIC bulk, short downloads alternate TCP and QUIC: {`pfifo`, `codel`, `fq_codel`} | 3 |
-| **S** sharing | owned, RTT 40, `fq_codel`, no short downloads. User A: 8 QUIC connections from t = 0. User B: 1 TCP connection from t = 10. Sharing {`connection`, `user`, `automatic`} | 3 |
+| **P** parallel connections | owned, RTT 40, `fq_codel`, sharing `connection`, no short downloads. User A: 8 QUIC requests over 1 or 2 connections from t = 0. User B: 1 TCP connection from t = 10 | 2 |
+| **S** sharing | as P, but user A uses 8 connections. Sharing {`connection`, `user`, `background`, `automatic`, `pias`} | 5 |
+| **F** file times | as S, but user A downloads 32 MiB and user B 2 MiB. Same five sharing rules | 5 |
 | **C** control | no bulk, `pfifo`, 100 TCP short downloads, RTT {0, 40, 100} | 3 |
 
 Cell IDs are `<group>-<queue>[-ecn][-shaped]-<load>-rtt<ms>`, for example `Q-codel-heavy-rtt40`,
-`E-codel-ecn-heavy-rtt0`, `B-cake-shaped-heavy-rtt40`, `S-user-rtt40`, `C-idle-rtt0`.
+`E-codel-ecn-heavy-rtt0`, `B-cake-shaped-heavy-rtt40`, `P-1x8-rtt40`, `S-user-rtt40`, `F-pias-rtt40`,
+`C-idle-rtt0`. User A is labelled as background traffic in every P, S and F cell, so only the router rule changes.
 
-Earlier campaigns took roughly 65 to 85 s per run at this duration, so 160 runs need about 3 to 4 hours.
+Earlier campaigns took roughly 65 to 85 s per run at this duration, so 205 runs need about 4 to 5 hours.
 Measure the real figure in the pilot.
 
 ### Comparisons fixed in advance
@@ -337,7 +349,9 @@ Measure the real figure in the pilot.
 | H5 | Is unshaped CoDel useless when the bottleneck is not ours? | B: `codel` against `pfifo`, unshaped |
 | H6 | How much comes from moving the queue, and how much from the queue discipline? | B: shaped `pfifo`, then `codel`, `fq_codel`, `cake` |
 | H7 | Do TCP and QUIC share fairly? | T: QUIC share in each queue |
-| H8 | Does per-user sharing stop one user with 8 connections? | S: user A share and user B goodput |
+| H8 | How does the number of connections change a user's share? | P and S-`connection`: 1, 2 and 8 connections |
+| H9 | Which rule stops one user with 8 connections from taking the link? | S: user A share and user B goodput |
+| H10 | Which rule shortens the small file, and what does the large one pay? | F: finish time of A and B, each from its own start |
 
 Report every comparison, including those that contradict the expectation. If the ranges of two cells
 overlap, or the paired differences change sign between blocks, the result is **inconclusive**.
@@ -354,7 +368,7 @@ A run counts only if all of these hold. The evaluator records every failed rule 
 | `rtt_out_of_range` | Median idle RTT before the run is within 3 ms of the target (RTT 0: at most 1 ms) |
 | `missing_requests` | All planned short downloads are recorded once and matched in the server log |
 | `late_start` | Start lateness p99 at most 20 ms and maximum at most 100 ms |
-| `bulk_failed` | Every bulk flow ends normally and delivers data in the window |
+| `bulk_failed` | Every bulk flow ends normally and delivers data in the window; every file has the exact size and content |
 | `sampler_gap` | At least 95 % of the expected queue samples, no gap above 1 s |
 | `cpu_overload` | 95th percentile of `busy` on every server or client core at most 0.80, mean steal at most 0.01 |
 | `udp_errors` | No UDP socket buffer errors |
@@ -362,7 +376,8 @@ A run counts only if all of these hold. The evaluator records every failed rule 
 | `wrong_bottleneck` | The other router has no drops, and backlog in less than 5 % of the window samples |
 | `ecn_not_exercised` | ECN cells: marks above 0 at the router and CE received at the client |
 
-Completion time, failures, goodput and utilization are **results** and never a reason for rejection. The
+For file runs the window is from user B's start to the last file's end. Completion time, finish time, failures, goodput
+and utilization are **results** and never a reason for rejection. The
 numeric limits may be adjusted once, after the pilot and before the first final run. After that they stay fixed. A rejected run is replaced by a new run linked through `replaces`; if three
 attempts in one slot fail, stop and investigate.
 
@@ -375,6 +390,7 @@ attempts in one slot fail, stop and investigate.
 | Goodput | Body bytes received in the window x 8 / window length |
 | Queue delay | Sampled backlog in bytes x 8 / active bottleneck rate. For `fq_codel` and `cake` it is the total drain time, not one flow's wait |
 | Utilization | Bytes sent by the active leaf in the window x 8 / window / active rate |
+| Finish time | From the user's own start to the last byte of its last file part |
 | User share | User A goodput / total bulk goodput |
 | Jain index | `(sum x)^2 / (n * sum x^2)`, over users and separately over connections |
 | Cell value | Median and min to max of the accepted per-run values |
@@ -383,12 +399,12 @@ Never pool requests from several runs into one percentile and present it as a ce
 
 ## 10. Order of work
 
-1. **Fixtures.** Kasra adds the spec and job fixtures, Sara adds the run and report fixtures, all in
+1. **Fixtures.** Amirreza adds the spec and job fixtures, Sara adds the run and report fixtures, all in
    `tests/fixtures/final/`. This comes first because it lets everyone work alone.
 2. **Parallel work.** Each member builds and tests their part with the fixtures and existing data.
 3. **First full run.** One spec goes from the command line to an accepted run and a report on the lab machine.
 4. **Pilot and freeze.** One run of every cell, then the code and limits stay fixed.
-5. **Final campaign.** Five accepted runs in each of the 32 cells.
+5. **Final campaign.** Five accepted runs in each of the 41 cells.
 6. **Integration and release.** The web interface runs real experiments and shows the campaign, the results report is
    finished, installation is tested on a clean machine, and the version is tagged `v1.0`.
 
@@ -396,8 +412,20 @@ Fixtures: `spec-valid.json`, `spec-invalid.json` (a list of `{reason, spec}`), o
 unfinished run directory, `report.json`, and one job in each state. Build the run directories by converting real
 files from `results/phase2-20261220/runs/` and mark them `"fixture": true`.
 
-If time runs short, cut live charts first, then `automatic` sharing and the RED cells, then light-load repetitions
+If time runs short, cut live charts first, then the RED cells and group P, then light-load repetitions
 from 5 to 3. Keep groups Q, B and C, the acceptance rules and the report.
+
+### Who needs what from whom
+
+| Needs | From | Until it is ready |
+| --- | --- | --- |
+| Amirreza's runner | Kasra: `qdisc`, `path`, `cpu`. Nima: `traffic`, `sharing` | stubs with the same signatures |
+| Kasra's and Nima's modules | Amirreza: `spec.normalize` | `spec-valid.json` fixtures |
+| Nima's web interface | Amirreza: `jobs`. Sara: `report.json` | fake worker and fixtures |
+| Final campaign | everyone's modules, and Sara's `evaluate_run` | nothing; this is the shared deadline |
+| Sara's final tables | the finished campaign | old campaigns and pilot runs |
+
+Merge the small modules early: `spec`, then `qdisc`, `path`, `cpu`, `traffic` and `sharing`, then the runner.
 
 ## 11. Finished means
 

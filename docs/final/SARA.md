@@ -46,7 +46,8 @@ netbench/analysis/report.py       report.json and report.html
 - A missing or broken file makes the run rejected with a reason; it never stops the analysis of other runs. An
   unfinished run (no `run.json`) is listed as such.
 - Join short downloads with the server log by transport and ID. Report missing, duplicate and unexpected IDs.
-- Queue counters: use the leaf for HTB setups and the root for CAKE. For `automatic` sharing, sum both leaves.
+- Queue counters: use the leaf for HTB setups and the root for CAKE. For
+  `background`, `automatic` and `pias` sharing, sum all leaves.
   Never add an HTB root to its own leaf. Marks are `ecn_mark` for CoDel and FQ-CoDel, and `marked` for RED. A
   counter that decreases is an error.
 
@@ -66,6 +67,7 @@ the new code is right before it judges new data. Put the values below in a test.
 | `results/phase2-20261220/runs.csv` | one TCP bulk, TCP p95: `pfifo`, `codel`, `fq_codel` | 1194.2, 270.6, 261.1 ms |
 | same | one TCP bulk, `codel`: utilization | 0.855 |
 | `results/phase2-ab-20261223/main` | FQ-CoDel, 8 QUIC connections: user A share | 88.8 % |
+| `phase2-auto-rule/results/main` | 8 QUIC connections, user B file time: `connection`, `person`, `automatic` | 16.1, 3.8, 2.1 s |
 
 - Use accepted runs only and ignore replaced attempts. Compare after rounding to the precision shown.
 - The TCP/QUIC campaign used nearest-rank percentiles and the older ones use linear interpolation. Adapters
@@ -138,7 +140,8 @@ than the verdict.
 | `relocation.svg` | Group B: p95 and goodput for the six conditions |
 | `queue-location.svg` | Group B: queue delay over time on both routers, one representative run |
 | `tcp-quic.svg` | Group T: share and p95 per transport |
-| `sharing.svg` | Group S: goodput of users A and B |
+| `sharing.svg` | Groups P and S: goodput of users A and B |
+| `finish-times.svg` | Group F: finish time of A and B under each rule |
 | `slow-downloads.svg` | Result of S5 |
 
 The representative run is the one whose p95 is closest to the cell median. Print its run ID in the caption.
@@ -155,7 +158,7 @@ figure and verdict, then limitations. Escape all text. The same input gives the 
 3. How runs were validated, with attempts, rejections and reasons
 4. Where the queue is: groups Q, R and B
 5. How the router signals: group E and the slow downloads
-6. Who gets a share: groups T and S
+6. Who gets a share: groups T, P, S and F
 7. Comparison with our earlier campaigns, and why numbers differ
 8. Limitations
 9. Conclusion and practical recommendations
@@ -183,5 +186,5 @@ figure and verdict, then limitations. Escape all text. The same input gives the 
 - [ ] All known numbers in S2 are reproduced by tests
 - [ ] Every acceptance rule has a test that passes and one that fails
 - [ ] One command rebuilds all tables, figures and the report from raw data
-- [ ] H1 to H8 each have a number, a range and a verdict, including inconclusive ones
+- [ ] H1 to H10 each have a number, a range and a verdict, including inconclusive ones
 - [ ] No number in the report lacks a source row
