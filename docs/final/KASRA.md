@@ -1,15 +1,16 @@
-# Kasra: network infrastructure
+# Kasra: network path, CPU isolation and run validation
 
 Read [the shared plan](README.md) first, especially sections 5, 6 and 9.
 
-**Goal.** Every experiment runs on a network and a machine that behave exactly as requested: the right queue at the
-right router, the right RTT, real packet sizes, and separate CPU cores. The setup installs and checks itself on a
-clean machine.
+**Goal.** Every experiment runs on a network and a machine that behave exactly as requested: the right RTT,
+real packet sizes and separate CPU cores. Every finished run is checked against fixed rules before anyone uses its
+numbers. The setup installs and checks itself on a clean machine.
 
-**You own:** `netbench/lab/{qdisc,path,cpu,doctor}.py`, `scripts/install.sh`, their tests in `tests/lab/`,
+**You own:** `netbench/lab/{path,cpu,doctor}.py`, `netbench/analysis/acceptance.py`, `scripts/install.sh`, their tests,
 `docs/final/INSTALL_TESTS.md`, and the root README's install section.
 
-**You do not own:** the runner, settings file and CLI (Amirreza), traffic and sharing rules (Nima), analysis (Sara).
+**You do not own:** the runner, settings file and CLI (Amirreza), traffic and sharing rules (Nima), queue setup and
+analysis (Sara).
 
 **Prompt to start your agent**
 
@@ -22,13 +23,6 @@ clean machine.
 
 ```python
 # A command is an argv list, or {"argv": [...], "stdin": "..."} when it needs standard input.
-
-# qdisc.py: pure functions, no side effects
-def configure_commands(spec) -> list
-def reset_commands() -> list
-def active_bottleneck(spec) -> tuple[str, str]            # (namespace, device)
-def active_rate_mbps(spec) -> float                       # shaper_mbps if set, else network.rate_mbps
-def verify_readback(spec, owned: dict, unowned: dict) -> list[str]   # problems, empty when correct
 
 # path.py
 def path_commands(netem_ms: float) -> list                # netem on the return path; none for 0
@@ -45,59 +39,14 @@ class CpuSampler(threading.Thread)                        # writes cpu-samples.j
 
 # doctor.py
 def report() -> dict
+
+# netbench/analysis/acceptance.py
+def evaluate_run(run_dir) -> dict        # {"accepted": bool, "reasons": [codes], "details": {...}}
 ```
 
 Specs reach you already normalized. Use the `spec-valid.json` fixtures until Amirreza's `spec.py` is merged.
 
-## K1. Queue configuration
-
-`configure_commands` returns argv lists, never shell strings. Always reset both routers first, so no state is
-left from the previous run. Names: root `1:`, class `1:10`, leaf `10:`.
-
-Let `R` be the link rate, `S` the shaper rate, `L` the packet limit. Every command starts with
-`ip netns exec <ns> tc`.
-
-**HTB with a leaf** (used for the owned bottleneck, the fixed next-router bottleneck, and our shaper):
-
-```text
-qdisc replace dev <dev> root handle 1: htb default 10
-class replace dev <dev> parent 1: classid 1:10 htb rate <rate> ceil <rate> burst 1600 cburst 1600
-qdisc replace dev <dev> parent 1:10 handle 10: <leaf>
-```
-
-| Case | `acn-owned:to-unowned` | `acn-unowned:to-client` |
-| --- | --- | --- |
-| `owned`, not CAKE | HTB at `R` + leaf | no qdisc (`noqueue`) |
-| `owned`, CAKE | CAKE at root, `bandwidth S` | no qdisc |
-| `unowned`, no shaper | leaf at root, handle `10:` | HTB at `R` + `pfifo limit 100` |
-| `unowned`, shaper, not CAKE | HTB at `S` + leaf | HTB at `R` + `pfifo limit 100` |
-| `unowned`, CAKE | CAKE at root, `bandwidth S` | HTB at `R` + `pfifo limit 100` |
-
-| Kind | Leaf |
-| --- | --- |
-| `pfifo` | `pfifo limit L` |
-| `codel` | `codel limit L target 5ms interval 100ms ecn` or `noecn` |
-| `fq_codel` | `fq_codel limit L flows 1024 quantum 1514 target 5ms interval 100ms ecn` or `noecn` |
-| `red` | `red limit 150000 min 15000 max 45000 avpkt 1000 burst 25 probability 0.1 bandwidth <rate>` plus `ecn` when enabled |
-| `cake` | `cake bandwidth <S> besteffort flows nonat nowash no-ack-filter split-gso rtt 100ms raw` |
-
-Write rates as whole `bit` values (for example `9500000bit`) to avoid rounding.
-
-Sharing rules other than `connection` replace the HTB setup with commands from Nima's `sharing.py`; call it from
-`configure_commands` so the runner has one entry point.
-
-`verify_readback` receives `tc -s -d -j qdisc show`, `tc -j class show` from both routers. For
-sharing rules, pass the filter and nft output to `sharing.verify`. Compare kind, handle, parent, limit, ECN flag, RED thresholds and probability, CoDel
-target and interval, CAKE bandwidth and options, HTB rate and burst. `tc` reports 5 ms as 4999 µs, so allow
-1 µs. Reuse the comparisons in `netbench/ecn/counters.py` and `netbench/cake/evidence.py` instead of
-rewriting them. Any unexpected extra qdisc is a problem.
-
-*Tests:* golden command lists for all five cases, all kinds, and ECN on and off; read-back
-tests using real JSON captured in existing results, each with one altered field that must be detected.
-
-*Done when* every final-matrix cell has a golden test.
-
-## K2. RTT, offloads and endpoint settings
+## K1. RTT, offloads and endpoint settings
 
 **RTT.** Put one netem qdisc on `acn-unowned:to-owned`:
 
@@ -126,7 +75,7 @@ return-path delay for the campaign and report any difference as a limitation.
 run. UDP buffers (`net.core.{r,w}mem_{max,default}`) are host-wide: save the old values, set the ones from
 `scripts/phase2-net.sh`, and restore them when the lab goes down.
 
-## K3. CPU control
+## K2. CPU control
 
 - Read CPU count and sibling threads from `/sys/devices/system/cpu/`. Prefer different physical cores.
 
@@ -145,7 +94,21 @@ run. UDP buffers (`net.core.{r,w}mem_{max,default}`) are host-wide: save the old
 
 **Overload check, once in the pilot.** Run one `Q-codel-heavy-rtt40` with a busy loop pinned to the short
 client's core. The recorded data must exceed the `cpu_overload` or `late_start` limit. If it does not, the
-limits cannot detect a problem and must be reconsidered with Sara. Keep this run out of every table.
+limits cannot detect a problem and must be corrected. Keep this run out of every table.
+
+## K3. Acceptance
+
+- Implement every rule from section 9 under its exact code. Evaluate all rules, not only until the first failure.
+- `details` holds the measured value and the limit for each rule, so a reader sees how close a run was.
+- Keep all limits in one table at the top of `acceptance.py`, equal to section 9. A test compares the two.
+- Rules must not look at completion time, goodput or the hypothesis.
+- Before the freeze, plot each limit against the pilot distribution and set the final values. The
+  overload run must be rejected.
+
+*Tests:* start from the accepted fixture, break one thing at a time, and expect exactly that code. Include values
+exactly on each limit.
+
+Read run files through Sara's `loaders.py`. Until it is merged, read the fixture files directly.
 
 ## K4. Capability report
 
@@ -188,22 +151,23 @@ not replace this script.
 
 ## K6. Prove it on real machines
 
-- On the lab machine, configure every final cell once without traffic, read it back, and reset. All 41 must pass.
+- With Sara, configure every final cell once on the lab machine without traffic, read it back, and reset. All 41 must
+  pass.
 - Calibrate RTT 0, 40 and 100 and record the median and spread of 50 pings for each.
-- Run the placement check from K2 and the overload check from K3 together with Amirreza's pilot.
+- Run the placement check from K1 and the overload check from K2 together with Amirreza's pilot.
 - Test installation and `doctor` on at least two systems: native Ubuntu or a VM, and WSL2. Record kernel, results and
   problems in `docs/final/INSTALL_TESTS.md`.
 - Write the root README's quick start: install, check, one example, web interface, cleanup.
 
 ## Order and hand-offs
 
-- K1, K2 and K3 come first, because Amirreza's runner calls them. Merge each one as soon as its tests pass.
-- K1 calls Nima's `sharing.py`. Until it exists, support `connection` only.
+- K1 and K2 come first, because Amirreza's runner calls them. Merge each one as soon as its tests pass.
+- K3 needs only fixtures. Give `evaluate_run` to Amirreza before the pilot.
 - K4 is used by the web interface and the worker. K5 and K6 finish on the integrated version.
 
 ## Definition of done
 
-- [ ] All 41 final cells configure, read back correctly and reset on the lab machine
+- [ ] Every acceptance rule has a test that passes and one that fails
 - [ ] Measured RTT is within the limit for all three targets, before and after traffic
 - [ ] Server, clients and samplers run on their assigned cores, and an overloaded core is detected
 - [ ] Unsupported queues are detected on WSL2 without a crash

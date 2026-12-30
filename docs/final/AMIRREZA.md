@@ -8,7 +8,8 @@ complete, trustworthy data set: 41 cells with 5 accepted runs each.
 **You own:** `netbench/lab/{__init__,__main__,spec,runner,jobs,cli}.py`, `scripts/acnlab`, `netbench/final/`, their tests
 in `tests/lab/` and `tests/final/`, the spec and job fixtures, and `results/final-*`.
 
-**You do not own:** network and CPU setup (Kasra), traffic, sharing rules and web (Nima), acceptance decisions (Sara).
+**You do not own:** RTT, CPU setup and acceptance rules (Kasra), queue setup and analysis (Sara), traffic, sharing
+rules and web (Nima).
 
 **Prompt to start your agent**
 
@@ -36,7 +37,7 @@ def request_cancel(jobs_root, job_id) -> None
 def work(jobs_root, results_root, run=None, once=False) -> None
 ```
 
-You call Kasra's `qdisc`, `path`, `cpu` and `doctor`, Nima's `traffic` and `sharing`, and Sara's `evaluate_run`. Their
+You call Kasra's `path`, `cpu`, `doctor` and `evaluate_run`, Sara's `qdisc`, and Nima's `traffic` and `sharing`. Their
 signatures are in their task files. Until they are merged, use stubs in your tests.
 
 ## A1. Spec
@@ -137,7 +138,7 @@ parse (`--help`) after your changes.
 - Build the matrix from section 9 in `matrix.py` as normalized specs. A test must count 41 unique cells, check
   each group's size, and compare every cell ID.
 - Block order: shuffle the cells inside each block with `random.Random(seed + block)`.
-- A slot is complete when it has an accepted run according to `netbench.analysis.evaluate_run`. After three
+- A slot is complete when it has an accepted run according to `netbench.analysis.acceptance.evaluate_run`. After three
   rejected attempts in one slot, stop the campaign with a clear message.
 - Never run two experiments at once. Wait at least 3 s between runs.
 
@@ -147,7 +148,7 @@ parse (`--help`) after your changes.
 2. Run `C-idle-rtt0`, `C-idle-rtt40` and `C-idle-rtt100` three times each. Completion times should be tight and
    close to the theoretical minimum: about 52 ms to send 64 KiB at 10 Mbit/s, plus handshakes and slow start.
    This is the baseline cost of the machine.
-3. Run `pilot`. Review every cell with Sara: configuration, active bottleneck, marks in ECN cells, queue
+3. Run `pilot`. Review every cell with Kasra: configuration, active bottleneck, marks in ECN cells, queue
    location in group B, CPU load, start lateness.
 4. Fix problems, set the limits, commit, then `freeze`.
 5. Pilot data never enters final tables.
@@ -165,7 +166,7 @@ parse (`--help`) after your changes.
 ## Order and hand-offs
 
 - A1 first, with the spec and job fixtures. Everyone else uses them.
-- A2 to A4 can be finished with stubs. The first real run needs Kasra's K1 to K3 and Nima's N1.
+- A2 to A4 can be finished with stubs. The first real run needs Kasra's K1 and K2, Sara's S1 and Nima's N1.
 - Give Sara the first real run directory as soon as it exists.
 - Sara's final tables wait for A7, so keep the pilot early. The campaign itself needs a few hours, not days.
 

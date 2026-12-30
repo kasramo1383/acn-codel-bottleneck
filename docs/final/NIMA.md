@@ -9,7 +9,7 @@ experiment, run it, watch it and compare results in the browser.
 **You own:** `netbench/lab/{traffic,sharing}.py`, the additive options in `phase2/{server,client}.py` and
 `phase2/parallel/`, `netbench/web/`, `examples/`, and their tests in `tests/lab/` and `tests/web/`.
 
-**You do not own:** queue and network setup (Kasra), runner and job worker (Amirreza), metric calculation (Sara).
+**You do not own:** RTT and CPU setup (Kasra), runner and job worker (Amirreza), queue setup and metrics (Sara).
 
 **Prompt to start your agent**
 
@@ -74,7 +74,7 @@ Port the working rules into pure functions. Do not redesign them.
 
 | Rule | Behavior | Source |
 | --- | --- | --- |
-| `connection` | Normal FQ-CoDel, one queue per connection | Kasra's `qdisc.py` |
+| `connection` | Normal FQ-CoDel, one queue per connection | Sara's `qdisc.py` |
 | `user` | One FQ-CoDel queue per receiver address | `phase2-both-win/router.sh`, `person` |
 | `background` | Labelled packets wait until other traffic is served, 5 % guaranteed | same file, `background` |
 | `automatic` | After 4 MiB a user moves to a slow line, one queue per user in each line, 5 % guaranteed | `phase2-auto-rule/auto-rule.sh` |

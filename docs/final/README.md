@@ -5,10 +5,10 @@ their own file, together with this one, to a coding agent and have the work impl
 
 | Member | Part | Task file |
 | --- | --- | --- |
-| Kasra | Network infrastructure: queues, RTT, CPU isolation, capability checks, installation | [KASRA.md](KASRA.md) |
+| Kasra | RTT, CPU isolation, run validation, capability checks, installation | [KASRA.md](KASRA.md) |
 | Nima | Traffic, sharing rules and web interface | [NIMA.md](NIMA.md) |
 | Amirreza | Experiment engine: settings file, runner, job queue, CLI, final campaign | [AMIRREZA.md](AMIRREZA.md) |
-| Sara | Validation and analysis: acceptance rules, tables, figures, results report | [SARA.md](SARA.md) |
+| Sara | HTB and queue configuration, metrics, figures, results report | [SARA.md](SARA.md) |
 
 The settings below are final: implement them as written. Packages described as "new" do not exist yet; everything
 called "existing" is on `main`.
@@ -92,7 +92,7 @@ Two findings from this comparison matter for the design:
 
 ```text
 netbench/lab/                engine
-  qdisc.py                   Kasra      queue configuration commands and read-back checks
+  qdisc.py                   Sara       queue configuration commands and read-back checks
   path.py                    Kasra      RTT, offloads, endpoint settings, RTT measurement
   cpu.py                     Kasra      core assignment and CPU sampling
   doctor.py                  Kasra      capability report
@@ -103,7 +103,8 @@ netbench/lab/                engine
   jobs.py                    Amirreza   file-based job queue and worker
   cli.py, __main__.py        Amirreza   `python3 -m netbench.lab`
 netbench/final/              Amirreza   final matrix and campaign driver
-netbench/analysis/           Sara       loaders, acceptance, metrics, tables, figures, HTML report
+netbench/analysis/           Sara       loaders, metrics, tables, figures, HTML report
+  acceptance.py              Kasra      acceptance rules
 netbench/web/                Nima       HTTP server, API and static files
 scripts/install.sh           Kasra
 scripts/acnlab               Amirreza   wrapper for `python3 -m netbench.lab`
@@ -419,10 +420,10 @@ from 5 to 3. Keep groups Q, B and C, the acceptance rules and the report.
 
 | Needs | From | Until it is ready |
 | --- | --- | --- |
-| Amirreza's runner | Kasra: `qdisc`, `path`, `cpu`. Nima: `traffic`, `sharing` | stubs with the same signatures |
-| Kasra's and Nima's modules | Amirreza: `spec.normalize` | `spec-valid.json` fixtures |
+| Amirreza's runner | Kasra: `path`, `cpu`. Sara: `qdisc`. Nima: `traffic`, `sharing` | stubs with the same signatures |
+| Kasra's, Sara's and Nima's lab modules | Amirreza: `spec.normalize` | `spec-valid.json` fixtures |
 | Nima's web interface | Amirreza: `jobs`. Sara: `report.json` | fake worker and fixtures |
-| Final campaign | everyone's modules, and Sara's `evaluate_run` | nothing; this is the shared deadline |
+| Final campaign | everyone's modules, and Kasra's `evaluate_run` | nothing; this is the shared deadline |
 | Sara's final tables | the finished campaign | old campaigns and pilot runs |
 
 Merge the small modules early: `spec`, then `qdisc`, `path`, `cpu`, `traffic` and `sharing`, then the runner.

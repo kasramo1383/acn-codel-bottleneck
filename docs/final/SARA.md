@@ -1,45 +1,102 @@
-# Sara: validation and analysis
+# Sara: queue configuration and analysis
 
 Read [the shared plan](README.md) first, especially sections 6, 7 and 9.
 
-**Goal.** Turn raw run directories into numbers we can defend: decide which runs are valid, calculate every
-metric once and correctly, and produce the tables, figures and results report.
+**Goal.** Configure every queue exactly as an experiment asks, then turn the raw results into numbers we can defend:
+calculate each metric once and correctly, and produce the tables, figures and results report.
 
-**You own:** `netbench/analysis/`, `tests/analysis/`, `docs/final/RESULTS.md`, `docs/final/findings.json`.
+**You own:** `netbench/lab/qdisc.py`, `netbench/analysis/` except `acceptance.py`, their tests in `tests/lab/` and
+`tests/analysis/`, the run and report fixtures, `docs/final/RESULTS.md`, and `docs/final/findings.json`.
 
-**You do not own:** traffic generation, lab control, or the web interface.
+**You do not own:** RTT, CPU and acceptance rules (Kasra), traffic, sharing rules and web (Nima), the runner (Amirreza).
 
 **Prompt to start your agent**
 
 > Read `AGENTS.md`, `docs/final/README.md` and `docs/final/SARA.md`. Implement Sara's part in task order S1 to
 > S7 on branch `final/sara`. Edit only the files Sara owns. Work from raw files and never edit anything in
-> `results/`. Reproduce the known numbers in S2 before analyzing new data. Use the metric definitions in the
+> `results/`. Reproduce the known numbers in S3 before analyzing new data. Use the metric definitions in the
 > shared plan and `netbench/core/metrics.py`. Do not claim a cause that the data does not show. Report every
-> mismatch instead of adjusting a tolerance.
+> mismatch instead of adjusting a tolerance. Do not run lab commands that need root without asking me.
 
 ## Interfaces you provide
 
 ```python
+# A command is an argv list, or {"argv": [...], "stdin": "..."} when it needs standard input.
+
+# qdisc.py: pure functions, no side effects
+def configure_commands(spec) -> list
+def reset_commands() -> list
+def active_bottleneck(spec) -> tuple[str, str]            # (namespace, device)
+def active_rate_mbps(spec) -> float                       # shaper_mbps if set, else network.rate_mbps
+def verify_readback(spec, owned: dict, unowned: dict) -> list[str]   # problems, empty when correct
+
 # netbench/analysis/__init__.py
-def evaluate_run(run_dir) -> dict        # {"accepted": bool, "reasons": [codes], "details": {...}}
 def summarize_run(run_dir) -> dict       # one runs.csv row, also for rejected runs
 def build(root) -> Path                  # write <root>/analysis/ and return its path
 ```
 
-`evaluate_run` is used by Amirreza's campaign driver, and `report.json` by Nima's interface. Both functions work
-without root, never modify a run directory, and give the same output for the same input.
+Amirreza's runner calls `qdisc.py`, and Nima's interface reads `report.json`. Acceptance comes from Kasra's
+`evaluate_run`. The analysis functions work without root, never modify a run directory, and give the same output for the same input.
 
 ```text
 netbench/analysis/loaders.py      strict readers for the new format
 netbench/analysis/legacy.py       read-only adapters for old campaigns
-netbench/analysis/acceptance.py   one function per rule in section 9
+netbench/analysis/acceptance.py   Kasra's rules; call evaluate_run
 netbench/analysis/metrics.py      per-run metrics
 netbench/analysis/compare.py      cells, paired comparisons, verdicts
 netbench/analysis/figures.py      SVG figures
 netbench/analysis/report.py       report.json and report.html
 ```
 
-## S1. Loaders
+## S1. Queue configuration
+
+`configure_commands` returns argv lists, never shell strings. Always reset both routers first, so no state is
+left from the previous run. Names: root `1:`, class `1:10`, leaf `10:`.
+
+Let `R` be the link rate, `S` the shaper rate, `L` the packet limit. Every command starts with
+`ip netns exec <ns> tc`.
+
+**HTB with a leaf** (used for the owned bottleneck, the fixed next-router bottleneck, and our shaper):
+
+```text
+qdisc replace dev <dev> root handle 1: htb default 10
+class replace dev <dev> parent 1: classid 1:10 htb rate <rate> ceil <rate> burst 1600 cburst 1600
+qdisc replace dev <dev> parent 1:10 handle 10: <leaf>
+```
+
+| Case | `acn-owned:to-unowned` | `acn-unowned:to-client` |
+| --- | --- | --- |
+| `owned`, not CAKE | HTB at `R` + leaf | no qdisc (`noqueue`) |
+| `owned`, CAKE | CAKE at root, `bandwidth S` | no qdisc |
+| `unowned`, no shaper | leaf at root, handle `10:` | HTB at `R` + `pfifo limit 100` |
+| `unowned`, shaper, not CAKE | HTB at `S` + leaf | HTB at `R` + `pfifo limit 100` |
+| `unowned`, CAKE | CAKE at root, `bandwidth S` | HTB at `R` + `pfifo limit 100` |
+
+| Kind | Leaf |
+| --- | --- |
+| `pfifo` | `pfifo limit L` |
+| `codel` | `codel limit L target 5ms interval 100ms ecn` or `noecn` |
+| `fq_codel` | `fq_codel limit L flows 1024 quantum 1514 target 5ms interval 100ms ecn` or `noecn` |
+| `red` | `red limit 150000 min 15000 max 45000 avpkt 1000 burst 25 probability 0.1 bandwidth <rate>` plus `ecn` when enabled |
+| `cake` | `cake bandwidth <S> besteffort flows nonat nowash no-ack-filter split-gso rtt 100ms raw` |
+
+Write rates as whole `bit` values (for example `9500000bit`) to avoid rounding.
+
+Sharing rules other than `connection` replace the HTB setup with commands from Nima's `sharing.py`; call it from
+`configure_commands` so the runner has one entry point.
+
+`verify_readback` receives `tc -s -d -j qdisc show`, `tc -j class show` from both routers. For
+sharing rules, pass the filter and nft output to `sharing.verify`. Compare kind, handle, parent, limit, ECN flag, RED thresholds and probability, CoDel
+target and interval, CAKE bandwidth and options, HTB rate and burst. `tc` reports 5 ms as 4999 µs, so allow
+1 µs. Reuse the comparisons in `netbench/ecn/counters.py` and `netbench/cake/evidence.py` instead of
+rewriting them. Any unexpected extra qdisc is a problem.
+
+*Tests:* golden command lists for all five cases, all kinds, and ECN on and off; read-back
+tests using real JSON captured in existing results, each with one altered field that must be detected.
+
+*Done when* every final-matrix cell has a golden test.
+
+## S2. Loaders
 
 - Read JSON and JSONL strictly: UTF-8, finite numbers, required keys, supported `version`. Name the file and line
   in every error.
@@ -51,7 +108,7 @@ netbench/analysis/report.py       report.json and report.html
   Never add an HTB root to its own leaf. Marks are `ecn_mark` for CoDel and FQ-CoDel, and `marked` for RED. A
   counter that decreases is an error.
 
-## S2. Reproduce known results first
+## S3. Reproduce known results first
 
 Adapters turn old campaigns into the `runs.csv` columns; columns that do not exist stay empty. This proves that
 the new code is right before it judges new data. Put the values below in a test.
@@ -76,18 +133,6 @@ the new code is right before it judges new data. Put the values below in a test.
   every run. Use the stored `attempts.csv` and `evaluation.json`.
 - Old campaigns differ in RTT, traffic, offloads and machine. They may appear next to each other as history,
   never in one statistical comparison.
-
-## S3. Acceptance
-
-- Implement every rule from section 9 under its exact code. Evaluate all rules, not only until the first failure.
-- `details` holds the measured value and the limit for each rule, so a reader sees how close a run was.
-- Keep all limits in one table at the top of `acceptance.py`, equal to section 9. A test compares the two.
-- Rules must not look at completion time, goodput or the hypothesis.
-- Before the freeze, plot each limit against the pilot distribution and set the final values. The
-  overload run must be rejected.
-
-*Tests:* start from the accepted fixture, break one thing at a time, and expect exactly that code. Include values
-exactly on each limit.
 
 ## S4. Metrics and comparisons
 
@@ -176,15 +221,17 @@ figure and verdict, then limitations. Escape all text. The same input gives the 
 
 ## Order and hand-offs
 
-- S1 to S4 need only fixtures and old results. Start immediately.
-- Give `evaluate_run` to Amirreza before the pilot, and `report.json` to Nima as early as possible, even with
-  few fields filled.
+- S1 comes first, because Amirreza's runner calls it. It calls Nima's `sharing.py`; until that exists, support
+  `connection` only.
+- S2 to S4 need only fixtures and old results. Until `evaluate_run` is merged, use the accepted flag stored with the old
+  campaigns.
+- Give `report.json` to Nima as early as possible, even with few fields filled.
 - Write sections 1 to 3 of the report during the campaign. Fill in results only after the final campaign.
 
 ## Definition of done
 
-- [ ] All known numbers in S2 are reproduced by tests
-- [ ] Every acceptance rule has a test that passes and one that fails
+- [ ] All known numbers in S3 are reproduced by tests
+- [ ] All 41 final cells configure, read back correctly and reset on the lab machine
 - [ ] One command rebuilds all tables, figures and the report from raw data
 - [ ] H1 to H10 each have a number, a range and a verdict, including inconclusive ones
 - [ ] No number in the report lacks a source row
